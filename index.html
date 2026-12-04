@@ -378,7 +378,23 @@ function updateSeasonTabs(){
 function switchSeason(season){
  activeSeason=Number(season);updateSeasonTabs();
  if(activeSeason===3){currentPage='home';currentProfile=null;home.classList.remove('hidden');detail.classList.add('hidden');detail.classList.remove('standings-page');window.scrollTo({top:0,behavior:'smooth'});return;}
- if(activeSeason===2){openPage('dashboard');return;}
+ if(activeSeason===2){
+   openPage('dashboard');
+   const panel=$('dashboard-live');
+   if(panel){panel.innerHTML='<div class="dashboard-heading"><div><span class="dashboard-kicker">LALAKU LEAGUE · SEASON 2</span><h2>Ringkasan Liga</h2><p class="muted">Menghubungkan ke Database Production…</p></div><span class="badge">MEMUAT</span></div>';}
+   db.ref('lalakuLeagueSeason2/matches').once('value').then(snapshot=>{
+     scores=snapshot.val()||{};
+     if(activeSeason===2&&currentPage==='dashboard')renderDashboard();
+     try{renderNotifications();}catch(e){console.error('Notifikasi:',e);}
+   }).catch(error=>{
+     console.error('Gagal mengambil data Season 2:',error);
+     if(activeSeason===2&&currentPage==='dashboard'&&panel){
+       panel.innerHTML='<div class="dashboard-heading"><div><span class="dashboard-kicker">LALAKU LEAGUE · SEASON 2</span><h2>Data belum dapat dimuat</h2><p class="muted">Koneksi ke Firebase Production gagal: '+(error.code||error.message||'Kesalahan tidak diketahui')+'. Periksa koneksi internet dan izin baca database.</p><button class="btn secondary" type="button" id="season2-retry">Coba Muat Ulang</button></div><span class="badge">GAGAL MEMUAT</span></div>';
+       const retry=$('season2-retry');if(retry)retry.addEventListener('click',()=>switchSeason(2));
+     }
+   });
+   return;
+ }
  currentPage='season1';currentProfile=null;home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.remove('standings-page');
  detail.innerHTML='<div class="ll-season-empty"><div class="ll-season-empty-mark">01</div><span class="ll-eyebrow">ARSIP LALAKU LEAGUE</span><h2>Season 1</h2><p>Arsip Season 1 belum tersedia di portal ini. Data klasemen, pemain, dan pertandingan akan ditampilkan setelah arsip musim pertama dimasukkan.</p></div>';
  window.scrollTo({top:0,behavior:'smooth'});
