@@ -518,22 +518,26 @@ notificationButton.addEventListener('pointerdown',event=>{
  notificationPointerId=event.pointerId;notificationStartX=event.clientX;notificationStartY=event.clientY;
  const rect=notificationWrap.getBoundingClientRect();notificationOriginX=rect.left;notificationOriginY=rect.top;
  notificationDragging=false;notificationSuppressClick=false;notificationWrap.classList.add('drag-ready');
- notificationHoldTimer=setTimeout(()=>{notificationDragging=true;notificationButton.classList.add('is-dragging');try{notificationButton.setPointerCapture(notificationPointerId);}catch(_){}},420);
+ try{notificationButton.setPointerCapture(event.pointerId);}catch(_){}
+ notificationHoldTimer=setTimeout(()=>{notificationDragging=true;notificationButton.classList.add('is-dragging');},520);
 });
 notificationButton.addEventListener('pointermove',event=>{
  if(notificationPointerId!==event.pointerId)return;
  const dx=event.clientX-notificationStartX,dy=event.clientY-notificationStartY;
- if(!notificationDragging&&Math.hypot(dx,dy)>12){clearTimeout(notificationHoldTimer);notificationWrap.classList.remove('drag-ready');return;}
+ const tolerance=event.pointerType==='mouse'?26:18;
+ if(!notificationDragging&&Math.hypot(dx,dy)>tolerance){clearTimeout(notificationHoldTimer);notificationWrap.classList.remove('drag-ready');}
  if(notificationDragging){event.preventDefault();placeNotification(notificationOriginX+dx,notificationOriginY+dy,false);}
 });
 function finishNotificationDrag(event){
  if(notificationPointerId!==event.pointerId)return;
  clearTimeout(notificationHoldTimer);notificationWrap.classList.remove('drag-ready');
- if(notificationDragging){const r=notificationWrap.getBoundingClientRect();placeNotification(r.left,r.top,true);notificationSuppressClick=true;setTimeout(()=>notificationSuppressClick=false,350);notificationButton.classList.remove('is-dragging');}
+ if(notificationDragging){const r=notificationWrap.getBoundingClientRect();placeNotification(r.left,r.top,true);notificationSuppressClick=true;setTimeout(()=>notificationSuppressClick=false,450);notificationButton.classList.remove('is-dragging');}
  notificationDragging=false;notificationPointerId=null;
+ try{notificationButton.releasePointerCapture(event.pointerId);}catch(_){}
 }
 notificationButton.addEventListener('pointerup',finishNotificationDrag);
 notificationButton.addEventListener('pointercancel',finishNotificationDrag);
+notificationButton.addEventListener('contextmenu',event=>{event.preventDefault();});
 notificationButton.addEventListener('click',event=>{if(notificationSuppressClick){event.preventDefault();event.stopImmediatePropagation();notificationSuppressClick=false;}},true);
 window.addEventListener('resize',()=>{const r=notificationWrap.getBoundingClientRect();placeNotification(r.left,r.top,true);});
 
