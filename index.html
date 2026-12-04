@@ -172,6 +172,17 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+.ll-season-switcher{display:flex;align-items:center;gap:9px;padding:10px 12px;margin:0 0 18px;border:1px solid #3b4148;border-radius:15px;background:linear-gradient(100deg,#171c23f5,#10151bf5);box-shadow:0 8px 22px #0003}
+.ll-season-switch-label{margin:0 8px 0 3px;color:#aeb6c1;font-size:.66rem;font-weight:850;letter-spacing:.13em;white-space:nowrap}
+.ll-season-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:8px 12px;border:1px solid #454c54;border-radius:10px;background:#20262e;color:#d7dbe0;font-size:.82rem;font-weight:900;letter-spacing:.07em}
+.ll-season-tab small{color:#aab2bc;font-size:.57rem;font-weight:700;letter-spacing:.08em}
+.ll-season-tab.active{border-color:#d5b875;background:linear-gradient(120deg,#e5d09b,#c4a665);color:#191b1e;box-shadow:0 4px 14px #c5a86626}.ll-season-tab.active small{color:#4d4025}
+.ll-season-empty{margin-top:20px;padding:clamp(24px,5vw,50px);border:1px solid #3b4148;border-radius:18px;text-align:center;background:linear-gradient(145deg,#171d26f5,#10151df5),url("league-background.webp") center/cover}
+.ll-season-empty-mark{width:64px;height:64px;display:grid;place-items:center;margin:0 auto 15px;border:1px solid #796744;border-radius:18px;background:#302a1e;color:#e5cd94;font-size:2rem}
+.ll-season-empty h2{margin:0 0 8px;color:#f0e7d1}.ll-season-empty p{max-width:560px;margin:0 auto;color:#aeb7c2;font-size:.88rem}
+@media(max-width:760px){.ll-season-switcher{gap:6px;padding:8px;margin-bottom:13px}.ll-season-switch-label{display:none}.ll-season-tab{flex-direction:column;gap:2px;min-height:48px;padding:6px 4px;font-size:.73rem}.ll-season-tab small{font-size:.52rem}}
+
 </style>
 </head>
 <body>
@@ -215,6 +226,12 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
       <button class="ll-admin-link" id="ll-admin-jump" type="button">Admin Login</button>
     </nav>
   </header>
+  <div class="ll-season-switcher" role="tablist" aria-label="Pilih musim Lalaku League">
+    <span class="ll-season-switch-label">PILIH MUSIM</span>
+    <button type="button" class="ll-season-tab" data-season="1" role="tab" aria-selected="false">SEASON 1 <small>ARSIP</small></button>
+    <button type="button" class="ll-season-tab" data-season="2" role="tab" aria-selected="false">SEASON 2 <small>SELESAI</small></button>
+    <button type="button" class="ll-season-tab active" data-season="3" role="tab" aria-selected="true">SEASON 3 <small>TERBARU</small></button>
+  </div>
   <main id="page-content">
     <section id="home" class="ll-home">
       <section class="ll-hero">
@@ -300,6 +317,22 @@ const scheduleIssues=validateSchedule();
 let scores={},selectedRound=1,selectedMatchday=1,currentPage='dashboard',currentProfile=null;
 const $=id=>document.getElementById(id),home=$('home'),detail=$('detail');
 const llNav=$('ll-primary-nav'),llToggle=$('ll-menu-toggle');
+
+let activeSeason=3;
+function updateSeasonTabs(){
+ document.querySelectorAll('.ll-season-tab').forEach(tab=>{const active=Number(tab.dataset.season)===activeSeason;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
+ document.querySelectorAll('.ll-nav-link').forEach(link=>{link.hidden=activeSeason!==2&&link.dataset.page!=='home';});
+}
+function switchSeason(season){
+ activeSeason=Number(season);updateSeasonTabs();
+ if(activeSeason===3){currentPage='home';currentProfile=null;home.classList.remove('hidden');detail.classList.add('hidden');detail.classList.remove('standings-page');window.scrollTo({top:0,behavior:'smooth'});return;}
+ if(activeSeason===2){openPage('dashboard');return;}
+ currentPage='season1';currentProfile=null;home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.remove('standings-page');
+ detail.innerHTML='<div class="ll-season-empty"><div class="ll-season-empty-mark">01</div><span class="ll-eyebrow">ARSIP LALAKU LEAGUE</span><h2>Season 1</h2><p>Arsip Season 1 belum tersedia di portal ini. Data klasemen, pemain, dan pertandingan akan ditampilkan setelah arsip musim pertama dimasukkan.</p></div>';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
 $('ll-admin-jump').addEventListener('click',()=>{$('admin-login-panel').scrollIntoView({behavior:'smooth',block:'start'});llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');});
 
@@ -422,7 +455,9 @@ $('admin-score-panel').addEventListener('click',async e=>{
 $('admin-reload').addEventListener('click',async()=>{if(!isAdmin())return;$('admin-save-status').textContent='Memuat ulang skor...';try{const snap=await db.ref('lalakuLeagueSeason2/matches').once('value');scores=snap.val()||{};renderAll();renderAdminFixtures();$('admin-save-status').textContent='Data skor berhasil dimuat ulang.';}catch(e){$('admin-save-status').textContent='Gagal memuat: '+(e.code||e.message);}});
 function renderAll(){if(currentPage==='dashboard')renderDashboard();else if(currentPage!=='home')refreshCurrentPage();}
 document.addEventListener('click',e=>{
-  const navLink=e.target.closest('.ll-nav-link');if(navLink){document.querySelectorAll('.ll-nav-link').forEach(n=>n.classList.toggle('active',n===navLink));if(llNav)llNav.classList.remove('open');if(llToggle)llToggle.setAttribute('aria-expanded','false');}
+  const seasonTab=e.target.closest('[data-season]');if(seasonTab){switchSeason(seasonTab.dataset.season);return;}
+
+  const navLink=e.target.closest('.ll-nav-link');if(navLink){if(activeSeason!==2&&navLink.dataset.page!=='home')return;if(activeSeason===3&&navLink.dataset.page==='home'){switchSeason(3);return;} document.querySelectorAll('.ll-nav-link').forEach(n=>n.classList.toggle('active',n===navLink));if(llNav)llNav.classList.remove('open');if(llToggle)llToggle.setAttribute('aria-expanded','false');}
 
   if(e.target.closest('#print-standings')){window.print();return;}
   const rb=e.target.closest('[data-round]');if(rb){lalakuSaveCurrentPosition();selectedRound=Number(rb.dataset.round);refreshCurrentPage();return;}
