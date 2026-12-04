@@ -226,6 +226,10 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 #notificationButton:before,#notificationButton:after{border:0!important;border-radius:50%;background:transparent!important;box-shadow:0 0 0 1.5px rgba(95,174,238,.72),0 0 12px rgba(66,157,231,.36)}
 .notification-wrap:before,.notification-wrap:after{border-color:rgba(92,171,235,.58)!important}
 
+
+.ll-title-image{display:block;width:clamp(145px,19vw,245px);height:48px;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 7px #0008)}
+@media(max-width:760px){.ll-title-image{width:clamp(132px,38vw,190px);height:40px;object-position:left center}.ll-brand{gap:9px}}
+
 </style>
 </head>
 <body>
@@ -256,8 +260,8 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
   </div>
   <header class="header ll-header">
     <div class="ll-brand">
-      <img class="ll-logo" src="lalaku-logo.png" alt="Lalaku League">
-      <div class="ll-brand-copy"><strong>LALAKU <span>LEAGUE</span></strong><small>COMPETE · CONQUER · BECOME LEGEND</small></div>
+      <img class="ll-logo" src="lalaku-logo.png" alt="Logo Lalaku League">
+      <img class="ll-title-image" src="lalaku-season-2-title.png" alt="Lalaku League" loading="eager">
       <button class="ll-menu-toggle" id="ll-menu-toggle" type="button" aria-expanded="false" aria-controls="ll-primary-nav" aria-label="Buka menu"><span></span><span></span><span></span></button>
     </div>
     <nav class="ll-nav" id="ll-primary-nav" aria-label="Navigasi utama">
