@@ -184,6 +184,14 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 @media(max-width:760px){.ll-season-switcher{gap:6px;padding:8px;margin-bottom:13px}.ll-season-switch-label{display:none}.ll-season-tab{flex-direction:column;gap:2px;min-height:48px;padding:6px 4px;font-size:.73rem}.ll-season-tab small{font-size:.52rem}}
 
 .ll-home > .ll-season2-dashboard{display:none}
+
+.ll-admin-area{max-width:1040px;margin:24px auto 30px;padding:0 12px}
+.ll-admin-area.hidden{display:none!important}
+.ll-admin-area-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 auto 14px;padding:20px;border:1px solid #3b4148;border-radius:16px;background:linear-gradient(110deg,#171c23,#10151b)}
+.ll-admin-area-heading h2{margin:4px 0;color:#f2eee4;font-size:1.4rem}.ll-admin-area-heading p{margin:0;color:#adb6c1;font-size:.82rem}
+#admin-area #admin-login-panel,#admin-area #admin-score-panel{max-width:none!important;margin:12px 0!important}
+@media(max-width:640px){.ll-admin-area{padding:0 10px;margin:15px auto}.ll-admin-area-heading{align-items:flex-start;flex-direction:column;padding:16px}.ll-admin-area-heading h2{font-size:1.2rem}}
+
 </style>
 </head>
 <body>
@@ -273,7 +281,9 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
      <section id="detail" class="page-panel hidden"></section>
   </main>
   
-<section id="admin-login-panel" class="page-panel" style="max-width:980px;margin:28px auto 12px">
+<section id="admin-area" class="ll-admin-area hidden" aria-label="Menu administrator">
+  <div class="ll-admin-area-heading"><div><span class="ll-eyebrow">AREA TERBATAS</span><h2>Menu Administrator</h2><p>Kelola kompetisi dan pencatatan skor Lalaku League.</p></div><button class="btn secondary" id="ll-admin-back" type="button">← Kembali ke Beranda</button></div>
+  <section id="admin-login-panel" class="page-panel" style="max-width:980px;margin:28px auto 12px">
   <h2>Portal Administrator Liga</h2>
   <p class="muted">Akses administrator diperuntukkan bagi petugas resmi. Fitur pengelolaan pertandingan dan pencatatan skor hanya tersedia bagi akun yang telah memperoleh otorisasi.</p>
   <div class="admin-login-grid">
@@ -296,6 +306,9 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
   <div class="admin-actions"><button class="btn secondary" id="admin-reload" type="button">Muat Ulang Data</button></div>
   <p id="admin-save-status" class="status-text" role="status" aria-live="polite">Pilih pertandingan dan masukkan skor. Setiap pertandingan disimpan secara terpisah.</p>
 </section>
+</section>
+
+
 
 <footer><div>LALAKU LEAGUE · OFFICIAL COMPETITION PORTAL</div><div style="margin-top:8px;color:#f1c85b;font-weight:600;text-shadow:0 0 10px rgba(241,200,91,.18)">Dikembangkan oleh BangYAR · Hak Cipta © 2026 BangYAR. Seluruh hak cipta dilindungi.</div></footer>
 </div>
@@ -335,7 +348,8 @@ function switchSeason(season){
 
 
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
-$('ll-admin-jump').addEventListener('click',()=>{$('admin-login-panel').scrollIntoView({behavior:'smooth',block:'start'});llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');});
+$('ll-admin-jump').addEventListener('click',()=>{home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'});});
+$('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
 
 function isAdmin(user=auth.currentUser){return !!user&&user.uid===ADMIN_UID;}
 // Login/logout handlers: explicit bindings for both admin controls.
