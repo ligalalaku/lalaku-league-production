@@ -111,12 +111,39 @@
 @media(max-width:480px){#winner-intro.winner-intro{padding:10px!important}#winner-intro .winner-intro-content{width:calc(100vw - 28px)!important;padding:30px 22px 26px!important}#winner-intro .winner-intro-emblem{margin:14px 0 9px!important}#winner-intro .winner-intro-content p{margin:14px 0 22px!important}#winner-intro #winner-start{min-height:58px!important;padding:16px 12px!important;font-size:.82rem!important}}
 @media(min-width:768px){#winner-intro .winner-intro-content{width:min(560px,calc(100vw - 64px))!important}}
 
+
+/* Production maintenance lock with Firebase admin-only entry */
+#lalaku-maintenance-lock{position:fixed;inset:0;z-index:2147483647;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;justify-items:center;gap:12px;overflow:auto;padding:18px;background:radial-gradient(ellipse at 50% 0%,#123b60 0%,#06101d 62%,#02060c 100%);overscroll-behavior:contain}
+#lalaku-maintenance-lock img{display:block;width:min(100%,1100px);height:auto;max-height:calc(100dvh - 36px);object-fit:contain;border-radius:18px;box-shadow:0 18px 70px #000b}
+#lalaku-maintenance-lock:after{content:"";position:fixed;inset:0;pointer-events:none;border:2px solid #e7bb50;opacity:.22}
+body.lalaku-maintenance-active{overflow:hidden!important}
+#lalaku-admin-access{position:fixed;right:18px;bottom:82px;z-index:2147483647;border:2px solid #ffe49a;border-radius:999px;padding:13px 22px;min-height:48px;background:linear-gradient(135deg,#f5d778,#bd8427);color:#101827;font-size:13px;font-weight:950;letter-spacing:.1em;opacity:1;box-shadow:0 5px 22px #000b,0 0 16px #e8bd5577}
+#lalaku-admin-access:active{transform:scale(.97)}
+.lalaku-admin-form{display:none;width:min(92vw,390px);padding:20px;border:1px solid #d6ad55;border-radius:18px;background:linear-gradient(145deg,#102943,#050d19);box-shadow:0 18px 60px #000c}
+.lalaku-admin-form.show{display:grid;gap:11px}
+.lalaku-admin-title{color:#ffe49a;font-weight:900;letter-spacing:.1em;text-align:center}
+.lalaku-admin-form input{width:100%;min-height:46px;border:1px solid #526985;border-radius:10px;padding:10px 12px;background:#071426;color:#fff;font:inherit}
+.lalaku-admin-form button{min-height:43px;border:1px solid #d8ad4b;border-radius:10px;background:linear-gradient(135deg,#f5d778,#bd8427);color:#111827;font-weight:900}
+.lalaku-admin-form button#lalaku-maintenance-cancel{background:#14263a;color:#e7edf6;border-color:#526985}
+#lalaku-maintenance-status{min-height:18px;margin:0;color:#ffe49a;font-size:12px;text-align:center}
+
 </style>
 </head>
 <body>
 
-<div id="winner-intro" class="winner-intro show" role="dialog" aria-modal="true" aria-label="Pengumuman juara Lalaku League Season 2"><video class="winner-intro-video" src="./bg_juara01.mp4" poster="./aa_utama.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="winner-intro-shade"></div><div class="winner-intro-content"><div class="winner-intro-kicker">LALAKU LEAGUE · SEASON 2</div><div class="winner-intro-emblem">🏆</div><h1>THE CHAMPIONS</h1><p>Siap menyambut para juara?</p><button id="winner-start" type="button">▶ PUTAR &amp; LIHAT JUARA</button><small>Video kemenangan · Musik kemenangan</small></div></div>
-<div id="winner-overlay" role="dialog" aria-modal="true" aria-labelledby="winner-title"><video id="winner-bg-video" class="winner-bg-video" src="./bg_juara01.mp4" poster="./aa_utama.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><audio id="winner-bg-music" src="./Musik1.mp3" preload="auto" loop></audio><audio id="winner-bg-music-api" src="./suara_api.mp3" preload="auto" loop></audio><div class="winner-bg-shade"></div><section class="winner-modal winner-poster-modal"><h2 class="winner-title" id="winner-title" hidden>THE CHAMPIONS</h2><p class="winner-subtitle" id="winner-subtitle" hidden>Podium berdasarkan klasemen Production</p><img class="winner-main-poster winner-poster-image" id="winner-podium" src="./aa_utama.webp" alt="Poster resmi juara Lalaku League Season 2" loading="eager"><div class="winner-actions"><button type="button" class="winner-secondary" id="winner-close">Tutup</button></div><p class="winner-hint" id="winner-hint" hidden>Klasemen diperbarui dari database Production.</p></section></div><canvas id="winner-fireworks" aria-hidden="true"></canvas>
+<div id="lalaku-maintenance-lock" role="dialog" aria-modal="true" aria-label="Website sedang dalam pemeliharaan">
+  <img src="./maintenance-screen.svg" alt="Website Lalaku League sedang dalam pemeliharaan. Kami akan kembali online segera.">
+  <button id="lalaku-admin-access" type="button" aria-label="Akses admin">AKSES ADMIN</button>
+  <form id="lalaku-admin-form" class="lalaku-admin-form" autocomplete="on">
+    <div class="lalaku-admin-title">AKSES ADMIN PRODUCTION</div>
+    <input id="lalaku-maintenance-email" type="email" autocomplete="username" placeholder="Email admin" required>
+    <input id="lalaku-maintenance-password" type="password" autocomplete="current-password" placeholder="Kata sandi admin" required>
+    <button id="lalaku-maintenance-submit" type="submit">MASUK KE WEBSITE</button>
+    <button id="lalaku-maintenance-cancel" type="button">BATAL</button>
+    <p id="lalaku-maintenance-status" role="status" aria-live="polite"></p>
+  </form>
+</div>
+
 
 <div class="site-bg"></div>
 <div class="wrap">
@@ -331,14 +358,49 @@ auth.onAuthStateChanged(user=>{const admin=isAdmin(user);$('admin-score-panel').
 // Public read listener: visitor and admin see the same saved match records.
 db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{scores=snap.val()||{};renderNotifications();renderAll();if(isAdmin())renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Production: '+(err.code||err.message);});
 showDashboard();
-// Championship announcement uses live Production standings; no score or Firebase writes.
-let winnerIntroReady=false,winnerShown=false,winnerFxRaf=null,winnerFxTimer=null,winnerFxParticles=[],winnerFxRockets=[];
-function showProductionPodium(){if(winnerShown)return;const current=computeStandings().slice(0,3);if(current.length!==3)return;winnerShown=true;const records=playedRecords();const bgVideo=$('winner-bg-video');if(bgVideo){bgVideo.currentTime=0;bgVideo.play().catch(()=>{});}$('winner-subtitle').textContent=records.length===132?'Selamat kepada juara resmi Lalaku League Season 2!':'Pengumuman juara · '+records.length+' dari 132 pertandingan selesai';$('winner-hint').textContent=records.length===132?'KLASEMEN AKHIR · DATA PRODUCTION':'Poster juara · Klasemen Production';$('winner-overlay').classList.add('show');startProductionFireworks();}
-function startProductionFireworks(){const canvas=$('winner-fireworks'),ctx=canvas.getContext('2d');const resize=()=>{canvas.width=window.innerWidth*devicePixelRatio;canvas.height=window.innerHeight*devicePixelRatio;canvas.style.width=window.innerWidth+'px';canvas.style.height=window.innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);};resize();window.addEventListener('resize',resize);function launch(){const left=Math.random()<.5,x=window.innerWidth*(left?.07+Math.random()*.19:.74+Math.random()*.19),y0=window.innerHeight-window.innerHeight*.13-22,y1=window.innerHeight*(.08+Math.random()*.15),hues=[42,46,52,180,195,210,275,320,340],h=hues[Math.floor(Math.random()*hues.length)];winnerFxRockets.push({x,y: y0,tx:x+(Math.random()-.5)*window.innerWidth*.09,ty:y1,h,life:42});if(Math.random()<.30){const left2=Math.random()<.5,x2=window.innerWidth*(left2?.08+Math.random()*.16:.76+Math.random()*.16),h2=hues[Math.floor(Math.random()*hues.length)];winnerFxRockets.push({x:x2,y:y0,tx:x2+(Math.random()-.5)*window.innerWidth*.08,ty:window.innerHeight*(.10+Math.random()*.13),h:h2,life:40});}}function burst(x,y,h){const count=105;for(let i=0;i<count;i++){const a=Math.PI*2*i/count+(Math.random()-.5)*.08,s=2.1+Math.random()*5.1;winnerFxParticles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:42+Math.random()*25,max:67,h,sz:1.1+Math.random()*2.4});}if(Math.random()<.24){const h2=(h+38+Math.random()*75)%360;for(let i=0;i<38;i++){const a=Math.PI*2*i/38,s=1.2+Math.random()*3.5;winnerFxParticles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:28+Math.random()*17,max:45,h:h2,sz:1+Math.random()*2.2});}}}function frame(){if(!$('winner-overlay').classList.contains('show')){stopProductionFireworks();return;}ctx.clearRect(0,0,window.innerWidth,window.innerHeight);winnerFxRockets=winnerFxRockets.filter(r=>r.life>0);for(const r of winnerFxRockets){const prevX=r.x,prevY=r.y;r.x+=(r.tx-r.x)*.065;r.y+=(r.ty-r.y)*.065;r.life--;ctx.strokeStyle='hsl('+r.h+' 100% 70%)';ctx.lineWidth=3;ctx.shadowBlur=14;ctx.shadowColor=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(prevX,prevY);ctx.lineTo(r.x,r.y);ctx.stroke();if(r.life===1||Math.hypot(r.tx-r.x,r.ty-r.y)<14){burst(r.x,r.y,r.h);r.life=0;}}winnerFxParticles=winnerFxParticles.filter(p=>p.life>0);for(const p of winnerFxParticles){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.vy*=.985;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle='hsl('+p.h+' 100% '+(60+Math.random()*20)+'%)';ctx.shadowBlur=12;ctx.shadowColor=ctx.fillStyle;ctx.beginPath();ctx.arc(p.x,p.y,p.sz,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;ctx.shadowBlur=0;winnerFxRaf=requestAnimationFrame(frame);}if(winnerFxRaf)cancelAnimationFrame(winnerFxRaf);winnerFxParticles=[];winnerFxRockets=[];launch();launch();winnerFxRaf=requestAnimationFrame(frame);if(winnerFxTimer)clearInterval(winnerFxTimer);winnerFxTimer=setInterval(launch,680);}function stopProductionFireworks(){if(winnerFxTimer){clearInterval(winnerFxTimer);winnerFxTimer=null;}if(winnerFxRaf){cancelAnimationFrame(winnerFxRaf);winnerFxRaf=null;}winnerFxParticles=[];winnerFxRockets=[];const c=$('winner-fireworks');if(c){const ctx=c.getContext('2d');ctx.clearRect(0,0,innerWidth,innerHeight);}}
-$('winner-start').addEventListener('click',async()=>{winnerIntroReady=true;const music=$('winner-bg-music'),musicApi=$('winner-bg-music-api');music.volume=.22;music.currentTime=0;music.play().catch(err=>console.warn('Musik bawaan tidak dapat diputar:',err));musicApi.volume=.22;musicApi.currentTime=0;musicApi.play().catch(err=>console.warn('Musik suara_api tidak dapat diputar:',err));const introVideo=$('winner-intro').querySelector('video');if(introVideo){introVideo.pause();} $('winner-intro').classList.remove('show');try{const snap=await db.ref('lalakuLeagueSeason2/matches').once('value');scores=snap.val()||{};renderAll();}catch(e){console.warn('Tidak dapat refresh skor sebelum podium',e);}showProductionPodium();});
-$('winner-close').addEventListener('click',()=>{$('winner-overlay').classList.remove('show');$('winner-intro').classList.remove('show');const music=$('winner-bg-music'),musicApi=$('winner-bg-music-api');music.pause();music.currentTime=0;musicApi.pause();musicApi.currentTime=0;stopProductionFireworks();});
-const introVideo=$('winner-intro').querySelector('video');if(introVideo){introVideo.muted=true;introVideo.play().catch(()=>{});}$('winner-intro').classList.add('show');
 </script>
 
+
+
+<script>
+/* PRODUCTION MAINTENANCE MODE: visitors stay locked; only the existing authorized Production UID can enter. */
+(function(){
+  const MAINTENANCE_MODE=true;
+  if(!MAINTENANCE_MODE)return;
+  const lock=document.getElementById('lalaku-maintenance-lock');
+  const form=document.getElementById('lalaku-admin-form');
+  const access=document.getElementById('lalaku-admin-access');
+  const status=document.getElementById('lalaku-maintenance-status');
+  const submit=document.getElementById('lalaku-maintenance-submit');
+  const hideLock=()=>{lock.style.display='none';document.body.classList.remove('lalaku-maintenance-active');document.documentElement.style.overflow='';};
+  const showLock=()=>{lock.style.display='grid';document.body.classList.add('lalaku-maintenance-active');document.documentElement.style.overflow='hidden';};
+  document.body.classList.add('lalaku-maintenance-active');
+  document.documentElement.style.overflow='hidden';
+  access.addEventListener('click',()=>{form.classList.toggle('show');status.textContent='';if(form.classList.contains('show'))document.getElementById('lalaku-maintenance-email').focus();});
+  document.getElementById('lalaku-maintenance-cancel').addEventListener('click',()=>{form.classList.remove('show');form.reset();status.textContent='';});
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const email=document.getElementById('lalaku-maintenance-email').value.trim();
+    const password=document.getElementById('lalaku-maintenance-password').value;
+    if(!email||!password)return;
+    submit.disabled=true;status.textContent='Memverifikasi akun admin Production...';
+    try{
+      const credential=await auth.signInWithEmailAndPassword(email,password);
+      if(credential.user&&credential.user.uid===ADMIN_UID){
+        status.textContent='Admin Production terverifikasi. Membuka website...';
+        hideLock();
+      }else{
+        await auth.signOut();
+        status.textContent='Akun ini bukan UID admin Production yang diizinkan.';
+      }
+    }catch(error){status.textContent='Login gagal. Periksa email dan kata sandi akun Production.';}
+    finally{submit.disabled=false;document.getElementById('lalaku-maintenance-password').value='';}
+  });
+  auth.onAuthStateChanged(user=>{
+    if(user&&user.uid===ADMIN_UID)hideLock();
+    else showLock();
+  });
+})();
+</script>
 
 </body></html>
