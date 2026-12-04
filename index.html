@@ -236,6 +236,9 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 .ll-s3-quick-fixtures{overflow-x:auto;border:1px solid #394a5b;border-radius:13px;background:#101a27}.ll-s3-score-table{width:100%;min-width:570px;border-collapse:collapse}.ll-s3-score-table th{padding:12px 10px;text-align:center;color:#e8d5a7;background:#1c2b3c;border-bottom:1px solid #526173;font-size:.78rem}.ll-s3-score-table td{padding:10px 8px;border-bottom:1px solid #303d4b;text-align:center}.ll-s3-score-table tr:last-child td{border-bottom:0}.ll-s3-no{width:42px;color:#d9bd83;font-weight:900}.ll-s3-match{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-width:280px}.ll-s3-team{flex:1;color:#f1f0ec;font-weight:700;font-size:.82rem}.ll-s3-vs{color:#d8bd7e;font-size:.7rem;font-weight:900}.ll-s3-score-input{width:54px;min-height:42px;padding:6px 4px;text-align:center;border:1px solid #627286;border-radius:9px;background:#0c1521;color:#fff;font-size:1rem;font-weight:850}.ll-s3-score-input:focus{outline:2px solid #d7b66a;outline-offset:1px}.ll-s3-row-status{font-size:.7rem;color:#9eabb9;white-space:nowrap}.ll-s3-row-status.saved{color:#83d7a3}.ll-s3-actions{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.ll-s3-actions .btn:last-child{background:linear-gradient(120deg,#e5d09b,#c4a665);color:#17191c;border-color:#d5b875}
 @media(max-width:650px){.ll-s3-admin-heading{flex-direction:column}.ll-s3-filter-row{align-items:stretch;flex-direction:column}.ll-s3-filter-row label{min-width:100%}.ll-s3-actions{flex-direction:column-reverse}.ll-s3-actions .btn{width:100%}}
 
+
+.ll-s3-search{position:relative;margin:16px 0 12px}.ll-s3-search label{display:block;margin-bottom:7px;color:#e8d5a7;font-size:.84rem;font-weight:800}.ll-s3-search input{box-sizing:border-box;width:100%;min-height:46px;padding:11px 14px;border:1px solid #627286;border-radius:11px;background:#0c1521;color:#fff;font-size:.95rem}.ll-s3-search input:focus{outline:2px solid #d7b66a;outline-offset:1px}.ll-s3-search small{display:block;margin-top:6px;color:#aeb9c6;font-size:.72rem}.ll-s3-search-results{position:relative;z-index:5;display:grid;gap:6px;max-height:300px;overflow:auto;margin-top:8px;padding:8px;border:1px solid #536273;border-radius:12px;background:#101b29;box-shadow:0 12px 28px #0008}.ll-s3-search-results.hidden{display:none}.ll-s3-search-results button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid #34465a;border-radius:9px;background:#172638;color:#f3f1eb;text-align:left}.ll-s3-search-results button:active{background:#34465a}.ll-s3-search-results button span{font-size:.82rem}.ll-s3-search-results button small{margin:0;color:#e2c985;white-space:nowrap}.ll-s3-search-empty{padding:12px;color:#b9c2cc;font-size:.82rem}.ll-s3-match-row.search-highlight{background:#35452f!important;outline:2px solid #d8bd7e;outline-offset:-2px;transition:background .3s}
+
 </style>
 </head>
 <body>
@@ -344,6 +347,7 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
     <button class="round-tab active" type="button" data-s3-round="1">PUTARAN PERTAMA<small>11 pekan · 66 laga</small></button>
     <button class="round-tab" type="button" data-s3-round="2">PUTARAN KEDUA<small>11 pekan · 66 laga</small></button>
   </div>
+  <div class="ll-s3-search"><label for="s3-player-search">Cari nama pemain atau jadwal</label><input id="s3-player-search" type="search" placeholder="Ketik nama pemain, misalnya Bang YAR..." autocomplete="off"><div id="s3-search-results" class="ll-s3-search-results hidden" role="listbox"></div><small>Cari pemain untuk melihat seluruh jadwalnya di kedua putaran.</small></div>
   <div class="ll-s3-filter-row"><label>Pilih Pekan<select id="s3-week-select"><option value="1">Pekan 1</option><option value="2">Pekan 2</option><option value="3">Pekan 3</option><option value="4">Pekan 4</option><option value="5">Pekan 5</option><option value="6">Pekan 6</option><option value="7">Pekan 7</option><option value="8">Pekan 8</option><option value="9">Pekan 9</option><option value="10">Pekan 10</option><option value="11">Pekan 11</option></select></label><span id="s3-week-progress" class="ll-status-pill">0 / 6 tersimpan</span></div>
   <div id="s3-quick-fixtures" class="ll-s3-quick-fixtures"></div>
   <div class="ll-s3-actions"><button class="btn secondary" id="s3-reload" type="button">Muat Ulang Data</button><button class="btn" id="s3-save-all" type="button">Simpan Semua Skor</button></div>
@@ -526,7 +530,7 @@ function renderSeason3QuickInput(){
  $('s3-week-progress').textContent=savedCount+' / 6 tersimpan';
  $('s3-quick-fixtures').innerHTML='<table class="ll-s3-score-table"><thead><tr><th>No</th><th>Pertandingan</th><th>Skor</th><th>Status</th></tr></thead><tbody>'+games.map(([homeName,awayName],i)=>{
    const f=fixtureFor(s3Round,s3Week,i),record=season3Scores[f.id],hs=record?record.homeScore:'',as=record?record.awayScore:'';
-   return '<tr><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(record?'saved':'')+'">'+(record?'Tersimpan':'Belum diisi')+'</span></td></tr>';
+   return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(record?'saved':'')+'">'+(record?'Tersimpan':'Belum diisi')+'</span></td></tr>';
  }).join('')+'</tbody></table>';
 }
 function updateAdminSeasonPanels(){
@@ -549,6 +553,36 @@ function renderAdminFixtures(){
   $('admin-fixtures-list').innerHTML=`<label class="admin-match-select">Pilih pertandingan resmi<select id="admin-fixture-select" aria-label="Pilih pertandingan resmi">${options}</select></label><div class="admin-fixture-row"><div class="admin-fixture-team">${homeName}</div><div class="admin-fixture-center"><strong class="fixture-vs">VS</strong><div class="admin-fixture-score"><input type="number" min="0" step="1" inputmode="numeric" aria-label="Gol ${homeName}" id="admin-home-${f.id}" value="${homeValue}" placeholder="0"><b>:</b><input type="number" min="0" step="1" inputmode="numeric" aria-label="Gol ${awayName}" id="admin-away-${f.id}" value="${awayValue}" placeholder="0"></div><div class="admin-fixture-actions"><span class="admin-fixture-state ${record?'played':''}">${record?'Tersimpan':'Belum dimainkan'}</span><button type="button" class="btn" data-admin-save="${f.id}" data-home="${homeName}" data-away="${awayName}" data-round="${adminRound}" data-day="${adminMatchday}">Simpan Skor</button></div></div><div class="admin-fixture-team">${awayName}</div></div>`;
   document.querySelectorAll('[data-admin-round]').forEach(b=>b.classList.toggle('active',Number(b.dataset.adminRound)===adminRound));
 }
+
+
+function searchSeason3Player(query){
+ const box=$('s3-search-results'),term=query.trim().toLocaleLowerCase('id');
+ if(!term){box.classList.add('hidden');box.innerHTML='';return;}
+ const matches=[];
+ for(let round=1;round<=2;round++){
+  const schedule=round===1?firstRound:secondRound;
+  schedule.forEach((week,games)=>games.forEach(([homeName,awayName],index)=>{
+   if((homeName+' '+awayName).toLocaleLowerCase('id').includes(term)){
+    matches.push({round,week:week+1,index,home:homeName,away:awayName,id:matchId(round,week+1,index)});
+   }
+  }));
+ }
+ box.classList.remove('hidden');
+ if(!matches.length){box.innerHTML='<div class="ll-s3-search-empty">Nama atau jadwal tidak ditemukan. Coba kata kunci lain.</div>';return;}
+ box.innerHTML=matches.map(m=>'<button type="button" role="option" data-s3-search-round="'+m.round+'" data-s3-search-week="'+m.week+'" data-s3-search-id="'+m.id+'"><span>'+(m.home+' vs '+m.away)+'</span><small>'+(m.round===1?'Putaran 1':'Putaran 2')+' · Pekan '+m.week+'</small></button>').join('');
+}
+$('s3-player-search').addEventListener('input',e=>searchSeason3Player(e.target.value));
+$('admin-season3-panel').addEventListener('click',e=>{
+ const result=e.target.closest('[data-s3-search-id]');
+ if(!result)return;
+ s3Round=Number(result.dataset.s3SearchRound);s3Week=Number(result.dataset.s3SearchWeek);
+ const matchIdToFocus=result.dataset.s3SearchId;
+ renderSeason3QuickInput();
+ $('s3-search-results').classList.add('hidden');
+ $('s3-player-search').value='';
+ const row=$('s3-row-'+matchIdToFocus);
+ if(row){row.classList.add('search-highlight');row.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>row.classList.remove('search-highlight'),2600);}
+});
 
 $('admin-season3-panel').addEventListener('change',e=>{
  if(e.target.id==='s3-week-select'){s3Week=Number(e.target.value);renderSeason3QuickInput();}
