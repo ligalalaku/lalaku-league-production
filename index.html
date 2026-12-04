@@ -195,8 +195,9 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 
 /* Movable floating notification bell: long-press then drag */
 .notification-wrap{position:fixed!important;top:174px;right:16px;left:auto;z-index:1200;width:48px;height:48px;touch-action:none}
-#notificationButton{width:48px;height:48px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 7px 22px #0008,0 0 12px #d7b66a30}
-#notificationButton.is-dragging{cursor:grabbing;transform:scale(1.08);border-color:#f0d99c;box-shadow:0 10px 28px #000b,0 0 18px #d7b66a88}
+#notificationButton{width:48px;height:48px;display:grid;place-items:center;padding:0;border:0!important;border-radius:50%;background:transparent!important;color:#f7f8fb!important;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:none!important;outline:none!important}
+#notificationButton svg,#notificationButton .icon{filter:drop-shadow(0 0 5px #e5c37b88)}
+#notificationButton.is-dragging{cursor:grabbing;transform:scale(1.12);border:0!important;background:transparent!important;box-shadow:none!important}
 .notification-panel{top:56px;left:0;right:auto}
 .notification-wrap.panel-left .notification-panel{left:auto;right:0}
 .notification-wrap.drag-ready:after{content:"TAHAN & GESER";position:absolute;top:52px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 7px;border:1px solid #8e784d;border-radius:7px;background:#111923;color:#e7d19a;font-size:9px;letter-spacing:.08em;pointer-events:none}
@@ -216,6 +217,14 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 .notification-wrap.drag-ready:before,.notification-wrap.drag-ready:after,#notificationButton:before,#notificationButton:after{animation-play-state:paused}
 #notificationButton.is-dragging{animation:none}
 @media(prefers-reduced-motion:reduce){.notification-wrap:before,.notification-wrap:after,#notificationButton,#notificationButton:before,#notificationButton:after{animation:none!important}}
+
+
+/* Remove the old circular button frame; keep only the bell glyph and radar waves */
+.notification-wrap{width:48px;height:48px;background:transparent!important;border:0!important;box-shadow:none!important}
+#notificationButton{appearance:none;-webkit-appearance:none;border:0!important;outline:0!important;background:transparent!important}
+#notificationButton:focus-visible{outline:2px solid #e5c37b!important;outline-offset:5px}
+#notificationButton:before,#notificationButton:after{border:0!important;border-radius:50%;background:transparent!important;box-shadow:0 0 0 1.5px rgba(95,174,238,.72),0 0 12px rgba(66,157,231,.36)}
+.notification-wrap:before,.notification-wrap:after{border-color:rgba(92,171,235,.58)!important}
 
 </style>
 </head>
