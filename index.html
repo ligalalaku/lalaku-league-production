@@ -561,7 +561,7 @@ function searchSeason3Player(query){
  const matches=[];
  for(let round=1;round<=2;round++){
   const schedule=round===1?firstRound:secondRound;
-  schedule.forEach((week,games)=>games.forEach(([homeName,awayName],index)=>{
+  schedule.forEach((games,week)=>games.forEach(([homeName,awayName],index)=>{
    if((homeName+' '+awayName).toLocaleLowerCase('id').includes(term)){
     matches.push({round,week:week+1,index,home:homeName,away:awayName,id:matchId(round,week+1,index)});
    }
