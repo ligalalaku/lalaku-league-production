@@ -202,6 +202,21 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 .notification-wrap.drag-ready:after{content:"TAHAN & GESER";position:absolute;top:52px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 7px;border:1px solid #8e784d;border-radius:7px;background:#111923;color:#e7d19a;font-size:9px;letter-spacing:.08em;pointer-events:none}
 @media(max-width:760px){.notification-wrap{top:174px;right:12px}.notification-panel{width:min(340px,calc(100vw - 24px))}}
 
+
+/* Soft radar / sound-wave pulse around the floating notification bell */
+.notification-wrap{isolation:isolate}
+.notification-wrap:before,.notification-wrap:after{content:"";position:absolute;inset:-7px;border:2px solid rgba(224,190,112,.72);border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transform:scale(.78);animation:llRadarPulse 2.8s ease-out infinite}
+.notification-wrap:after{animation-delay:1.4s;border-color:rgba(104,177,232,.66)}
+#notificationButton{position:relative;z-index:1;overflow:visible;animation:llBellGlow 2.8s ease-in-out infinite}
+#notificationButton:before,#notificationButton:after{content:"";position:absolute;inset:-4px;border:1.5px solid rgba(229,195,123,.68);border-radius:50%;pointer-events:none;opacity:0;animation:llSoundWave 2.8s ease-out infinite}
+#notificationButton:after{animation-delay:1.4s;border-color:rgba(112,186,238,.72)}
+@keyframes llRadarPulse{0%{opacity:.78;transform:scale(.78)}75%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes llSoundWave{0%{opacity:.85;transform:scale(.9)}70%,100%{opacity:0;transform:scale(1.7)}}
+@keyframes llBellGlow{0%,100%{box-shadow:0 7px 22px #0008,0 0 8px #d7b66a24}50%{box-shadow:0 7px 24px #0009,0 0 18px #d7b66a88}}
+.notification-wrap.drag-ready:before,.notification-wrap.drag-ready:after,#notificationButton:before,#notificationButton:after{animation-play-state:paused}
+#notificationButton.is-dragging{animation:none}
+@media(prefers-reduced-motion:reduce){.notification-wrap:before,.notification-wrap:after,#notificationButton,#notificationButton:before,#notificationButton:after{animation:none!important}}
+
 </style>
 </head>
 <body>
