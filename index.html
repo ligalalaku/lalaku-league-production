@@ -192,6 +192,16 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 #admin-area #admin-login-panel,#admin-area #admin-score-panel{max-width:none!important;margin:12px 0!important}
 @media(max-width:640px){.ll-admin-area{padding:0 10px;margin:15px auto}.ll-admin-area-heading{align-items:flex-start;flex-direction:column;padding:16px}.ll-admin-area-heading h2{font-size:1.2rem}}
 
+
+/* Movable floating notification bell: long-press then drag */
+.notification-wrap{position:fixed!important;top:174px;right:16px;left:auto;z-index:1200;width:48px;height:48px;touch-action:none}
+#notificationButton{width:48px;height:48px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 7px 22px #0008,0 0 12px #d7b66a30}
+#notificationButton.is-dragging{cursor:grabbing;transform:scale(1.08);border-color:#f0d99c;box-shadow:0 10px 28px #000b,0 0 18px #d7b66a88}
+.notification-panel{top:56px;left:0;right:auto}
+.notification-wrap.panel-left .notification-panel{left:auto;right:0}
+.notification-wrap.drag-ready:after{content:"TAHAN & GESER";position:absolute;top:52px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 7px;border:1px solid #8e784d;border-radius:7px;background:#111923;color:#e7d19a;font-size:9px;letter-spacing:.08em;pointer-events:none}
+@media(max-width:760px){.notification-wrap{top:174px;right:12px}.notification-panel{width:min(340px,calc(100vw - 24px))}}
+
 </style>
 </head>
 <body>
@@ -492,6 +502,41 @@ const notificationSeenKey='lalakuLeagueSeason2_notificationsSeenAt';
    $('bellDot').classList.toggle('hidden',unread===0);$('notificationButton').setAttribute('aria-label',unread?'Notifikasi, '+unread+' pembaruan belum dibaca':'Notifikasi');$('notificationButton').title=unread?unread+' pembaruan belum dibaca':'Notifikasi';
  }
  $('notificationButton').addEventListener('click',()=>{const panel=$('notificationPanel'),opening=panel.classList.contains('hidden');panel.classList.toggle('hidden',!opening);$('notificationButton').setAttribute('aria-expanded',String(opening));if(opening)renderNotifications();});
+
+let notificationSuppressClick=false,notificationHoldTimer=null,notificationDragging=false,notificationPointerId=null,notificationStartX=0,notificationStartY=0,notificationOriginX=0,notificationOriginY=0;
+const notificationWrap=$('notificationButton').closest('.notification-wrap'),notificationButton=$('notificationButton');
+function placeNotification(x,y,save){
+ const maxX=Math.max(0,window.innerWidth-notificationWrap.offsetWidth),maxY=Math.max(0,window.innerHeight-notificationWrap.offsetHeight);
+ x=Math.max(0,Math.min(maxX,x));y=Math.max(0,Math.min(maxY,y));
+ notificationWrap.style.left=x+'px';notificationWrap.style.top=y+'px';notificationWrap.style.right='auto';notificationWrap.style.bottom='auto';
+ notificationWrap.classList.toggle('panel-left',x>window.innerWidth/2);
+ if(save){try{localStorage.setItem('lalakuNotificationPosition',JSON.stringify({x,y}));}catch(_){}}
+}
+try{const saved=JSON.parse(localStorage.getItem('lalakuNotificationPosition')||'null');if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y))placeNotification(saved.x,saved.y,false);}catch(_){}
+notificationButton.addEventListener('pointerdown',event=>{
+ if(event.button!==undefined&&event.button!==0)return;
+ notificationPointerId=event.pointerId;notificationStartX=event.clientX;notificationStartY=event.clientY;
+ const rect=notificationWrap.getBoundingClientRect();notificationOriginX=rect.left;notificationOriginY=rect.top;
+ notificationDragging=false;notificationSuppressClick=false;notificationWrap.classList.add('drag-ready');
+ notificationHoldTimer=setTimeout(()=>{notificationDragging=true;notificationButton.classList.add('is-dragging');try{notificationButton.setPointerCapture(notificationPointerId);}catch(_){}},420);
+});
+notificationButton.addEventListener('pointermove',event=>{
+ if(notificationPointerId!==event.pointerId)return;
+ const dx=event.clientX-notificationStartX,dy=event.clientY-notificationStartY;
+ if(!notificationDragging&&Math.hypot(dx,dy)>12){clearTimeout(notificationHoldTimer);notificationWrap.classList.remove('drag-ready');return;}
+ if(notificationDragging){event.preventDefault();placeNotification(notificationOriginX+dx,notificationOriginY+dy,false);}
+});
+function finishNotificationDrag(event){
+ if(notificationPointerId!==event.pointerId)return;
+ clearTimeout(notificationHoldTimer);notificationWrap.classList.remove('drag-ready');
+ if(notificationDragging){const r=notificationWrap.getBoundingClientRect();placeNotification(r.left,r.top,true);notificationSuppressClick=true;setTimeout(()=>notificationSuppressClick=false,350);notificationButton.classList.remove('is-dragging');}
+ notificationDragging=false;notificationPointerId=null;
+}
+notificationButton.addEventListener('pointerup',finishNotificationDrag);
+notificationButton.addEventListener('pointercancel',finishNotificationDrag);
+notificationButton.addEventListener('click',event=>{if(notificationSuppressClick){event.preventDefault();event.stopImmediatePropagation();notificationSuppressClick=false;}},true);
+window.addEventListener('resize',()=>{const r=notificationWrap.getBoundingClientRect();placeNotification(r.left,r.top,true);});
+
  $('markNotificationsRead').addEventListener('click',()=>{const latest=notificationRecords().reduce((m,s)=>Math.max(m,s.updatedAt||0),0);localStorage.setItem(notificationSeenKey,String(Math.max(Date.now(),latest)));renderNotifications();});
  document.addEventListener('click',e=>{if(!e.target.closest('.notification-wrap')){$('notificationPanel').classList.add('hidden');$('notificationButton').setAttribute('aria-expanded','false');}});
 renderAdminFixtures();
