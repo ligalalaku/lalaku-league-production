@@ -239,6 +239,27 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 
 .ll-s3-search{position:relative;margin:16px 0 12px}.ll-s3-search label{display:block;margin-bottom:7px;color:#e8d5a7;font-size:.84rem;font-weight:800}.ll-s3-search input{box-sizing:border-box;width:100%;min-height:46px;padding:11px 14px;border:1px solid #627286;border-radius:11px;background:#0c1521;color:#fff;font-size:.95rem}.ll-s3-search input:focus{outline:2px solid #d7b66a;outline-offset:1px}.ll-s3-search small{display:block;margin-top:6px;color:#aeb9c6;font-size:.72rem}.ll-s3-search-results{position:relative;z-index:5;display:grid;gap:6px;max-height:300px;overflow:auto;margin-top:8px;padding:8px;border:1px solid #536273;border-radius:12px;background:#101b29;box-shadow:0 12px 28px #0008}.ll-s3-search-results.hidden{display:none}.ll-s3-search-results button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 12px;border:1px solid #34465a;border-radius:9px;background:#172638;color:#f3f1eb;text-align:left}.ll-s3-search-results button:active{background:#34465a}.ll-s3-search-results button span{font-size:.82rem}.ll-s3-search-results button small{margin:0;color:#e2c985;white-space:nowrap}.ll-s3-search-empty{padding:12px;color:#b9c2cc;font-size:.82rem}.ll-s3-match-row.search-highlight{background:#35452f!important;outline:2px solid #d8bd7e;outline-offset:-2px;transition:background .3s}
 
+
+/* Season-aware navigation: placed beneath the selected season hero */
+.ll-header{justify-content:flex-start;margin-bottom:12px}
+.ll-brand{width:100%;justify-content:flex-start}
+.ll-season-switcher{margin-bottom:14px}
+#ll-primary-nav{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:0 0 2px;padding:10px;border:1px solid #38506a;border-radius:15px;background:linear-gradient(110deg,#0d1b2bF5,#101b29F5);box-shadow:0 8px 24px #0005}
+#ll-primary-nav .ll-nav-link{padding:10px 15px;border:1px solid transparent}
+#ll-primary-nav .ll-nav-link.active{background:linear-gradient(120deg,#e5d09b,#c4a665);color:#171a20}
+#ll-primary-nav .ll-admin-link{margin-left:6px}
+.ll-menu-toggle{display:none!important}
+@media(max-width:760px){
+ .ll-header{display:flex;padding:9px 12px;margin-bottom:12px}
+ .ll-brand{width:100%;justify-content:flex-start}
+ .ll-logo{width:46px;height:46px}
+ .ll-title-image{max-width:calc(100vw - 105px)}
+ #ll-primary-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px;margin-bottom:12px}
+ #ll-primary-nav .ll-nav-link{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 4px;font-size:.76rem;white-space:normal}
+ #ll-primary-nav .ll-nav-link[hidden]{display:none!important}
+ #ll-primary-nav .ll-admin-link{grid-column:1/-1;margin:0;text-align:center;padding:10px}
+}
+
 </style>
 </head>
 <body>
@@ -271,16 +292,9 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
     <div class="ll-brand">
       <img class="ll-logo" src="lalaku-logo.png" alt="Logo Lalaku League">
       <img class="ll-title-image" src="lalaku-season-2-title.png" alt="Lalaku League" loading="eager">
-      <button class="ll-menu-toggle" id="ll-menu-toggle" type="button" aria-expanded="false" aria-controls="ll-primary-nav" aria-label="Buka menu"><span></span><span></span><span></span></button>
+      
     </div>
-    <nav class="ll-nav" id="ll-primary-nav" aria-label="Navigasi utama">
-      <button class="ll-nav-link active" data-page="home">Beranda</button>
-      <button class="ll-nav-link" data-page="matches">Pertandingan</button>
-      <button class="ll-nav-link" data-page="standings">Klasemen</button>
-      <button class="ll-nav-link" data-page="players">Pemain</button>
-      <button class="ll-nav-link" data-page="info">Informasi</button>
-      <button class="ll-admin-link" id="ll-admin-jump" type="button">Admin Login</button>
-    </nav>
+
   </header>
   <div class="ll-season-switcher" role="tablist" aria-label="Pilih musim Lalaku League">
     <span class="ll-season-switch-label">PILIH MUSIM</span>
@@ -299,6 +313,14 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
         </div>
         <div class="ll-hero-art" aria-hidden="true"></div>
       </section>
+    <nav class="ll-nav" id="ll-primary-nav" aria-label="Navigasi utama">
+      <button class="ll-nav-link active" data-page="home">Beranda</button>
+      <button class="ll-nav-link" data-page="matches">Pertandingan</button>
+      <button class="ll-nav-link" data-page="standings">Klasemen</button>
+      <button class="ll-nav-link" data-page="players">Pemain</button>
+      <button class="ll-nav-link" data-page="info">Informasi</button>
+      <button class="ll-admin-link" id="ll-admin-jump" type="button">Admin Login</button>
+    </nav>
       <section class="ll-stat-strip" aria-label="Ringkasan sejarah liga">
         <div><span class="ll-stat-icon">◷</span><span><b>3 MUSIM</b><small>Perjalanan Lalaku League</small></span></div>
         <div><span class="ll-stat-icon">♙</span><span><b>ARSIP KOMPETISI</b><small>Season 1 dan Season 2</small></span></div>
@@ -396,7 +418,9 @@ let activeSeason=3;
 function updateSeasonTabs(){
  updateAdminSeasonPanels();
  document.querySelectorAll('.ll-season-tab').forEach(tab=>{const active=Number(tab.dataset.season)===activeSeason;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
- document.querySelectorAll('.ll-nav-link').forEach(link=>{link.hidden=activeSeason!==2&&link.dataset.page!=='home';});
+ document.querySelectorAll('.ll-nav-link').forEach(link=>{link.hidden=activeSeason===1&&link.dataset.page!=='home';});
+ if(activeSeason===3){const hero=home.querySelector('.ll-hero');if(hero&&llNav.parentElement!==home)hero.insertAdjacentElement('afterend',llNav);}
+ else if(detail&&llNav.parentElement!==detail)detail.insertAdjacentElement('beforebegin',llNav);
 }
 function switchSeason(season){
  activeSeason=Number(season);updateSeasonTabs();
@@ -426,7 +450,7 @@ function switchSeason(season){
 
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
 $('ll-admin-jump').addEventListener('click',()=>{home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'});});
-$('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');if(activeSeason===3){const hero=home.querySelector('.ll-hero');if(hero)hero.insertAdjacentElement('afterend',llNav);}window.scrollTo({top:0,behavior:'smooth'});});
 
 function isAdmin(user=auth.currentUser){return !!user&&user.uid===ADMIN_UID;}
 // Login/logout handlers: explicit bindings for both admin controls.
@@ -478,7 +502,7 @@ function formChip(result){const cls=result==='M'?'form-win':result==='K'?'form-l
 function renderPlayers(){return `<p class="muted">Pilih kartu pemain untuk melihat profil, statistik, dan riwayat pertandingan.</p><div class="player-grid">${players.map(p=>`<button class="player-card" data-player="${p}"><span class="player-card-art"><img class="player-photo" src="${playerImageFile(p)}" alt="Foto ${p}" loading="lazy"><span class="player-shield">LALAKU · S2</span></span><span class="player-card-name"><strong>${p}</strong><small>e_FOOTBALL · SEASON 2</small></span></button>`).join('')}</div>`;}
 function setActiveCard(page){document.querySelectorAll('.menu-card').forEach(card=>{const active=card.dataset.page===page||page==='schedule'&&card.dataset.page==='matches';card.classList.toggle('active',active);if(active)card.setAttribute('aria-current','page');else card.removeAttribute('aria-current');});}
 function showDashboard(){currentPage='home';currentProfile=null;setActiveCard('home');home.classList.remove('hidden');detail.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-function openPage(page){if(page==='matches')page='schedule';if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else body=`<h3>Identitas Liga</h3><p class="muted">e_Football Lalaku League Season 2 — COMPETE • CONQUER • BECOME LEGEND.</p><div class="stats"><div class="stat"><span>Peserta</span><b>12</b></div><div class="stat"><span>Matchday</span><b>22</b></div><div class="stat"><span>Total laga</span><b>132</b></div></div><h3>Format Kompetisi</h3><p>Setiap pemain bertemu 11 lawan sebanyak dua kali. Setiap putaran terdiri dari 11 matchday, enam pertandingan per matchday, dengan kandang dan tandang dibalik pada pertemuan kedua.</p>`;detail.innerHTML=`<button class="btn secondary" data-page="home">← Kembali ke Menu Utama</button><h2>${titles[page]||'Informasi Liga'}</h2>${body}`;if(page==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'});}
+function openPage(page){if(page==='matches')page='schedule';if(activeSeason===3&&llNav.parentElement!==home){const hero=home.querySelector('.ll-hero');if(hero)hero.insertAdjacentElement('afterend',llNav);}else if(activeSeason!==3&&llNav.parentElement!==detail)detail.insertAdjacentElement('beforebegin',llNav);if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else body=`<h3>Identitas Liga</h3><p class="muted">e_Football Lalaku League Season 2 — COMPETE • CONQUER • BECOME LEGEND.</p><div class="stats"><div class="stat"><span>Peserta</span><b>12</b></div><div class="stat"><span>Matchday</span><b>22</b></div><div class="stat"><span>Total laga</span><b>132</b></div></div><h3>Format Kompetisi</h3><p>Setiap pemain bertemu 11 lawan sebanyak dua kali. Setiap putaran terdiri dari 11 matchday, enam pertandingan per matchday, dengan kandang dan tandang dibalik pada pertemuan kedua.</p>`;detail.innerHTML=`<button class="btn secondary" data-page="home">← Kembali ke Menu Utama</button><h2>${titles[page]||'Informasi Liga'}</h2>${body}`;if(page==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'});}
 function openPlayer(name){currentPage='profile';currentProfile=name;setActiveCard('players');home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.remove('standings-page');detail.innerHTML=renderPlayerProfile(name);window.scrollTo({top:0,behavior:'smooth'});}
 /* SMART BACK NAVIGATION + SCROLL RESTORATION
    UI history only: no Firebase writes and no match-score data changes. */
