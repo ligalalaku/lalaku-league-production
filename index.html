@@ -260,6 +260,87 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
  #ll-primary-nav .ll-admin-link{grid-column:1/-1;margin:0;text-align:center;padding:10px}
 }
 
+
+/* ==========================================================
+   LALAKU LEAGUE — BALANCED PREMIUM DESIGN SYSTEM
+   Foundation tokens for all public, competition and admin pages.
+   Visual direction: Midnight Sapphire & Champagne Gold.
+   ========================================================== */
+:root{
+  --ll-color-bg:#091426;
+  --ll-color-surface:#10213a;
+  --ll-color-surface-raised:#142b49;
+  --ll-color-surface-soft:#192f4b;
+  --ll-color-gold:#d8b875;
+  --ll-color-gold-soft:#f0dfb7;
+  --ll-color-ivory:#f2f0e9;
+  --ll-color-text-muted:#aeb9c8;
+  --ll-color-line:#344b68;
+  --ll-radius-sm:9px;
+  --ll-radius-md:14px;
+  --ll-radius-lg:18px;
+  --ll-shadow-soft:0 8px 24px rgba(0,0,0,.22);
+  --ll-shadow-raised:0 14px 34px rgba(0,0,0,.28);
+  --ll-space-1:4px;
+  --ll-space-2:8px;
+  --ll-space-3:12px;
+  --ll-space-4:16px;
+  --ll-space-5:20px;
+  --ll-space-6:24px;
+  --bg:var(--ll-color-bg);
+  --panel:var(--ll-color-surface);
+  --gold:var(--ll-color-gold);
+  --gold2:var(--ll-color-gold-soft);
+  --line:var(--ll-color-line);
+  --muted:var(--ll-color-text-muted);
+  --white:var(--ll-color-ivory);
+}
+body{color:var(--ll-color-ivory)}
+.page-panel,.ll-upcoming,.ll-season-section,.ll-admin-area-heading{
+  border-color:rgba(116,145,177,.28);
+  border-radius:var(--ll-radius-lg);
+  box-shadow:var(--ll-shadow-soft);
+}
+.page-panel h2,.ll-section-heading h2{color:var(--ll-color-ivory)}
+.page-panel p,.muted,.ll-section-heading p{color:var(--ll-color-text-muted)}
+.btn,.ll-primary-btn{
+  border-radius:var(--ll-radius-sm);
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.btn:not(:disabled):hover,.ll-primary-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:focus-visible,.ll-primary-btn:focus-visible,
+.round-tab:focus-visible,.matchday-tab:focus-visible,
+.ll-season-tab:focus-visible,.ll-nav-link:focus-visible,.ll-admin-link:focus-visible{
+  outline:2px solid var(--ll-color-gold-soft);
+  outline-offset:3px;
+}
+.stat,.dashboard-block,.recent-result,.profile-form-row{
+  border-color:rgba(116,145,177,.28);
+}
+.stat span,.dashboard-block .muted{color:var(--ll-color-text-muted)}
+.stat b,.dashboard-stats .stat b{color:var(--ll-color-gold-soft)}
+.round-tab,.matchday-tab{
+  border-color:rgba(116,145,177,.38);
+  border-radius:var(--ll-radius-sm);
+}
+.round-tab.active,.ll-season-tab.active{
+  background:linear-gradient(135deg,#f0dfb7 0%,#d8b875 58%,#b9914b 100%);
+  border-color:#f0dfb7;
+  color:#172033;
+}
+.standings-wrap{border-color:rgba(116,145,177,.34);border-radius:var(--ll-radius-md)}
+.standings-table th{background:linear-gradient(180deg,#1b3554,#142b49);color:var(--ll-color-gold-soft)}
+.standings-table td{border-bottom-color:rgba(116,145,177,.2)}
+.player-card{border-color:rgba(216,184,117,.55);border-radius:var(--ll-radius-md);box-shadow:var(--ll-shadow-soft)}
+.admin-login-grid input,.admin-login-grid select,.admin-match-select select,
+.admin-score-input,.admin-fixture-score input{
+  border-color:rgba(116,145,177,.48);
+  border-radius:var(--ll-radius-sm);
+}
+@media(prefers-reduced-motion:reduce){
+  .btn,.ll-primary-btn{transition:none}
+}
+
 </style>
 </head>
 <body>
