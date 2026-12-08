@@ -1264,7 +1264,8 @@ $('admin-score-panel').addEventListener('click',async e=>{
   if(!isAdmin()){ $('admin-save-status').textContent='Ditolak: akun ini bukan UID admin yang diizinkan.';return; }
   const sourceButton=liveButton||saveButton;
   const id=liveButton?liveButton.dataset.adminLive:saveButton.dataset.adminSave,round=Number(sourceButton.dataset.round),day=Number(sourceButton.dataset.day),homeName=sourceButton.dataset.home,awayName=sourceButton.dataset.away;
-  const hv=$(`admin-home-${id}`).value,av=$(`admin-away-${id}`).value;
+  let hv=$(`admin-home-${id}`).value,av=$(`admin-away-${id}`).value;
+  if(liveButton){const prior=scores[id]||{};if(hv==='')hv=String(Number.isInteger(prior.homeScore)?prior.homeScore:0);if(av==='')av=String(Number.isInteger(prior.awayScore)?prior.awayScore:0);}
   if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){$('admin-save-status').textContent=`Masukkan dua skor bulat 0 atau lebih untuk ${homeName} vs ${awayName}.`;return;}
   const oldRecord=scores[id]||{},isStartingLive=!!liveButton&&String(oldRecord.status||'').toLowerCase()!=='live',status=liveButton?(isStartingLive?'live':'played'):'played';
   const record={matchId:id,season:2,round,matchday:day,home:homeName,away:awayName,homeScore:Number(hv),awayScore:Number(av),status,updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
