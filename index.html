@@ -915,7 +915,7 @@ function switchSeason(season){
 
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
 $('ll-admin-jump').addEventListener('click',()=>{currentPage='admin';syncPrimaryNavActive('admin');home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'});});
-$('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);window.scrollTo({top:0,behavior:'smooth'});});
+$('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');currentPage='home';syncPrimaryNavActive('home');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);window.scrollTo({top:0,behavior:'smooth'});});
 
 function isAdmin(user=auth.currentUser){return !!user&&user.uid===ADMIN_UID;}
 // Login/logout handlers: explicit bindings for both admin controls.
