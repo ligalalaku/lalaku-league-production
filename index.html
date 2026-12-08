@@ -1020,7 +1020,7 @@ function s3PublicSearchMatches(query){
  return found;
 }
 function renderSeason3PublicSchedule(){
- const weeks=season3FirstRound.length,views=[['all','JADWAL LENGKAP'],['results','HASIL PERTANDINGAN'],['search','CARI PERTANDINGAN']];
+ const weeks=season3FirstRound.length,views=[['all','JADWAL LENGKAP'],['results','HASIL PERTANDINGAN']];
  const round=s3PublicRound,week=s3PublicWeek;
  let fixtures=s3PublicFixtures(round,week),body='';
  if(s3PublicView==='results'){
@@ -1033,7 +1033,7 @@ function renderSeason3PublicSchedule(){
  const suggestions=s3PublicQuery.trim()&&s3PublicView!=='results'?s3PublicSearchMatches(s3PublicQuery):[];
  const suggestionHtml=suggestions.length?'<div class="s3-public-player-suggestions" role="listbox" aria-label="Hasil pencarian pertandingan">'+suggestions.map(f=>'<button type="button" class="s3-public-player-option" data-s3-pick-fixture="'+f.id+'" data-s3-round="'+f.round+'" data-s3-week="'+f.matchday+'"><span><b>'+f.home+' vs '+f.away+'</b><small>PUTARAN '+(f.round===1?'PERTAMA':'KEDUA')+' · MATCH '+f.matchday+'</small></span><span>BUKA JADWAL →</span></button>').join('')+'</div>':'';
  const controls='<label>PUTARAN<select id="s3-public-round"><option value="1" '+(round===1?'selected':'')+'>PUTARAN PERTAMA</option><option value="2" '+(round===2?'selected':'')+'>PUTARAN KEDUA</option></select></label><label>MATCH<select id="s3-public-week-select">'+Array.from({length:weeks},(_,i)=>'<option value="'+(i+1)+'" '+(week===i+1?'selected':'')+'>MATCH '+(i+1)+'</option>').join('')+'</select></label><label>CARI PEMAIN / LAWAN<input id="s3-public-search" type="search" value="'+s3PublicQuery.replace(/"/g,'&quot;')+'" placeholder="Ketik nama pemain..."></label>';
- return '<div class="s3-public"><section class="s3-public-hero"><span class="s3-public-kicker">OFFICIAL MATCH CENTER · LALAKU LEAGUE</span><h2>JADWAL PERTANDINGAN SEASON 3</h2><p>Temukan jadwal pertandingan dengan memilih match atau mencari nama pemain.</p></section><div class="s3-public-stats"><div class="s3-public-stat"><b>15</b><small>PEMAIN</small></div><div class="s3-public-stat"><b>2</b><small>PUTARAN</small></div><div class="s3-public-stat"><b>30</b><small>PEKAN TOTAL</small></div><div class="s3-public-stat"><b>210</b><small>TOTAL PERTANDINGAN</small></div></div><div class="s3-public-views" role="tablist" aria-label="Mode jadwal">'+views.map(([id,label])=>'<button type="button" class="s3-public-view '+(s3PublicView===id?'active':'')+'" data-s3-public-view="'+id+'" role="tab" aria-selected="'+(s3PublicView===id)+'">'+label+'</button>').join('')+'</div><div class="s3-public-controls">'+controls+'</div>'+suggestionHtml+'<section class="s3-public-section">'+body+'</section><p class="s3-public-hint">Jadwal otomatis mengikuti format resmi Season 3. Setiap pemain bertemu 14 lawan sebanyak dua kali. Skor dan status pertandingan diperbarui dari Firebase Production.</p></div>';
+ return '<div class="s3-public"><section class="s3-public-hero"><span class="s3-public-kicker">OFFICIAL MATCH CENTER · LALAKU LEAGUE</span><h2>JADWAL PERTANDINGAN SEASON 3</h2><p>Temukan jadwal pertandingan dengan memilih match atau mencari nama pemain.</p></section><div class="s3-public-views" role="tablist" aria-label="Mode jadwal">'+views.map(([id,label])=>'<button type="button" class="s3-public-view '+(s3PublicView===id?'active':'')+'" data-s3-public-view="'+id+'" role="tab" aria-selected="'+(s3PublicView===id)+'">'+label+'</button>').join('')+'</div><div class="s3-public-controls">'+controls+'</div>'+suggestionHtml+'<section class="s3-public-section">'+body+'</section><p class="s3-public-hint">Jadwal otomatis mengikuti format resmi Season 3. Setiap pemain bertemu 14 lawan sebanyak dua kali. Skor dan status pertandingan diperbarui dari Firebase Production.</p></div>';
 }
 function renderSchedule(){
  if(activeSeason===3)return renderSeason3PublicSchedule();
@@ -1468,5 +1468,18 @@ showDashboard();
 .s3-public-player-option span{color:#f2ce69;font-size:.61rem;white-space:nowrap}.s3-public-player-option{min-height:52px}.s3-public-player-option>span:first-child{display:flex;flex-direction:column;gap:3px}.s3-public-player-option small{color:#9fb2c9;font-size:.58rem;font-weight:700}.s3-public-fixture-target{outline:2px solid #f2ce69!important;background:linear-gradient(90deg,#73551c55,#122942)!important;box-shadow:0 0 18px #f2ce6940}
 @media(max-width:680px){.s3-public-week-layout{grid-template-columns:100px minmax(0,1fr)!important;align-items:start}.s3-public-week-list{display:flex!important;max-height:455px!important;overflow-y:auto!important;grid-template-columns:none!important}.s3-public-week-btn{min-height:35px;padding:8px 6px!important;font-size:.65rem!important}.s3-public-fixture{grid-template-columns:31px minmax(0,1fr)!important;gap:6px;padding:11px 6px;min-height:78px}.s3-public-table-head{grid-template-columns:31px minmax(0,1fr)!important;padding:10px 6px}.s3-public-teams{grid-template-columns:minmax(0,1fr) 91px minmax(0,1fr)!important;gap:3px}.s3-public-team{font-size:.7rem}.s3-public-center .s3-public-vs{font-size:.76rem}.s3-public-center .s3-public-status{min-width:84px;width:auto;padding:5px 4px;font-size:.49rem}.s3-public-match-no{width:29px;height:29px}.s3-public-player-option{font-size:.72rem}}
 @media(max-width:370px){.s3-public-week-layout{grid-template-columns:88px minmax(0,1fr)!important}.s3-public-teams{grid-template-columns:minmax(0,1fr) 78px minmax(0,1fr)!important}.s3-public-center .s3-public-status{min-width:74px;font-size:.45rem}.s3-public-team{font-size:.64rem}}
+</style>
+
+<style id="ll-s3-public-layout-final">
+/* Season 3: ringkas, dua tab seimbang, dan daftar MATCH setinggi tabel fixture */
+.s3-public-views{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.s3-public-view{min-height:44px}
+.s3-public-week-layout{align-items:stretch!important}
+.s3-public-week-list{align-self:stretch!important;height:100%!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
+@media(max-width:680px){
+ .s3-public-views{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .s3-public-week-layout{align-items:stretch!important}
+ .s3-public-week-list{height:100%!important;min-height:0!important;max-height:none!important;overflow-y:auto!important}
+}
 </style>
 </body></html>
