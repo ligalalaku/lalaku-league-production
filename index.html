@@ -560,6 +560,24 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .ll-header-actions .ll-season-switcher{grid-template-columns:repeat(3,minmax(112px,clamp(112px,10vw,160px)))!important}
  .ll-reference-stats>div{height:66px!important;min-height:66px!important}
 }
+
+/* Extra-short feature panels: reduce vertical footprint while keeping copy readable */
+.ll-feature-grid .ll-upcoming{padding:9px 12px!important}
+.ll-feature-grid .ll-section-heading{margin-bottom:6px!important}
+.ll-match-empty{min-height:66px!important;padding:8px!important;gap:8px!important}
+.ll-feature-grid .ll-readiness-flow{margin-top:6px!important;gap:5px!important}
+.ll-feature-grid .ll-match-cta{margin-top:6px!important;padding:6px 10px!important}
+.ll-info-checks{gap:6px!important;margin:7px 0!important}
+.ll-info-checks i{width:17px!important;height:17px!important;flex-basis:17px!important}
+.ll-info-wait{margin:7px 0!important;padding:6px 9px!important}
+@media(max-width:760px){
+ .ll-feature-grid .ll-upcoming{padding:8px 9px!important}
+ .ll-match-empty{min-height:60px!important;padding:7px!important}
+ .ll-feature-grid .ll-readiness-flow{margin-top:5px!important}
+ .ll-feature-grid .ll-match-cta{margin-top:5px!important;padding:6px 9px!important}
+ .ll-info-checks{gap:5px!important;margin:6px 0!important}
+ .ll-info-wait{margin:6px 0!important;padding:6px 8px!important}
+}
 </style>
 
 <style id="ll-season-switcher-spacing">
