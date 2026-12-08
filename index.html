@@ -1528,4 +1528,31 @@ showDashboard();
 }
 </style>
 
+<style id="ll-s3-search-no-zoom">
+/* Hindari auto-zoom browser saat kolom pencarian Season 3 disentuh di ponsel.
+   Ukuran teks 16px adalah ambang aman Safari/iOS dan tetap nyaman dibaca. */
+.s3-public input[type="search"],
+.s3-public input[type="text"],
+.s3-public select,
+#s3-player-search{
+  font-size:16px!important;
+  line-height:1.35!important;
+  -webkit-text-size-adjust:100%;
+}
+.s3-public input[type="search"],
+.s3-public input[type="text"]{
+  box-sizing:border-box;
+  max-width:100%;
+  min-width:0;
+}
+@media(max-width:680px){
+  .s3-public input[type="search"],
+  .s3-public input[type="text"],
+  .s3-public select,
+  #s3-player-search{
+    font-size:16px!important;
+  }
+}
+</style>
+
 </body></html>
