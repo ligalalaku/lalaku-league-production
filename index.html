@@ -627,6 +627,45 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .ll-info-checks li{font-size:.68rem!important}
 }
 </style>
+<style id="ll-feature-panels-extra-compact">
+/* Final compact pass: keep the three readiness steps on one row */
+.ll-feature-grid{align-items:stretch!important}
+.ll-feature-grid .ll-upcoming{padding:8px 10px!important}
+.ll-feature-grid .ll-section-heading{margin-bottom:5px!important}
+.ll-feature-grid .ll-section-heading h2{font-size:1rem!important;margin:2px 0!important}
+.ll-feature-grid .ll-section-heading p{font-size:.64rem!important;line-height:1.25!important}
+.ll-match-empty{min-height:54px!important;padding:6px 8px!important;gap:7px!important}
+.ll-match-empty p{font-size:.61rem!important;line-height:1.3!important;margin-top:3px!important}
+.ll-match-empty strong{font-size:.7rem!important}
+.ll-feature-grid .ll-calendar-icon{width:31px!important;height:31px!important;flex-basis:31px!important}
+.ll-feature-grid .ll-readiness-flow{display:grid!important;grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr)!important;align-items:start!important;gap:3px!important;margin-top:6px!important}
+.ll-feature-grid .ll-readiness-flow>div{gap:4px!important;min-width:0!important}
+.ll-feature-grid .ll-readiness-flow>div>b{width:17px!important;height:17px!important;flex:0 0 17px!important;font-size:.5rem!important}
+.ll-feature-grid .ll-readiness-flow strong{font-size:.54rem!important;line-height:1.15!important}
+.ll-feature-grid .ll-readiness-flow small{font-size:.48rem!important;line-height:1.18!important}
+.ll-feature-grid .ll-readiness-flow>i{font-size:.5rem!important;align-self:center!important}
+.ll-feature-grid .ll-match-cta{margin-top:5px!important;padding:5px 9px!important;font-size:.61rem!important}
+.ll-info-checks{gap:5px!important;margin:6px 0!important}
+.ll-info-checks li{font-size:.65rem!important;line-height:1.2!important}
+.ll-info-checks i{width:16px!important;height:16px!important;flex-basis:16px!important}
+.ll-info-wait{margin:6px 0!important;padding:5px 8px!important;font-size:.61rem!important}
+.ll-season-info>.ll-text-btn{font-size:.61rem!important}
+@media(max-width:760px){
+ .ll-feature-grid .ll-upcoming{padding:7px 8px!important}
+ .ll-feature-grid .ll-section-heading h2{font-size:.92rem!important}
+ .ll-feature-grid .ll-section-heading p{font-size:.59rem!important}
+ .ll-match-empty{min-height:50px!important;padding:5px 6px!important}
+ .ll-match-empty p{font-size:.55rem!important}
+ .ll-feature-grid .ll-readiness-flow{grid-template-columns:minmax(0,1fr) 7px minmax(0,1fr) 7px minmax(0,1fr)!important;gap:2px!important;margin-top:5px!important}
+ .ll-feature-grid .ll-readiness-flow>div{gap:3px!important}
+ .ll-feature-grid .ll-readiness-flow strong{font-size:.49rem!important}
+ .ll-feature-grid .ll-readiness-flow small{font-size:.44rem!important}
+ .ll-feature-grid .ll-readiness-flow>div>b{width:15px!important;height:15px!important;flex-basis:15px!important;font-size:.45rem!important}
+ .ll-feature-grid .ll-match-cta{margin-top:4px!important;padding:5px 7px!important}
+ .ll-info-checks li{font-size:.59rem!important}
+ .ll-info-wait{font-size:.56rem!important}
+}
+</style>
 </head>
 <body>
 
