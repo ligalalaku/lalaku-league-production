@@ -1582,6 +1582,92 @@ html,body{max-width:100%;overflow-x:hidden}
   }
   .s3-public-controls label:last-child{grid-column:1/-1;width:100%;min-width:0}
 }
+
+<style id="ll-s3-clean-borderless">
+/* Season 3 — clean premium: hilangkan bingkai panel, bukan elemen interaktif */
+#detail:has(.s3-public){
+  border:0!important;outline:0!important;box-shadow:none!important;
+  border-radius:0!important;background:transparent!important;
+  padding:0!important;margin:0!important;
+}
+#detail:has(.s3-public) .page-panel,
+#detail:has(.s3-public) .content-panel{
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
+.s3-public{
+  max-width:1120px!important;margin:10px auto 28px!important;
+  padding:0!important;background:transparent!important;
+}
+.s3-public-hero{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:linear-gradient(90deg,#061326ed,#0b2440b8 58%,#071426a8),url("matches-background.webp") center/cover!important;
+  padding:clamp(18px,3vw,28px) 16px!important;
+}
+.s3-public-views{margin:12px 0!important}
+.s3-public-controls{
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:transparent!important;padding:8px 0!important;
+}
+.s3-public-section{
+  margin-top:10px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+.s3-public-section-head{
+  border:0!important;border-bottom:1px solid #ffffff18!important;
+  border-radius:0!important;background:transparent!important;
+  padding:13px 4px!important;
+}
+.s3-public-week-layout{padding:10px 0!important;gap:12px!important}
+.s3-public-week-list{padding-right:5px!important}
+.s3-public-week-btn{
+  border:0!important;border-radius:7px!important;
+  background:#10243b88!important;
+}
+.s3-public-week-btn.active{
+  background:linear-gradient(110deg,#f5d77d,#c18d37)!important;
+}
+.s3-public-table{
+  border:0!important;border-radius:0!important;
+  background:transparent!important;overflow:visible!important;
+}
+.s3-public-table-head{
+  border:0!important;border-bottom:1px solid #d8b65b55!important;
+  background:#10294388!important;
+}
+.s3-public-fixture{
+  border:0!important;border-bottom:1px solid #ffffff12!important;
+  background:transparent!important;
+}
+.s3-public-fixture:last-child{border-bottom:0!important}
+.s3-public-match-no{
+  border:1px solid #b98b3a88!important;background:#17263a88!important;
+}
+.s3-public-bye{
+  border:0!important;border-left:2px solid #c49b4d!important;
+  border-radius:0!important;background:#10243b55!important;
+}
+.s3-public-player-head{border:0!important;background:transparent!important}
+.s3-public-player-fixture{
+  border:0!important;border-bottom:1px solid #ffffff12!important;
+}
+.s3-public-empty{
+  border:0!important;background:transparent!important;
+}
+.s3-public-hint{padding:0 4px!important}
+.s3-public-player-suggestions{
+  border:0!important;border-radius:8px!important;
+  box-shadow:none!important;background:#0b1b2ed9!important;
+}
+.s3-public-player-option{
+  border:0!important;border-bottom:1px solid #ffffff14!important;
+  border-radius:5px!important;box-shadow:none!important;
+}
+@media(max-width:680px){
+  .s3-public{padding:0 2px!important}
+  .s3-public-hero{padding:18px 10px!important}
+  .s3-public-week-layout{padding:8px 0!important}
+}
+</style>
 </style>
 
 </body></html>
