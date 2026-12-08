@@ -261,6 +261,121 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
 }
 
 </style>
+<style id="ll-reference-redesign">
+/* REFERENCE REDESIGN — Lalaku League Production homepage */
+:root{--bg:#050d1b;--panel:#0a1a31;--gold:#f4c94f;--gold2:#ffe9a0;--line:#294767;--muted:#c0ccda;--white:#f8f9fc}
+body{background:#030a16;color:#f8f9fc}
+.site-bg{background:linear-gradient(180deg,#03102bd9 0%,#020815ef 88%),url("stadium-background.webp") center top/cover fixed no-repeat}
+.wrap{width:min(1440px,100%);padding:12px 24px 48px}
+.ll-header{min-height:94px;margin:0 0 10px;padding:8px 18px;border:1px solid #b68b37;border-radius:0 0 18px 18px;background:linear-gradient(105deg,#06142aF5,#0a1d38F5 55%,#061329F5);box-shadow:0 5px 24px #0009,inset 0 -2px #f0c653}
+.ll-logo{width:78px;height:78px;filter:drop-shadow(0 0 12px #e5bd59aa)}
+.ll-title-image{width:clamp(220px,28vw,360px);height:76px;object-position:left center}
+.ll-season-switcher{gap:10px;padding:9px 12px;margin:0 0 12px;border:1px solid #b98b3a;border-radius:13px;background:linear-gradient(100deg,#06162dF7,#0b1e39F7);box-shadow:0 6px 22px #0008}
+.ll-season-switch-label{color:#e6d6a9}
+.ll-season-tab{min-height:48px;border:1px solid #6a8db7;border-radius:13px;background:linear-gradient(135deg,#123e72,#071d3c);color:#fff;box-shadow:inset 0 1px #ffffff35}
+.ll-season-tab:nth-of-type(2){background:linear-gradient(135deg,#52218d,#20104c);border-color:#b78aff}
+.ll-season-tab:nth-of-type(3){background:linear-gradient(135deg,#a71932,#4c071a);border-color:#ff9c4b}
+.ll-season-tab.active{outline:2px solid #ffdf75;outline-offset:1px;box-shadow:0 0 18px #f5c54c55,inset 0 1px #fff8}
+.ll-home{gap:14px}
+#home .ll-nav{order:1;position:relative;z-index:4;display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:5px;margin:0;padding:8px 10px;border:1px solid #c49a43;border-radius:13px;background:linear-gradient(100deg,#06152cF7,#0b1e37F7);box-shadow:0 5px 18px #0008}
+#home .ll-nav-link,#home .ll-admin-link{padding:10px 16px;color:#f2f5fa;border-radius:9px;font-weight:800}
+#home .ll-nav-link.active{background:linear-gradient(135deg,#ffe28a,#e3a928);color:#111a28}
+#home .ll-admin-link{border:1px solid #d9b75e;color:#ffe7a0}
+#home .ll-hero{order:2;min-height:310px;border:1px solid #d0a13d;border-radius:17px;background:linear-gradient(90deg,#04142deF 0%,#061832bd 42%,#06183220 100%),url("league-background.webp") center 53%/cover no-repeat;box-shadow:0 10px 30px #0009,inset 0 0 30px #f0c24b18}
+#home .ll-hero-copy{width:min(650px,62%);padding:32px 38px}
+#home .ll-eyebrow{color:#ffe08a}
+#home .ll-hero h1{font-size:clamp(2.8rem,6.3vw,5.3rem);color:#f7f8fc;text-shadow:0 4px 16px #000b}
+#home .ll-hero h1 em{color:#ffda68;text-shadow:0 3px 18px #d99d2866}
+#home .ll-hero-copy p{color:#f0f3f8}
+#home .ll-hero-art{width:48%;background:linear-gradient(90deg,#07152b00,#07152b00 30%,#07152b0a),url("dashboard-background.webp") center/contain no-repeat;opacity:1;mask-image:linear-gradient(90deg,transparent,#000 20%)}
+.ll-primary-btn{border:1px solid #fff0a6;border-radius:999px;padding:11px 22px;background:linear-gradient(135deg,#fff0a0,#f5c13d 52%,#bd7d12);color:#111827;box-shadow:0 4px 14px #eab83e55;font-weight:950}
+.ll-season-tag{padding:7px 11px;border:1px solid #d8b45c;border-radius:999px;background:#071a31d9;color:#ffe7a0}
+.ll-reference-stats{order:3;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;border:0;background:transparent;overflow:visible}
+.ll-reference-stats>div{min-height:82px;padding:13px 16px;border:1px solid #b88d3d;border-radius:14px;background:linear-gradient(125deg,#0c2a50,#06152c 72%);box-shadow:0 6px 18px #0008,inset 0 1px #ffffff22}
+.ll-reference-stats>div:nth-child(2){background:linear-gradient(125deg,#173d69,#09172b)}
+.ll-reference-stats>div:nth-child(3){background:linear-gradient(125deg,#132e50,#08162b)}
+.ll-reference-stats>div:nth-child(4){background:linear-gradient(125deg,#681326,#230b1c)}
+.ll-reference-stats>div+div{border-left:1px solid #b88d3d}
+.ll-reference-stats .ll-stat-icon{width:48px;height:48px;border:1px solid #e4bf57;border-radius:12px;background:#07172d;color:#ffdf79;font-size:1.65rem}
+.ll-reference-stats b{font-size:1.55rem;color:#fff}
+.ll-reference-stats small{color:#e4eaf2;font-size:.72rem}
+.ll-feature-grid{order:4;display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:stretch}
+.ll-upcoming{min-width:0;border:1px solid #bd923e;border-radius:17px;padding:18px;background:linear-gradient(145deg,#0b2444ed,#07152aed),url("matches-background.webp") center/cover;box-shadow:0 8px 24px #0008}
+.ll-section-heading{align-items:center}
+.ll-section-heading h2{color:#fff;font-size:1.4rem}
+.ll-section-heading p{color:#c1cedd}
+.ll-status-pill{border-color:#d3ad52;background:#4a3514;color:#ffe28a}
+.ll-match-preview{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;min-height:150px;margin:12px 0;padding:15px;border:1px solid #41628a;border-radius:14px;background:linear-gradient(180deg,#071b36aa,#061226ee),url("stadium-background.webp") center/cover}
+.ll-match-side{display:grid;justify-items:center;gap:5px;min-width:0}
+.ll-match-flag{font-size:1.25rem}
+.ll-match-avatar{width:58px;height:58px;display:grid;place-items:center;border:2px solid #d6b451;border-radius:13px;background:linear-gradient(145deg,#17395f,#08172b);color:#ffe28a;font-size:2rem}
+.ll-match-side strong{font-size:.78rem;color:#fff;overflow-wrap:anywhere;text-align:center}
+.ll-match-versus{text-align:center}
+.ll-match-versus b{display:block;font-size:2.3rem;font-style:italic;color:#ffdf69;text-shadow:0 0 14px #e6a82999}
+.ll-match-versus small{color:#e6d5a7;font-size:.62rem;font-weight:900;letter-spacing:.1em}
+.ll-match-schedule{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0 14px;color:#c8d5e5;font-size:.75rem}
+.ll-season-info{background:linear-gradient(145deg,#311426ee,#10182bee),url("dashboard-background.webp") right center/auto 100% no-repeat}
+.ll-info-checks{display:grid;gap:13px;margin:18px 0;padding:0;list-style:none}
+.ll-info-checks li{display:flex;align-items:center;gap:10px;color:#f0f2f6;font-size:.88rem}
+.ll-info-checks i{width:22px;height:22px;display:grid;place-items:center;flex:0 0 22px;border-radius:50%;background:#0b9b53;color:#fff;font-style:normal;font-weight:900}
+.ll-info-wait{margin-top:20px;padding:11px 13px;border:1px solid #e1b84e;border-radius:10px;background:linear-gradient(100deg,#81500c,#33200b);color:#fff0b3;font-size:.8rem;font-weight:800}
+.ll-legends-section{order:5;border:1px solid #c24c50;border-radius:18px;padding:18px;background:linear-gradient(125deg,#07152aef,#06132aee),url("league-background.webp") center/cover;box-shadow:0 8px 24px #0008}
+.ll-legends-section .ll-section-heading{justify-content:center;text-align:center}
+.ll-legends-section .ll-section-heading h2{font-size:clamp(1.45rem,4vw,2.35rem);color:#ffdc70;font-style:italic;letter-spacing:.02em}
+.ll-legends-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ll-legend-card{min-height:170px;border:1px solid #b58c42;background:linear-gradient(120deg,#111e34ee,#07142bee),url("standings-background.webp") center/cover}
+.ll-legend-card .ll-legend-symbol{position:relative;z-index:1;flex:0 0 70px;display:grid;place-items:center;width:70px;height:70px;border:1px solid #d5ae53;border-radius:14px;background:linear-gradient(145deg,#402c10,#101b2d);font-size:2.7rem;filter:drop-shadow(0 0 9px #f4c84c66)}
+.ll-legend-card h3{color:#ffe18a}
+.ll-legend-card p{color:#d3dce8}
+.ll-legend-card .ll-text-btn{padding:7px 10px;border:1px solid #d4ae59;border-radius:8px;background:linear-gradient(135deg,#fbe28e,#dca32c);color:#1b1b1b}
+.ll-hof-strip{order:6;border:1px solid #d4a843;border-radius:15px;background:linear-gradient(100deg,#071b38f2,#06152af2),url("standings-background.webp") right center/auto 180% no-repeat;box-shadow:0 6px 20px #0008}
+.ll-hof-mark{border:1px solid #d5ad51;background:#182c46;color:#ffdf78}
+.ll-hof-strip h2{color:#ffe28a}
+.ll-hof-strip p{color:#d2dce8}
+.ll-hof-action{margin-left:auto;white-space:nowrap}
+.ll-home > .ll-season2-dashboard{order:7}
+.page-panel{border-color:#34506f;background:linear-gradient(145deg,#0b1d34f5,#061225f5);color:#f7f8fc}
+.page-panel h2{color:#fff}
+.btn{background:linear-gradient(135deg,#ffe69a,#d9a638);border-color:#e2b84d;color:#121927}
+.btn.secondary{background:#10233d;color:#f1f4f8;border-color:#496889}
+footer{color:#aab9cb;border-color:#304967}
+@media(max-width:760px){
+ .wrap{padding:8px 10px 30px}
+ .ll-header{min-height:70px;padding:7px 10px}
+ .ll-logo{width:54px;height:54px}
+ .ll-title-image{width:clamp(160px,52vw,250px);height:52px}
+ #home .ll-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px}
+ #home .ll-nav-link,#home .ll-admin-link{display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 4px;font-size:.72rem;white-space:normal}
+ #home .ll-admin-link{grid-column:1/-1}
+ #home .ll-hero{min-height:260px}
+ #home .ll-hero-copy{width:100%;padding:23px 18px}
+ #home .ll-hero h1{font-size:clamp(2.3rem,12vw,4rem)}
+ #home .ll-hero-copy p{max-width:65%;font-size:.78rem}
+ #home .ll-hero-art{width:58%;opacity:.65;background-size:contain;background-position:center}
+ .ll-reference-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ll-reference-stats>div{min-height:74px;padding:10px 9px;gap:8px}
+ .ll-reference-stats .ll-stat-icon{width:38px;height:38px;font-size:1.3rem}
+ .ll-reference-stats b{font-size:1.15rem}
+ .ll-reference-stats small{font-size:.63rem}
+ .ll-feature-grid{grid-template-columns:1fr;gap:10px}
+ .ll-upcoming{padding:14px 12px}
+ .ll-match-preview{min-height:130px;padding:10px}
+ .ll-match-avatar{width:49px;height:49px}
+ .ll-match-versus b{font-size:1.8rem}
+ .ll-match-schedule{flex-direction:column}
+ .ll-legends-grid{grid-template-columns:1fr;gap:9px}
+ .ll-legend-card{min-height:120px;padding:12px}
+ .ll-legend-card .ll-legend-symbol{flex-basis:56px;width:56px;height:56px;font-size:2.1rem}
+ .ll-hof-strip{align-items:center;flex-wrap:wrap;padding:13px;gap:10px}
+ .ll-hof-action{margin-left:0;width:100%}
+}
+@media(max-width:390px){
+ .ll-reference-stats>div{align-items:center;padding:9px 7px}
+ .ll-reference-stats .ll-stat-icon{width:32px;height:32px}
+ .ll-reference-stats b{font-size:1rem}
+ .ll-match-side strong{font-size:.68rem}
+}
+</style>
 </head>
 <body>
 
@@ -321,28 +436,42 @@ footer{margin-top:30px;padding:20px;text-align:center;color:#aeb6c1;border-top:1
       <button class="ll-nav-link" data-page="info">Informasi</button>
       <button class="ll-admin-link" id="ll-admin-jump" type="button">Admin Login</button>
     </nav>
-      <section class="ll-stat-strip" aria-label="Ringkasan sejarah liga">
-        <div><span class="ll-stat-icon">◷</span><span><b>3 MUSIM</b><small>Perjalanan Lalaku League</small></span></div>
-        <div><span class="ll-stat-icon">♙</span><span><b>ARSIP KOMPETISI</b><small>Season 1 dan Season 2</small></span></div>
-        <div><span class="ll-stat-icon">♜</span><span><b>SEASON 3</b><small>Menunggu persiapan dimulai</small></span></div>
+      <section class="ll-stat-strip ll-reference-stats" aria-label="Ringkasan kompetisi">
+        <div><span class="ll-stat-icon">♟</span><span><b>12</b><small>Pemain Peserta</small></span></div>
+        <div><span class="ll-stat-icon">⚽</span><span><b>132</b><small>Total Pertandingan</small></span></div>
+        <div><span class="ll-stat-icon">▦</span><span><b>0</b><small>Pertandingan Hari Ini</small></span></div>
+        <div><span class="ll-stat-icon">🏆</span><span><b>Season 3</b><small>Persiapan Kompetisi</small></span></div>
       </section>
-      <section class="ll-upcoming">
-        <div class="ll-section-heading"><div><span class="ll-eyebrow">SEASON 3 · MATCH CENTER</span><h2>Pertandingan Mendatang</h2><p>Jadwal dan batas kesiapan akan muncul setelah admin menerbitkan pertandingan.</p></div><span class="ll-status-pill">PERSIAPAN</span></div>
-        <div class="ll-empty-match">
-          <div class="ll-calendar-icon">▦</div>
-          <div><strong>Belum ada pertandingan diterbitkan</strong><p>Season 3 belum dimulai. Pertandingan pertama akan ditampilkan di sini lengkap dengan pemain, jadwal, dan batas waktu kesiapan 2 hari setelah diterbitkan admin.</p></div>
+      <div class="ll-feature-grid">
+        <section class="ll-upcoming ll-match-center">
+          <div class="ll-section-heading"><div><span class="ll-eyebrow">LALAKU LEAGUE · MATCH CENTER</span><h2>Match Center</h2><p>Pertandingan terdekat dan perkembangan kompetisi.</p></div><span class="ll-status-pill">● LIVE</span></div>
+          <div class="ll-match-preview">
+            <div class="ll-match-side"><span class="ll-match-flag">🇮🇩</span><span class="ll-match-avatar">♟</span><strong>PEMAIN HOME</strong></div>
+            <div class="ll-match-versus"><b>VS</b><small>SEASON 3</small></div>
+            <div class="ll-match-side"><span class="ll-match-flag">🇮🇩</span><span class="ll-match-avatar">♟</span><strong>PEMAIN AWAY</strong></div>
+          </div>
+          <div class="ll-match-schedule"><span>▦ Jadwal resmi menunggu diterbitkan</span><span>◷ Waktu pertandingan diumumkan admin</span></div>
+          <button class="ll-primary-btn" type="button" data-page="matches">Jelajahi Pertandingan <span>→</span></button>
+        </section>
+        <section class="ll-upcoming ll-season-info">
+          <div class="ll-section-heading"><div><span class="ll-eyebrow">UPDATE KOMPETISI</span><h2>Informasi Season 3</h2></div><span class="ll-status-pill">PERSIAPAN</span></div>
+          <ul class="ll-info-checks">
+            <li><i>✓</i> Persiapan kompetisi sedang berlangsung</li>
+            <li><i>✓</i> Daftar pemain peserta tersedia</li>
+            <li><i>✓</i> Format kompetisi 12 pemain telah disiapkan</li>
+          </ul>
+          <div class="ll-info-wait">⌛ Menunggu pengumuman pertandingan pertama</div>
+        </section>
+      </div>
+      <section class="ll-season-section ll-legends-section">
+        <div class="ll-section-heading"><div><span class="ll-eyebrow">GALERI PRESTASI & SEJARAH</span><h2>♛ LEGENDS OF LALAKU</h2><p>Galeri prestasi, pemain legendaris, dan rekor kompetisi.</p></div></div>
+        <div class="ll-season-grid ll-legends-grid">
+          <article class="ll-season-card ll-legend-card archive-one"><span class="ll-legend-symbol">🏆</span><div><small>GALERI JUARA</small><h3>Champions</h3><p>Daftar juara setiap musim Lalaku League.</p><button class="ll-text-btn" data-page="info">Lihat Juara →</button></div></article>
+          <article class="ll-season-card ll-legend-card archive-two"><span class="ll-legend-symbol">♟</span><div><small>PEMAIN TERBAIK</small><h3>Legendary Players</h3><p>Pemain dengan prestasi dan kontribusi terbaik.</p><button class="ll-text-btn" data-page="players">Lihat Pemain →</button></div></article>
+          <article class="ll-season-card ll-legend-card active-season"><span class="ll-legend-symbol">↗</span><div><small>STATISTIK SEPANJANG MASA</small><h3>All-Time Records</h3><p>Rekor dan pencapaian terbaik kompetisi.</p><button class="ll-text-btn" data-page="standings">Lihat Rekor →</button></div></article>
         </div>
-        <div class="ll-readiness-flow"><div><b>01</b><span><strong>Admin menerbitkan laga</strong><small>Pemain dan jadwal diumumkan</small></span></div><i>→</i><div><b>02</b><span><strong>Waktu kesiapan 2 hari</strong><small>Kedua pemain mengonfirmasi kesiapan</small></span></div><i>→</i><div><b>03</b><span><strong>Laga berikutnya</strong><small>Jadwal lawan selanjutnya diterbitkan</small></span></div></div>
       </section>
-      <section class="ll-season-section">
-        <div class="ll-section-heading"><div><span class="ll-eyebrow">PERJALANAN KOMPETISI</span><h2>Jelajahi Setiap Musim</h2><p>Arsip musim sebelumnya tetap menjadi bagian dari sejarah liga.</p></div></div>
-        <div class="ll-season-grid">
-          <article class="ll-season-card archive-one"><span class="ll-season-number">01</span><div><small>ARSIP MUSIM</small><h3>Season 1</h3><p>Sejarah kompetisi musim pertama.</p><span class="ll-card-note">ARSIP</span></div></article>
-          <article class="ll-season-card archive-two"><span class="ll-season-number">02</span><div><small>MUSIM SELESAI</small><h3>Season 2</h3><p>Hasil dan perjalanan kompetisi Season 2.</p><button class="ll-text-btn" data-page="dashboard">Lihat data Season 2 →</button></div></article>
-          <article class="ll-season-card active-season"><span class="ll-season-number">03</span><div><small>BABAK BERIKUTNYA</small><h3>Season 3</h3><p>Ruang kompetisi baru. Data akan diisi saat musim dimulai.</p><span class="ll-card-note">SEGERA HADIR</span></div></article>
-        </div>
-      </section>
-      <section class="ll-hof-strip"><div class="ll-hof-mark">♛</div><div><span class="ll-eyebrow">PENGHARGAAN KOMPETISI</span><h2>Hall of Fame</h2><p>Tempat para juara dan pencapaian terbaik Lalaku League.</p></div><span class="ll-hof-soon">SEJARAH JUARA</span></section>
+      <section class="ll-hof-strip"><div class="ll-hof-mark">♛</div><div><span class="ll-eyebrow">SEJARAH PARA JUARA</span><h2>Hall of Fame</h2><p>Tempat para juara, pencapaian terbaik, dan rekor bersejarah Lalaku League.</p></div><button class="ll-primary-btn ll-hof-action" type="button" data-page="info">Lihat Sejarah Juara →</button></section>
       <section id="dashboard-live" class="dashboard-live page-panel ll-season2-dashboard" style="margin-top:18px"><div class="ll-section-heading"><div><span class="ll-eyebrow">ARSIP SEASON 2</span><h2>Ringkasan Musim Kedua</h2><p>Data historis tetap dibaca dari Firebase Production.</p></div><span class="ll-status-pill">ARSIP</span></div><p class="muted">Memuat data arsip Season 2...</p></section>
     </section>
     <section id="detail" class="page-panel hidden"></section>
