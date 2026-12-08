@@ -742,6 +742,35 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .ll-reference-stats>div:last-child small#ll-stat-season-status{font-size:.48rem!important}
 }
 </style>
+<style id="ll-match-center-carousel-css">
+.ll-match-carousel{position:relative;overflow:hidden;min-height:205px;border:1px solid #b98b3a;border-radius:13px;background:linear-gradient(110deg,#07172d,#102b49 50%,#07172d);box-shadow:inset 0 0 30px #0008,0 8px 20px #0005;touch-action:pan-y;user-select:none}
+.ll-mc-slide{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.55fr) minmax(0,1fr);align-items:center;gap:10px;min-height:205px;padding:13px;background:radial-gradient(ellipse at 50% 55%,#e5b94b25,transparent 42%),linear-gradient(90deg,#061329d9,#0c2543a8,#061329d9);animation:llMcEnter .45s ease both}
+@keyframes llMcEnter{from{opacity:.35;transform:translateX(14px)}to{opacity:1;transform:translateX(0)}}
+.ll-mc-player{min-width:0;text-align:center;display:grid;justify-items:center;gap:7px}
+.ll-mc-photo-wrap{width:min(100%,150px);height:132px;overflow:hidden;border:1px solid #d6ad55;border-radius:10px;background:linear-gradient(145deg,#183653,#061225);box-shadow:0 0 16px #d7ad4b30}
+.ll-mc-photo{width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%}
+.ll-mc-avatar{width:100%;height:100%;display:grid;place-items:center;color:#f6d77d;font-size:2rem;font-weight:900;background:radial-gradient(circle,#25466a,#071426)}
+.ll-mc-name{max-width:100%;color:#fff;font-size:clamp(.72rem,2.4vw,.95rem);font-weight:900;overflow-wrap:anywhere}
+.ll-mc-center{text-align:center;display:grid;justify-items:center;gap:7px}
+.ll-mc-vs{font-size:clamp(1.8rem,6vw,3rem);font-weight:1000;font-style:italic;letter-spacing:-.08em;color:#ffe08a;text-shadow:0 0 12px #f0bd48,0 3px 5px #000}
+.ll-mc-meta{color:#d9e4f2;font-size:.64rem;line-height:1.5;letter-spacing:.07em;text-transform:uppercase}
+.ll-mc-kickoff{color:#ffdf88;font-size:.72rem;font-weight:800}
+.ll-mc-dots{display:flex;justify-content:center;gap:6px;padding:0 0 11px}
+.ll-mc-dot{width:6px;height:6px;border-radius:50%;background:#60758d;box-shadow:0 0 0 1px #d8b45c66}
+.ll-mc-dot.active{width:19px;border-radius:9px;background:#f2cb66;box-shadow:0 0 9px #f2cb6680}
+.ll-s3-publish-panel{margin:16px 0;padding:15px;border:1px solid #8f713e;border-radius:13px;background:linear-gradient(145deg,#0c2037,#071426)}
+.ll-s3-publish-panel .ll-section-heading{margin-bottom:12px}
+.ll-s3-publish-panel h3{margin:3px 0;color:#ffe49a}
+.ll-s3-publish-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ll-s3-publish-filters label{display:grid;gap:5px;color:#e6d29b;font-size:.76rem}
+.ll-s3-publish-filters select,.ll-s3-publish-row input[type="datetime-local"]{width:100%;min-width:0;padding:9px;border:1px solid #49627f;border-radius:8px;background:#0b1c31;color:#f5f7fb}
+.ll-s3-publish-row{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(145px,.8fr);gap:9px;align-items:center;padding:10px 3px;border-top:1px solid #ffffff16}
+.ll-s3-publish-row label{min-width:0;color:#f4f6fb;font-size:.76rem;overflow-wrap:anywhere}
+.ll-s3-publish-row small{display:block;color:#aebed1;font-size:.64rem;margin-top:3px}
+.ll-s3-publish-row input[type="checkbox"]{width:17px;height:17px;accent-color:#e9bf58}
+.ll-s3-publish-row input[type="datetime-local"]{font-size:.7rem}
+@media(max-width:560px){.ll-mc-slide{min-height:174px;gap:5px;padding:10px 7px}.ll-match-carousel{min-height:174px}.ll-mc-photo-wrap{height:112px}.ll-mc-meta{font-size:.55rem}.ll-mc-name{font-size:.69rem}.ll-s3-publish-row{grid-template-columns:20px minmax(0,1fr);gap:7px}.ll-s3-publish-row input[type="datetime-local"]{grid-column:2}.ll-s3-publish-filters{gap:7px}}
+</style>
 </head>
 <body>
 
@@ -808,8 +837,8 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       <div class="ll-feature-grid">
         <section class="ll-upcoming ll-match-center">
           <div class="ll-section-heading"><div><span class="ll-eyebrow">LALAKU LEAGUE · MATCH CENTER</span><h2>Match Center</h2><p>Pertandingan terdekat dan perkembangan kompetisi.</p></div><span class="ll-status-pill" id="ll-match-status">PERSIAPAN</span></div>
-          <div class="ll-empty-match ll-match-empty-reference"><div class="ll-calendar-icon">▦</div><div><strong id="ll-match-empty-title">Belum ada pertandingan diterbitkan</strong><p id="ll-match-empty-description">Season 3 belum dimulai. Pertandingan pertama akan ditampilkan di sini lengkap dengan pemain, jadwal, dan batas waktu kesiapan setelah diterbitkan admin.</p></div></div>
-          <div class="ll-readiness-flow"><div><b>01</b><span><strong>Admin menerbitkan laga</strong><small>Pemain dan jadwal diumumkan</small></span></div><i>→</i><div><b>02</b><span><strong>Waktu kesiapan 2 hari</strong><small>Kedua pemain mengonfirmasi kesiapan</small></span></div><i>→</i><div><b>03</b><span><strong>Laga berikutnya</strong><small>Jadwal lawan selanjutnya diterbitkan</small></span></div></div>
+          <div id="ll-match-empty-state" class="ll-empty-match ll-match-empty-reference"><div class="ll-calendar-icon">▦</div><div><strong id="ll-match-empty-title">Belum ada pertandingan diterbitkan</strong><p id="ll-match-empty-description">Season 3 belum dimulai. Pertandingan pertama akan ditampilkan di sini lengkap dengan pemain, jadwal, dan batas waktu kesiapan setelah diterbitkan admin.</p></div></div><div id="ll-match-carousel" class="ll-match-carousel hidden" aria-live="polite" aria-label="Pertandingan yang telah diterbitkan"></div>
+          <div class="ll-readiness-flow" id="ll-match-readiness-flow"><div><b>01</b><span><strong>Admin menerbitkan laga</strong><small>Pemain dan jadwal diumumkan</small></span></div><i>→</i><div><b>02</b><span><strong>Waktu kesiapan 2 hari</strong><small>Kedua pemain mengonfirmasi kesiapan</small></span></div><i>→</i><div><b>03</b><span><strong>Laga berikutnya</strong><small>Jadwal lawan selanjutnya diterbitkan</small></span></div></div>
           <button class="ll-primary-btn ll-match-cta" type="button" data-page="matches">Lihat Jadwal Pertandingan <span>→</span></button>
         </section>
         <section class="ll-upcoming ll-season-info">
@@ -855,6 +884,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
     <button class="round-tab" type="button" data-s3-round="2">PUTARAN KEDUA<small>15 pekan · 105 laga</small></button>
   </div>
   <div class="ll-s3-search"><label for="s3-player-search">Cari nama pemain atau jadwal</label><input id="s3-player-search" type="search" placeholder="Ketik nama pemain, misalnya Bang YAR..." autocomplete="off"><div id="s3-search-results" class="ll-s3-search-results hidden" role="listbox"></div><small>Cari pemain untuk melihat seluruh jadwalnya di kedua putaran.</small></div>
+  <section class="ll-s3-publish-panel"><div class="ll-section-heading"><div><span class="ll-eyebrow">PENGUMUMAN RESMI</span><h3>Publikasi Match Center</h3><p>Pilih satu atau beberapa pertandingan. Setiap laga memiliki tanggal dan jam sendiri.</p></div><span class="ll-status-pill">ADMIN</span></div><div class="ll-s3-publish-filters"><label>Putaran<select id="s3-publish-round"><option value="1">Putaran Pertama</option><option value="2">Putaran Kedua</option></select></label><label>Pekan<select id="s3-publish-week"><option value="1">Pekan 1</option><option value="2">Pekan 2</option><option value="3">Pekan 3</option><option value="4">Pekan 4</option><option value="5">Pekan 5</option><option value="6">Pekan 6</option><option value="7">Pekan 7</option><option value="8">Pekan 8</option><option value="9">Pekan 9</option><option value="10">Pekan 10</option><option value="11">Pekan 11</option><option value="12">Pekan 12</option><option value="13">Pekan 13</option><option value="14">Pekan 14</option><option value="15">Pekan 15</option></select></label></div><div id="s3-publish-list" class="ll-s3-publish-list"></div><div class="ll-s3-actions"><button class="btn" id="s3-publish-selected" type="button">Terbitkan yang Dipilih</button><button class="btn secondary" id="s3-unpublish-selected" type="button">Batalkan Publikasi</button></div><p id="s3-publish-status" class="status-text" role="status" aria-live="polite">Pilih beberapa pertandingan dan atur tanggal serta jam masing-masing.</p></section>
   <div class="ll-s3-filter-row"><label>Pilih Pekan<select id="s3-week-select"><option value="1">Pekan 1</option><option value="2">Pekan 2</option><option value="3">Pekan 3</option><option value="4">Pekan 4</option><option value="5">Pekan 5</option><option value="6">Pekan 6</option><option value="7">Pekan 7</option><option value="8">Pekan 8</option><option value="9">Pekan 9</option><option value="10">Pekan 10</option><option value="11">Pekan 11</option><option value="12">Pekan 12</option><option value="13">Pekan 13</option><option value="14">Pekan 14</option><option value="15">Pekan 15</option></select></label><span id="s3-week-progress" class="ll-status-pill">0 / 7 tersimpan</span></div>
   <div id="s3-quick-fixtures" class="ll-s3-quick-fixtures"></div>
   <div class="ll-s3-actions"><button class="btn secondary" id="s3-reload" type="button">Muat Ulang Data</button><button class="btn" id="s3-save-all" type="button">Simpan Semua Skor</button></div>
@@ -916,6 +946,52 @@ function updateSeasonTabs(){
  document.querySelectorAll('.ll-nav-link').forEach(link=>{link.hidden=false;});
  if(llNav&&home.parentElement&&(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home))home.insertAdjacentElement('beforebegin',llNav);
 }
+
+// MATCH CENTER CAROUSEL + ADMIN PUBLICATION QUEUE (Season 3)
+let season3PublishedMatches={},matchCenterIndex=0,matchCenterTimer=null,matchCenterResumeTimer=null,matchCenterStartX=0;
+const season3PublishedRef=db.ref('lalakuLeagueSeason3/publishedMatches');
+function publishedSeason3List(){return Object.values(season3PublishedMatches||{}).filter(x=>x&&x.status==='published'&&x.home&&x.away).sort((a,b)=>(Number(a.sortOrder)||0)-(Number(b.sortOrder)||0)||(Number(a.publishedAt)||0)-(Number(b.publishedAt)||0));}
+function formatMatchKickoff(value){if(!value)return 'Jadwal segera diumumkan';const d=new Date(value);if(Number.isNaN(d.getTime()))return 'Jadwal segera diumumkan';return d.toLocaleString('id-ID',{weekday:'short',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function renderMatchCenterCarousel(){
+ const box=$('ll-match-carousel'),empty=$('ll-match-empty-state'),flow=$('ll-match-readiness-flow');
+ if(!box)return;
+ if(activeSeason!==3){box.classList.add('hidden');if(empty)empty.classList.remove('hidden');if(flow)flow.classList.remove('hidden');return;}
+ const list=publishedSeason3List();
+ if(!list.length){box.classList.add('hidden');if(empty)empty.classList.remove('hidden');if(flow)flow.classList.remove('hidden');return;}
+ if(empty)empty.classList.add('hidden');if(flow)flow.classList.add('hidden');box.classList.remove('hidden');
+ matchCenterIndex=((matchCenterIndex%list.length)+list.length)%list.length;
+ const m=list[matchCenterIndex],homePhoto=playerImageFile(m.home),awayPhoto=playerImageFile(m.away);
+ const photo=(name,path)=>path?'<img class="ll-mc-photo" src="./'+path+'" alt="Foto '+name+'" loading="lazy">':'<div class="ll-mc-avatar">'+name.split(/\\s+/).map(x=>x[0]).join('').slice(0,3)+'</div>';
+ box.innerHTML='<div class="ll-mc-slide"><div class="ll-mc-player"><div class="ll-mc-photo-wrap">'+photo(m.home,homePhoto)+'</div><div class="ll-mc-name">'+m.home+'</div></div><div class="ll-mc-center"><div class="ll-mc-meta">SEASON 3 · PEKAN '+m.matchday+'<br>PUTARAN '+(m.round===1?'PERTAMA':'KEDUA')+'</div><div class="ll-mc-vs">VS</div><div class="ll-mc-kickoff">'+formatMatchKickoff(m.kickoffAt)+'</div></div><div class="ll-mc-player"><div class="ll-mc-photo-wrap">'+photo(m.away,awayPhoto)+'</div><div class="ll-mc-name">'+m.away+'</div></div></div><div class="ll-mc-dots" aria-label="Slide '+(matchCenterIndex+1)+' dari '+list.length+'">'+list.map((_,i)=>'<span class="ll-mc-dot '+(i===matchCenterIndex?'active':'')+'"></span>').join('')+'</div>';
+ const status=$('ll-match-status');if(status)status.textContent='PERTANDINGAN TERBIT';
+}
+function stopMatchCenterAutoplay(){if(matchCenterTimer){clearInterval(matchCenterTimer);matchCenterTimer=null;}}
+function startMatchCenterAutoplay(){stopMatchCenterAutoplay();if(document.hidden||publishedSeason3List().length<2||activeSeason!==3)return;matchCenterTimer=setInterval(()=>{matchCenterIndex=(matchCenterIndex+1)%publishedSeason3List().length;renderMatchCenterCarousel();},6000);}
+function pauseMatchCenterAutoplay(){stopMatchCenterAutoplay();if(matchCenterResumeTimer)clearTimeout(matchCenterResumeTimer);matchCenterResumeTimer=setTimeout(startMatchCenterAutoplay,8000);}
+function moveMatchCenterSlide(direction){const list=publishedSeason3List();if(list.length<2)return;matchCenterIndex=(matchCenterIndex+direction+list.length)%list.length;renderMatchCenterCarousel();pauseMatchCenterAutoplay();}
+function localDateTimeValue(value){if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);return local.toISOString().slice(0,16);}
+function renderSeason3PublishList(){
+ const listBox=$('s3-publish-list');if(!listBox)return;
+ const round=Number($('s3-publish-round').value)||1,week=Number($('s3-publish-week').value)||1;
+ const games=(round===1?season3FirstRound:season3SecondRound)[week-1]||[];
+ listBox.innerHTML=games.map((pair,index)=>{const f=season3FixtureFor(round,week,index),saved=season3PublishedMatches[f.id],checked=saved&&saved.status==='published'?'checked':'';return '<div class="ll-s3-publish-row"><input type="checkbox" data-publish-check="'+f.id+'" '+checked+' aria-label="Pilih '+f.home+' melawan '+f.away+'"><label>'+f.home+' <b>VS</b> '+f.away+'<small>'+(saved&&saved.status==='published'?'SUDAH DITERBITKAN':'BELUM DITERBITKAN')+'</small></label><input type="datetime-local" data-publish-time="'+f.id+'" value="'+(saved?localDateTimeValue(saved.kickoffAt):'')+'" aria-label="Tanggal dan jam '+f.home+' melawan '+f.away+'"></div>';}).join('');
+}
+async function publishSelectedSeason3Matches(unpublish=false){
+ const status=$('s3-publish-status');if(!isAdmin()){status.textContent='Akses ditolak. Silakan masuk menggunakan akun admin resmi.';return;}
+ const selected=[...document.querySelectorAll('[data-publish-check]:checked')];if(!selected.length){status.textContent='Pilih minimal satu pertandingan terlebih dahulu.';return;}
+ const updates={},now=Date.now();
+ for(const check of selected){const id=check.dataset.publishCheck,fixture=season3FixtureForId(id);if(!fixture){status.textContent='Ada pertandingan yang tidak valid. Muat ulang daftar.';return;}
+  if(unpublish){updates[id]=null;continue;}
+  const input=document.querySelector('[data-publish-time="'+id+'"]'),raw=input&&input.value;
+  if(!raw||Number.isNaN(new Date(raw).getTime())){status.textContent='Isi tanggal dan jam untuk setiap pertandingan yang dipilih.';return;}
+  updates[id]={id,round:fixture.round,matchday:fixture.matchday,index:fixture.index,home:fixture.home,away:fixture.away,kickoffAt:new Date(raw).toISOString(),publishedAt:now,status:'published',sortOrder:(fixture.matchday-1)*7+fixture.index};
+ }
+ status.textContent=unpublish?'Membatalkan publikasi...':'Menerbitkan '+selected.length+' pertandingan...';
+ try{await season3PublishedRef.update(updates);status.textContent=unpublish?'Publikasi pertandingan terpilih berhasil dibatalkan.':selected.length+' pertandingan berhasil diterbitkan ke Match Center.';renderSeason3PublishList();}
+ catch(err){status.textContent='Gagal menyimpan publikasi: '+(err.code||err.message)+'. Periksa Firebase Rules untuk jalur publishedMatches.';}
+}
+function season3FixtureForId(id){for(let round=1;round<=2;round++){const schedule=round===1?season3FirstRound:season3SecondRound;schedule.forEach((games,week)=>games.forEach((pair,index)=>{const f=season3FixtureFor(round,week+1,index);if(f&&f.id===id)found=f;}));}return found||null;var found=null;}
+
 function updateSeasonHome(archiveScores=null){
  const label='Season '+activeSeason;const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
  set('ll-season-hero-label',label.toUpperCase());set('ll-stat-season-label',label);set('ll-season-info-title','Informasi '+label);set('ll-season-info-badge',label.toUpperCase());
@@ -1052,7 +1128,7 @@ function renderDashboard(){
   <section class="dashboard-block recent-results-block"><div class="block-heading"><div><span class="dashboard-kicker">LATEST MATCHES</span><h3>Hasil Pertandingan Terbaru</h3><p class="muted">Menampilkan maksimal 5 hasil pertandingan terakhir.</p></div><button class="btn secondary compact-btn" type="button" data-page="results">Semua hasil</button></div><div class="recent-results-list">${latestRows}</div></section>`;
  }catch(err){console.error('Gagal merender Dashboard Season '+activeSeason+':',err);dashboard.innerHTML='<div class="empty-state">Dashboard gagal memproses data pertandingan. Coba muat ulang halaman.</div>';}
 }
-function playerImageFile(name){const files={"Bang YAR":"player-bang-yar.webp","Ketua Sekte Gn. Santi":"player-ketua-sekte-gn-santi.webp","D. A. Mrp":"player-d-a-mrp.webp","Yudha":"player-yudha.webp","Tito":"player-tito.webp","Waone":"player-waone.webp","Radiansyah":"player-radiansyah.webp","Zebua":"player-zebua.webp","Manik":"player-manik.webp","Okri":"player-okri.webp","Nino":"player-nino.webp","Fiqri":"player-fiqri.webp"};return files[name]||"";}
+function playerImageFile(name){const files={"Bang YAR":"player-bang-yar.webp","BangYAR":"player-bang-yar.webp","Ketua Sekte Gn. Santi":"player-ketua-sekte-gn-santi.webp","D. A. Mrp":"player-d-a-mrp.webp","Yudha":"player-yudha.webp","Tito":"player-tito.webp","Waone":"player-waone.webp","Radiansyah":"player-radiansyah.webp","Zebua":"player-zebua.webp","Manik":"player-manik.webp","Okri":"player-okri.webp","Nino":"player-nino.webp","Fiqri":"player-fiqri.webp"};return files[name]||"";}
 function renderPlayerProfile(name){
  const r=computeStandings().find(x=>x.p===name),history=playedRecords().filter(s=>s.home===name||s.away===name).sort((a,b)=>a.round-b.round||a.matchday-b.matchday||a.index-b.index),form=playerRecentForm(name),photo=playerImageFile(name),avatar=name.split(/\\s+/).map(x=>x[0]).join('').slice(0,3);
  return `<button class="btn secondary" data-page="players">← Kembali ke Pemain</button><div class="profile-hero">${photo?`<img class="profile-photo" src="${photo}" alt="Foto ${name}">`:`<div class="profile-photo-placeholder">${avatar}</div>`}<div><div class="profile-kicker">OFFICIAL PLAYER · LALAKU SEASON ${activeSeason}</div><h2>${name}</h2><p class="muted">Statistik dan riwayat pertandingan diperbarui berdasarkan skor Database Production.</p></div></div><div class="stats"><div class="stat"><span>Poin</span><b>${r.pts}</b></div><div class="stat"><span>Menang / Seri / Kalah</span><b>${r.w} / ${r.d} / ${r.l}</b></div><div class="stat"><span>GM / GK / SG</span><b>${r.gm} / ${r.gk} / ${r.gm-r.gk}</b></div></div><div class="profile-form-row"><span class="profile-form-label">Main: ${r.main} · 5 laga terakhir</span><span class="profile-form-chips" aria-label="Form lima pertandingan terbaru">${form.length?form.map(formChip).join(''):'<span class="form-chip form-empty" title="Belum ada pertandingan">—</span>'}</span></div><h3 class="profile-history">Riwayat Pertandingan</h3>${history.length?history.map(s=>{const isHome=s.home===name,op=isHome?s.away:s.home,own=isHome?s.homeScore:s.awayScore,opp=isHome?s.awayScore:s.homeScore;return `<div class="row-item"><div><b>${name} vs ${op}</b><div class="muted small">Putaran ${s.round} · Pekan ${s.matchday}</div></div><span class="profile-score">${own} – ${opp}</span></div>`;}).join(''):'<div class="empty-state">Belum ada pertandingan yang tercatat.</div>'}`;
@@ -1123,7 +1199,7 @@ function updateAdminSeasonPanels(){
  const admin=isAdmin();
  $('admin-score-panel').classList.toggle('hidden',!admin||activeSeason!==2);
  $('admin-season3-panel').classList.toggle('hidden',!admin||activeSeason!==3);
- if(admin&&activeSeason===3)renderSeason3QuickInput();
+ if(admin&&activeSeason===3){renderSeason3QuickInput();renderSeason3PublishList();}
 }
 
 function renderAdminFixtures(){
@@ -1307,12 +1383,22 @@ window.addEventListener('resize',()=>{const r=notificationWrap.getBoundingClient
  $('markNotificationsRead').addEventListener('click',()=>{const latest=notificationRecords().reduce((m,s)=>Math.max(m,s.updatedAt||0),0);localStorage.setItem(notificationSeenKey,String(Math.max(Date.now(),latest)));renderNotifications();});
  document.addEventListener('click',e=>{if(!e.target.closest('.notification-wrap')){$('notificationPanel').classList.add('hidden');$('notificationButton').setAttribute('aria-expanded','false');}});
 renderAdminFixtures();
+$('s3-publish-round').addEventListener('change',renderSeason3PublishList);
+$('s3-publish-week').addEventListener('change',renderSeason3PublishList);
+$('s3-publish-selected').addEventListener('click',()=>publishSelectedSeason3Matches(false));
+$('s3-unpublish-selected').addEventListener('click',()=>publishSelectedSeason3Matches(true));
+$('ll-match-carousel').addEventListener('pointerdown',e=>{matchCenterStartX=e.clientX;pauseMatchCenterAutoplay();});
+$('ll-match-carousel').addEventListener('pointerup',e=>{const dx=e.clientX-matchCenterStartX;if(Math.abs(dx)>38)moveMatchCenterSlide(dx<0?1:-1);else pauseMatchCenterAutoplay();});
+$('ll-match-carousel').addEventListener('pointercancel',startMatchCenterAutoplay);
+document.addEventListener('visibilitychange',()=>document.hidden?stopMatchCenterAutoplay():startMatchCenterAutoplay());
 if(scheduleIssues.length)console.error('Validasi jadwal Season 3:',scheduleIssues);else console.info('Validasi jadwal Season 3: 210 fixture kandang/tandang valid.');
 auth.onAuthStateChanged(user=>{const admin=isAdmin(user);updateAdminSeasonPanels();if(admin){renderAdminFixtures();if(activeSeason===3){renderSeason3QuickInput();$('s3-save-status').textContent='Memuat data Season 3...';db.ref('lalakuLeagueSeason3/matches').once('value').then(snap=>{season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;if(isAdmin()&&activeSeason===3)renderSeason3QuickInput();$('s3-save-status').textContent='Data Season 3 siap. Isi skor dan simpan sekaligus.';}).catch(err=>{$('s3-save-status').textContent='Data Season 3 belum dapat dibaca: '+(err.code||err.message)+'. Periksa Firebase Rules.';});}}$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Firebase Production aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
 // Public read listener: visitor and admin see the same saved match records.
 db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{season2Scores=snap.val()||{};if(activeSeason===2){scores=season2Scores;updateSeasonHome(season2Scores);}renderAll();try{renderNotifications();}catch(notificationError){console.error('Gagal memperbarui notifikasi:',notificationError);}if(isAdmin()&&activeSeason===2)renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Production: '+(err.code||err.message);const dashboard=$('dashboard-live');if(dashboard&&activeSeason===2)dashboard.innerHTML='<div class="empty-state">Tidak dapat memuat Database Production. Periksa koneksi atau izin baca Firebase.</div>';});
 db.ref('lalakuLeagueSeason3/matches').on('value',snap=>{season3Scores=snap.val()||{};if(activeSeason===3){scores=season3Scores;renderAll();updateSeasonHome(season3Scores);if(isAdmin())renderSeason3QuickInput();}},err=>{console.error('Gagal membaca data Season 3:',err);});
+season3PublishedRef.on('value',snap=>{season3PublishedMatches=snap.val()||{};matchCenterIndex=0;renderMatchCenterCarousel();startMatchCenterAutoplay();},err=>{console.error('Gagal membaca publikasi Match Center:',err);});
 updateSeasonHome(season3Scores);
+renderMatchCenterCarousel();
 showDashboard();
 </script>
 
