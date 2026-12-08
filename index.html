@@ -786,13 +786,13 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 </section>
 
 <section id="admin-season3-panel" class="page-panel hidden" style="max-width:1100px;margin:12px auto 28px">
-  <div class="ll-s3-admin-heading"><div><span class="ll-eyebrow">SEASON 3 · MODE CEPAT</span><h2>Input Skor 6 Pertandingan Sekaligus</h2><p class="muted">Pilih putaran dan pekan. Dua belas pemain Season 2 dipakai sementara sebagai daftar peserta Season 3.</p></div><span class="ll-status-pill">SEASON 3</span></div>
+  <div class="ll-s3-admin-heading"><div><span class="ll-eyebrow">SEASON 3 · MODE CEPAT</span><h2>Input Skor 7 Pertandingan Sekaligus</h2><p class="muted">Pilih putaran dan pekan. Jadwal resmi menggunakan 15 pemain Season 3.</p></div><span class="ll-status-pill">SEASON 3</span></div>
   <div class="round-tabs" role="tablist" aria-label="Putaran Season 3">
-    <button class="round-tab active" type="button" data-s3-round="1">PUTARAN PERTAMA<small>11 pekan · 66 laga</small></button>
-    <button class="round-tab" type="button" data-s3-round="2">PUTARAN KEDUA<small>11 pekan · 66 laga</small></button>
+    <button class="round-tab active" type="button" data-s3-round="1">PUTARAN PERTAMA<small>15 pekan · 105 laga</small></button>
+    <button class="round-tab" type="button" data-s3-round="2">PUTARAN KEDUA<small>15 pekan · 105 laga</small></button>
   </div>
   <div class="ll-s3-search"><label for="s3-player-search">Cari nama pemain atau jadwal</label><input id="s3-player-search" type="search" placeholder="Ketik nama pemain, misalnya Bang YAR..." autocomplete="off"><div id="s3-search-results" class="ll-s3-search-results hidden" role="listbox"></div><small>Cari pemain untuk melihat seluruh jadwalnya di kedua putaran.</small></div>
-  <div class="ll-s3-filter-row"><label>Pilih Pekan<select id="s3-week-select"><option value="1">Pekan 1</option><option value="2">Pekan 2</option><option value="3">Pekan 3</option><option value="4">Pekan 4</option><option value="5">Pekan 5</option><option value="6">Pekan 6</option><option value="7">Pekan 7</option><option value="8">Pekan 8</option><option value="9">Pekan 9</option><option value="10">Pekan 10</option><option value="11">Pekan 11</option></select></label><span id="s3-week-progress" class="ll-status-pill">0 / 6 tersimpan</span></div>
+  <div class="ll-s3-filter-row"><label>Pilih Pekan<select id="s3-week-select"><option value="1">Pekan 1</option><option value="2">Pekan 2</option><option value="3">Pekan 3</option><option value="4">Pekan 4</option><option value="5">Pekan 5</option><option value="6">Pekan 6</option><option value="7">Pekan 7</option><option value="8">Pekan 8</option><option value="9">Pekan 9</option><option value="10">Pekan 10</option><option value="11">Pekan 11</option><option value="12">Pekan 12</option><option value="13">Pekan 13</option><option value="14">Pekan 14</option><option value="15">Pekan 15</option></select></label><span id="s3-week-progress" class="ll-status-pill">0 / 7 tersimpan</span></div>
   <div id="s3-quick-fixtures" class="ll-s3-quick-fixtures"></div>
   <div class="ll-s3-actions"><button class="btn secondary" id="s3-reload" type="button">Muat Ulang Data</button><button class="btn" id="s3-save-all" type="button">Simpan Semua Skor</button></div>
   <p id="s3-save-status" class="status-text" role="status" aria-live="polite">Isi skor yang diperlukan, lalu simpan sekaligus. Kolom kosong tidak akan mengubah skor yang sudah tersimpan.</p>
@@ -997,16 +997,18 @@ window.addEventListener('popstate',event=>{
 function refreshCurrentPage(){if(currentPage==='dashboard')renderDashboard();else if(currentPage==='profile'&&currentProfile)detail.innerHTML=renderPlayerProfile(currentProfile);else openPage(currentPage);}
 let adminRound=1,adminMatchday=1,adminFixtureIndex=0;
 
-let s3Round=1,s3Week=1,season3Scores={};
-function s3FixtureScore(round,week,index){const f=fixtureFor(round,week,index);return f?season3Scores[f.id]||null:null;}
+let s3Round=1,s3Week=1;
+function season3MatchId(round,day,index){return `s3_leg${round}_md${String(day).padStart(2,'0')}_match${String(index+1).padStart(2,'0')}`;}
+function season3FixtureFor(round,day,index){const pair=(round===1?season3FirstRound:season3SecondRound)[day-1]?.[index];return pair?{id:season3MatchId(round,day,index),round,matchday:day,index,home:pair[0],away:pair[1]}:null;}
+function s3FixtureScore(round,week,index){const f=season3FixtureFor(round,week,index);return f?season3Scores[f.id]||null:null;}
 function renderSeason3QuickInput(){
- const games=(s3Round===1?firstRound:secondRound)[s3Week-1]||[];
+ const games=(s3Round===1?season3FirstRound:season3SecondRound)[s3Week-1]||[];
  $('s3-week-select').value=String(s3Week);
  document.querySelectorAll('[data-s3-round]').forEach(b=>b.classList.toggle('active',Number(b.dataset.s3Round)===s3Round));
  const savedCount=games.filter((_,i)=>!!s3FixtureScore(s3Round,s3Week,i)).length;
- $('s3-week-progress').textContent=savedCount+' / 6 tersimpan';
+ $('s3-week-progress').textContent=savedCount+' / 7 tersimpan';
  $('s3-quick-fixtures').innerHTML='<table class="ll-s3-score-table"><thead><tr><th>No</th><th>Pertandingan</th><th>Skor</th><th>Status</th></tr></thead><tbody>'+games.map(([homeName,awayName],i)=>{
-   const f=fixtureFor(s3Round,s3Week,i),record=season3Scores[f.id],hs=record?record.homeScore:'',as=record?record.awayScore:'';
+   const f=season3FixtureFor(s3Round,s3Week,i),record=season3Scores[f.id],hs=record?record.homeScore:'',as=record?record.awayScore:'';
    return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(record?'saved':'')+'">'+(record?'Tersimpan':'Belum diisi')+'</span></td></tr>';
  }).join('')+'</tbody></table>';
 }
@@ -1037,10 +1039,10 @@ function searchSeason3Player(query){
  if(!term){box.classList.add('hidden');box.innerHTML='';return;}
  const matches=[];
  for(let round=1;round<=2;round++){
-  const schedule=round===1?firstRound:secondRound;
+  const schedule=round===1?season3FirstRound:season3SecondRound;
   schedule.forEach((games,week)=>games.forEach(([homeName,awayName],index)=>{
    if((homeName+' '+awayName).toLocaleLowerCase('id').includes(term)){
-    matches.push({round,week:week+1,index,home:homeName,away:awayName,id:matchId(round,week+1,index)});
+    matches.push({round,week:week+1,index,home:homeName,away:awayName,id:season3MatchId(round,week+1,index)});
    }
   }));
  }
@@ -1076,9 +1078,9 @@ $('admin-season3-panel').addEventListener('click',async e=>{
  }
  if(e.target.closest('#s3-save-all')){
   if(!isAdmin()){$('s3-save-status').textContent='Ditolak: akun ini bukan UID admin.';return;}
-  const games=(s3Round===1?firstRound:secondRound)[s3Week-1]||[],updates={};let invalid=[];
+  const games=(s3Round===1?season3FirstRound:season3SecondRound)[s3Week-1]||[],updates={};let invalid=[];
   games.forEach(([homeName,awayName],i)=>{
-   const f=fixtureFor(s3Round,s3Week,i),homeInput=$('s3-quick-fixtures').querySelector('[data-s3-home="'+f.id+'"]'),awayInput=$('s3-quick-fixtures').querySelector('[data-s3-away="'+f.id+'"]');
+   const f=season3FixtureFor(s3Round,s3Week,i),homeInput=$('s3-quick-fixtures').querySelector('[data-s3-home="'+f.id+'"]'),awayInput=$('s3-quick-fixtures').querySelector('[data-s3-away="'+f.id+'"]');
    const hv=homeInput.value.trim(),av=awayInput.value.trim();
    if(hv===''&&av==='')return;
    if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){invalid.push(homeName+' vs '+awayName);return;}
