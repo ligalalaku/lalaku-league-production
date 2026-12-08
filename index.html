@@ -1275,4 +1275,29 @@ showDashboard();
 })();
 </script>
 
+
+<style id="ll-standings-layout-refine">
+/* KLASEMEN: gunakan lebar panel secara penuh dan beri ruang baca yang lebih lega */
+#detail.standings-page .standings-wrap{width:100%;max-width:100%;box-sizing:border-box;margin-top:8px}
+#detail.standings-page .standings-table{width:100%;min-width:100%;table-layout:fixed;font-size:12px}
+#detail.standings-page .standings-table th{box-sizing:border-box;padding:11px 4px;font-size:10px;line-height:1.35}
+#detail.standings-page .standings-table td{box-sizing:border-box;padding:10px 4px;line-height:1.4;font-size:11px}
+#detail.standings-page .standings-table th:nth-child(1),#detail.standings-page .standings-table td:nth-child(1){width:8%;min-width:50px}
+#detail.standings-page .standings-table th:nth-child(2),#detail.standings-page .standings-table td:nth-child(2){width:23%;min-width:142px;max-width:none;left:50px}
+#detail.standings-page .standings-table th:nth-child(3),#detail.standings-page .standings-table td:nth-child(3){width:7%}
+#detail.standings-page .standings-table th:nth-child(4),#detail.standings-page .standings-table td:nth-child(4),#detail.standings-page .standings-table th:nth-child(5),#detail.standings-page .standings-table td:nth-child(5),#detail.standings-page .standings-table th:nth-child(6),#detail.standings-page .standings-table td:nth-child(6){width:5%}
+#detail.standings-page .standings-table th:nth-child(7),#detail.standings-page .standings-table td:nth-child(7),#detail.standings-page .standings-table th:nth-child(8),#detail.standings-page .standings-table td:nth-child(8),#detail.standings-page .standings-table th:nth-child(9),#detail.standings-page .standings-table td:nth-child(9),#detail.standings-page .standings-table th:nth-child(10),#detail.standings-page .standings-table td:nth-child(10){width:7%}
+#detail.standings-page .standings-table th:nth-child(11),#detail.standings-page .standings-table td:nth-child(11){width:19%}
+#detail.standings-page .standings-form{gap:4px}
+#detail.standings-page .standings-form-chip{flex-basis:17px;width:17px;height:17px;font-size:9px}
+@media(max-width:520px){
+ #detail.standings-page .standings-table{font-size:11px}
+ #detail.standings-page .standings-table th{padding:10px 3px;font-size:9px}
+ #detail.standings-page .standings-table td{padding:10px 3px;font-size:10px}
+ #detail.standings-page .standings-table th:first-child,#detail.standings-page .standings-table td:first-child{min-width:42px;width:42px}
+ #detail.standings-page .standings-table th:nth-child(2),#detail.standings-page .standings-table td:nth-child(2){left:42px;min-width:128px;width:23%}
+ #detail.standings-page .standings-form{gap:3px}
+ #detail.standings-page .standings-form-chip{flex-basis:16px;width:16px;height:16px}
+}
+</style>
 </body></html>
