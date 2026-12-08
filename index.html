@@ -1679,6 +1679,24 @@ html,body{max-width:100%;overflow-x:hidden}
   #detail.standings-page{padding-top:14px!important}
 }
 </style>
+
+<style id="ll-unified-page-spacing">
+/* Satu standar jarak navigasi ke konten untuk seluruh halaman */
+.ll-reference-home{row-gap:14px!important}
+.ll-reference-home #ll-primary-nav{margin:0!important}
+#detail:not(.hidden){margin-top:14px!important}
+#detail.standings-page{padding-top:0!important}
+#detail:has(.s3-public){margin-top:14px!important}
+#detail:has(.s3-public) .s3-public{margin:0 auto 28px!important}
+@media(max-width:760px){
+ .ll-reference-home{row-gap:14px!important}
+ .ll-reference-home #ll-primary-nav{margin:0!important}
+ #detail:not(.hidden){margin-top:14px!important}
+ #detail.standings-page{padding-top:0!important}
+ #detail:has(.s3-public){margin-top:14px!important}
+ #detail:has(.s3-public) .s3-public{margin:0 auto 28px!important}
+}
+</style>
 </style>
 
 </body></html>
