@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07101e">
 <title>Lalaku League — Official Competition Portal</title>
 <style>
@@ -1243,6 +1243,13 @@ document.addEventListener('change',e=>{
  if(e.target.id==='s3-public-week-select'){s3PublicWeek=Number(e.target.value);refreshCurrentPage();}
  if(e.target.id==='s3-public-player'){const v=e.target.value.trim();s3PublicPlayer=season3Players.find(p=>p.toLocaleLowerCase('id')===v.toLocaleLowerCase('id'))||'';if(s3PublicPlayer){s3PublicView='mine';refreshCurrentPage();}}
 });
+// Jaga posisi horizontal halaman ketika input Season 3 menerima fokus di Android.
+document.addEventListener('focusin',e=>{
+ if(e.target&&e.target.id==='s3-public-search'){
+  const y=window.scrollY;
+  requestAnimationFrame(()=>window.scrollTo({left:0,top:y,behavior:'instant'}));
+ }
+},true);
 document.addEventListener('input',e=>{
  if(e.target.id==='s3-public-search'){s3PublicQuery=e.target.value;const y=window.scrollY,pos=e.target.selectionStart;refreshCurrentPage();window.scrollTo(0,y);const input=$('s3-public-search');if(input){input.focus();try{input.setSelectionRange(pos,pos);}catch(_){}}}
 });
@@ -1554,23 +1561,27 @@ showDashboard();
   }
 }
 </style>
-/* Kunci skala halaman saat kolom pencarian Season 3 mendapat fokus di ponsel */
-.s3-public input[type="search"],
-.s3-public input[type="text"],
-.s3-public select{
-  touch-action:manipulation!important;
-  transform:none!important;
-  zoom:1!important;
-  -webkit-appearance:none;
-  appearance:none;
-}
-.s3-public input[type="search"]:focus,
-.s3-public input[type="text"]:focus,
-.s3-public select:focus{
-  font-size:16px!important;
-  transform:none!important;
-  outline-offset:1px;
-}
 
+<style id="ll-s3-mobile-search-stability">
+/* Cegah pan horizontal saat kolom pencarian Season 3 mendapat fokus */
+html,body{max-width:100%;overflow-x:hidden}
+.s3-public,.s3-public-controls,.s3-public-controls label{min-width:0;max-width:100%}
+.s3-public input[type="search"]{
+  display:block;width:100%;min-width:0;max-width:100%;
+  box-sizing:border-box;font-size:16px!important;line-height:1.35;
+  -webkit-text-size-adjust:100%;touch-action:pan-y;
+}
+.s3-public input[type="search"]:focus{
+  font-size:16px!important;transform:none!important;zoom:1!important;
+  scroll-margin-inline:0;
+}
+@media(max-width:680px){
+  .s3-public-controls{
+    width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    overflow:hidden;
+  }
+  .s3-public-controls label:last-child{grid-column:1/-1;width:100%;min-width:0}
+}
+</style>
 
 </body></html>
