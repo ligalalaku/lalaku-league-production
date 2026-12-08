@@ -1300,4 +1300,79 @@ showDashboard();
  #detail.standings-page .standings-form-chip{flex-basis:16px;width:16px;height:16px}
 }
 </style>
+
+<style id="ll-standings-mobile-final-fix">
+/* FIX FINAL: buang inset panel dan beri ruang baca nyata pada tabel mobile */
+#detail.standings-page{
+  padding:0!important;
+  margin:0!important;
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+#detail.standings-page .standings-wrap{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:2px 0 0!important;
+  padding:0!important;
+  box-sizing:border-box!important;
+  overflow-x:auto!important;
+  border-radius:10px!important;
+}
+#detail.standings-page .standings-table{
+  width:100%!important;
+  min-width:100%!important;
+  max-width:none!important;
+  table-layout:fixed!important;
+  font-size:13px!important;
+}
+#detail.standings-page .standings-table th{
+  padding:13px 4px!important;
+  font-size:10px!important;
+  line-height:1.35!important;
+}
+#detail.standings-page .standings-table td{
+  padding:13px 4px!important;
+  font-size:12px!important;
+  line-height:1.45!important;
+  height:43px!important;
+}
+#detail.standings-page .standings-table th:nth-child(1),
+#detail.standings-page .standings-table td:nth-child(1){width:7%!important;min-width:0!important}
+#detail.standings-page .standings-table th:nth-child(2),
+#detail.standings-page .standings-table td:nth-child(2){
+  width:24%!important;min-width:0!important;max-width:none!important;
+  left:7%!important;text-align:left!important;padding-left:7px!important;
+}
+#detail.standings-page .standings-table th:nth-child(3),
+#detail.standings-page .standings-table td:nth-child(3){width:7%!important}
+#detail.standings-page .standings-table th:nth-child(4),
+#detail.standings-page .standings-table td:nth-child(4),
+#detail.standings-page .standings-table th:nth-child(5),
+#detail.standings-page .standings-table td:nth-child(5),
+#detail.standings-page .standings-table th:nth-child(6),
+#detail.standings-page .standings-table td:nth-child(6){width:5%!important}
+#detail.standings-page .standings-table th:nth-child(7),
+#detail.standings-page .standings-table td:nth-child(7),
+#detail.standings-page .standings-table th:nth-child(8),
+#detail.standings-page .standings-table td:nth-child(8),
+#detail.standings-page .standings-table th:nth-child(9),
+#detail.standings-page .standings-table td:nth-child(9),
+#detail.standings-page .standings-table th:nth-child(10),
+#detail.standings-page .standings-table td:nth-child(10){width:7%!important}
+#detail.standings-page .standings-table th:nth-child(11),
+#detail.standings-page .standings-table td:nth-child(11){width:19%!important}
+#detail.standings-page .standings-form{gap:4px!important;justify-content:center!important}
+#detail.standings-page .standings-form-chip{
+  width:17px!important;height:17px!important;min-width:17px!important;
+  flex:0 0 17px!important;font-size:9px!important;
+}
+@media(max-width:520px){
+  #detail.standings-page .standings-table td{height:45px!important;padding:14px 3px!important;font-size:11px!important}
+  #detail.standings-page .standings-table th{padding:13px 2px!important;font-size:9px!important}
+  #detail.standings-page .standings-form{gap:3px!important}
+  #detail.standings-page .standings-form-chip{width:15px!important;height:15px!important;min-width:15px!important;flex-basis:15px!important}
+}
+</style>
 </body></html>
