@@ -696,6 +696,21 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 #ll-primary-nav .ll-nav-link.active,#ll-primary-nav .ll-admin-link.active{background:linear-gradient(135deg,#ffe28a,#e3a928)!important;color:#111a28!important;border-color:#f7d46e!important;box-shadow:0 2px 10px #f2c64c44}
 .ll-header-actions .ll-season-tab{border-radius:5px!important}
 </style>
+<style id="ll-leader-card-fit">
+/* Leader card: show the live leader name without breaking the compact stat strip. */
+.ll-reference-stats>div:last-child b#ll-stat-season-label{
+ display:block;max-width:100%;font-size:clamp(.72rem,2vw,1.02rem)!important;
+ line-height:1.12!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+.ll-reference-stats>div:last-child small#ll-stat-season-status{
+ display:block;max-width:100%;font-size:clamp(.48rem,1.35vw,.62rem)!important;
+ line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:480px){
+ .ll-reference-stats>div:last-child b#ll-stat-season-label{font-size:clamp(.66rem,2.5vw,.86rem)!important}
+ .ll-reference-stats>div:last-child small#ll-stat-season-status{font-size:.48rem!important}
+}
+</style>
 </head>
 <body>
 
@@ -757,7 +772,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
         <div><span class="ll-stat-icon">♟</span><span><b id="ll-stat-players">12</b><small>Pemain Peserta</small></span></div>
         <div><span class="ll-stat-icon">⚽</span><span><b id="ll-stat-total-matches">132</b><small>Pertandingan Selesai</small></span></div>
         <div><span class="ll-stat-icon">▦</span><span><b>0</b><small>Pertandingan Hari Ini</small></span></div>
-        <div><span class="ll-stat-icon">🏆</span><span><b id="ll-stat-season-label">Season 3</b><small id="ll-stat-season-status">Menunggu pertandingan pertama</small></span></div>
+        <div><span class="ll-stat-icon">🏆</span><span><b id="ll-stat-season-label">—</b><small id="ll-stat-season-status">BELUM ADA PEMUNCAK</small></span></div>
       </section>
       <div class="ll-feature-grid">
         <section class="ll-upcoming ll-match-center">
@@ -895,6 +910,16 @@ function updateSeasonHome(archiveScores=null){
   set('ll-match-empty-description',records.length?'Season 3 memiliki '+records.length+' pertandingan dengan skor tersimpan. Jadwal, klasemen, dan profil pemain diperbarui otomatis.':'Jadwal 15 pemain sudah disusun: 15 pekan per putaran, 7 pertandingan setiap pekan, dan satu pemain istirahat. Skor akan tampil setelah admin memasukkannya.');
   if(list)list.innerHTML='<li><i>✓</i> 15 pemain resmi terdaftar dalam kompetisi</li><li><i>✓</i> Format dua putaran · 210 pertandingan</li><li><i>◷</i> 15 pekan per putaran · 7 laga setiap pekan · 1 pemain istirahat</li>';
   if(wait)wait.textContent=records.length+' / 210 pertandingan selesai';
+ }
+ // Kartu keempat menampilkan pemuncak klasemen dari musim yang sedang dipilih.
+ // Season 1 belum memiliki arsip hasil yang tersedia di Production.
+ if(activeSeason===1){
+  set('ll-stat-season-label','ARSIP S1');
+  set('ll-stat-season-status','DATA PEMUNCAK BELUM TERSEDIA');
+ }else{
+  const currentRecords=playedRecords(),currentLeader=currentRecords.length?computeStandings()[0]:null;
+  set('ll-stat-season-label',currentLeader?currentLeader.p:'—');
+  set('ll-stat-season-status',currentLeader?'PEMUNCAK SEMENTARA · '+currentLeader.pts+' POIN':'BELUM ADA PEMUNCAK');
  }
  const ribbon=$('ll-season-hero-label');if(ribbon)ribbon.textContent=label.toUpperCase();
 }
@@ -1201,7 +1226,7 @@ renderAdminFixtures();
 if(scheduleIssues.length)console.error('Validasi jadwal Season 3:',scheduleIssues);else console.info('Validasi jadwal Season 3: 210 fixture kandang/tandang valid.');
 auth.onAuthStateChanged(user=>{const admin=isAdmin(user);updateAdminSeasonPanels();if(admin){renderAdminFixtures();if(activeSeason===3){renderSeason3QuickInput();$('s3-save-status').textContent='Memuat data Season 3...';db.ref('lalakuLeagueSeason3/matches').once('value').then(snap=>{season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;if(isAdmin()&&activeSeason===3)renderSeason3QuickInput();$('s3-save-status').textContent='Data Season 3 siap. Isi skor dan simpan sekaligus.';}).catch(err=>{$('s3-save-status').textContent='Data Season 3 belum dapat dibaca: '+(err.code||err.message)+'. Periksa Firebase Rules.';});}}$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Firebase Production aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
 // Public read listener: visitor and admin see the same saved match records.
-db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{season2Scores=snap.val()||{};if(activeSeason===2)scores=season2Scores;renderAll();try{renderNotifications();}catch(notificationError){console.error('Gagal memperbarui notifikasi:',notificationError);}if(isAdmin()&&activeSeason===2)renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Production: '+(err.code||err.message);const dashboard=$('dashboard-live');if(dashboard&&activeSeason===2)dashboard.innerHTML='<div class="empty-state">Tidak dapat memuat Database Production. Periksa koneksi atau izin baca Firebase.</div>';});
+db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{season2Scores=snap.val()||{};if(activeSeason===2){scores=season2Scores;updateSeasonHome(season2Scores);}renderAll();try{renderNotifications();}catch(notificationError){console.error('Gagal memperbarui notifikasi:',notificationError);}if(isAdmin()&&activeSeason===2)renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Production: '+(err.code||err.message);const dashboard=$('dashboard-live');if(dashboard&&activeSeason===2)dashboard.innerHTML='<div class="empty-state">Tidak dapat memuat Database Production. Periksa koneksi atau izin baca Firebase.</div>';});
 db.ref('lalakuLeagueSeason3/matches').on('value',snap=>{season3Scores=snap.val()||{};if(activeSeason===3){scores=season3Scores;renderAll();updateSeasonHome(season3Scores);if(isAdmin())renderSeason3QuickInput();}},err=>{console.error('Gagal membaca data Season 3:',err);});
 updateSeasonHome(season3Scores);
 showDashboard();
