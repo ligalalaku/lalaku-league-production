@@ -824,18 +824,22 @@ const firebaseConfig={apiKey:"AIzaSyCDsdGEAJfMZXT940Xvc2ZbE5XgDNXiRFw",authDomai
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
 const ADMIN_UID='z5ZL8K5Fb4bEfwzzHDMcHU7fkYF3';
-const players=["Bang YAR","Ketua Sekte Gn. Santi","D. A. Mrp","Yudha","Tito","Waone","Radiansyah","Zebua","Manik","Okri","Nino","Fiqri"];
-function generateRoundRobin(names){const ring=[...names],rounds=[];for(let r=0;r<ring.length-1;r++){const games=[];for(let i=0;i<ring.length/2;i++){let a=ring[i],b=ring[ring.length-1-i];if((r+i)%2===1)[a,b]=[b,a];games.push([a,b]);}rounds.push(games);const fixed=ring[0],rest=ring.slice(1);rest.unshift(rest.pop());ring.splice(0,ring.length,fixed,...rest);}return rounds;}
-const firstRound=generateRoundRobin(players),secondRound=firstRound.map(day=>day.map(([h,a])=>[a,h]));
-function matchId(round,day,index){return `leg${round}_md${String(day).padStart(2,'0')}_match${String(index+1).padStart(2,'0')}`;}
+const season2Players=["Bang YAR","Ketua Sekte Gn. Santi","D. A. Mrp","Yudha","Tito","Waone","Radiansyah","Zebua","Manik","Okri","Nino","Fiqri"];
+const season3Players=["BangYAR","GENG_OSLO","Zular FC","BOGEL","Sooyaaa","Main Hoon Na","Babaneon","Tito fc","TryGoalMachine","Labi - Labi Darat","Jampidsus","One heart","Dah TUA SA","Spartan","Wayang Tot"];
+function generateRoundRobin(names){const ring=[...names];if(ring.length%2)ring.push(null);const rounds=[];for(let r=0;r<ring.length-1;r++){const games=[];for(let i=0;i<ring.length/2;i++){let a=ring[i],b=ring[ring.length-1-i];if(!a||!b)continue;if((r+i)%2===1)[a,b]=[b,a];games.push([a,b]);}rounds.push(games);const fixed=ring[0],rest=ring.slice(1);rest.unshift(rest.pop());ring.splice(0,ring.length,fixed,...rest);}return rounds;}
+const season2FirstRound=generateRoundRobin(season2Players),season2SecondRound=season2FirstRound.map(day=>day.map(([h,a])=>[a,h]));
+const season3FirstRound=generateRoundRobin(season3Players),season3SecondRound=season3FirstRound.map(day=>day.map(([h,a])=>[a,h]));
+let activeSeason=3,players=season3Players,firstRound=season3FirstRound,secondRound=season3SecondRound;
+let season2Scores={},season3Scores={},scores=season3Scores;
+function activateSeasonData(season){activeSeason=Number(season);if(activeSeason===2){players=season2Players;firstRound=season2FirstRound;secondRound=season2SecondRound;scores=season2Scores;}else if(activeSeason===3){players=season3Players;firstRound=season3FirstRound;secondRound=season3SecondRound;scores=season3Scores;}else{players=season2Players;firstRound=season2FirstRound;secondRound=season2SecondRound;scores={};}selectedRound=1;selectedMatchday=1;}
+function matchId(round,day,index){const prefix=activeSeason===3?'s3_':'';return `${prefix}leg${round}_md${String(day).padStart(2,'0')}_match${String(index+1).padStart(2,'0')}`;}
 function fixtureFor(round,day,index){const pair=(round===1?firstRound:secondRound)[day-1]?.[index];return pair?{id:matchId(round,day,index),round,matchday:day,index,home:pair[0],away:pair[1]}:null;}
-function validateSchedule(){const issues=[];for(const [ri,round] of [[1,firstRound],[2,secondRound]]){if(round.length!==11)issues.push(`Putaran ${ri}: jumlah pekan bukan 11`);const seen=new Set();round.forEach((games,wi)=>{if(games.length!==6)issues.push(`Putaran ${ri} pekan ${wi+1}: bukan 6 laga`);const weekly=new Set();games.forEach(([h,a])=>{if(!players.includes(h)||!players.includes(a)||h===a)issues.push('Fixture tidak valid');if(weekly.has(h)||weekly.has(a))issues.push(`Pemain bermain dua kali pada putaran ${ri} pekan ${wi+1}`);weekly.add(h);weekly.add(a);const key=[h,a].sort().join('|');if(seen.has(key))issues.push(`Pasangan berulang pada putaran ${ri}: ${key}`);seen.add(key);});if(weekly.size!==12)issues.push(`Putaran ${ri} pekan ${wi+1}: pemain tidak lengkap`);});if(seen.size!==66)issues.push(`Putaran ${ri}: pasangan unik bukan 66`);}return issues;}
+function validateSchedule(){const issues=[],weeks=players.length%2?players.length:players.length-1,gamesPerWeek=Math.floor(players.length/2),pairs=players.length*(players.length-1)/2;for(const [ri,round] of [[1,firstRound],[2,secondRound]]){if(round.length!==weeks)issues.push(`Putaran ${ri}: seharusnya ${weeks} pekan`);const seen=new Set();round.forEach((games,wi)=>{if(games.length!==gamesPerWeek)issues.push(`Putaran ${ri} pekan ${wi+1}: jumlah laga tidak sesuai`);const weekly=new Set();games.forEach(([a,b])=>{if(!players.includes(a)||!players.includes(b)||a===b)issues.push('Fixture tidak valid');if(weekly.has(a)||weekly.has(b))issues.push(`Pemain bermain dua kali pada pekan ${wi+1}`);weekly.add(a);weekly.add(b);const key=[a,b].sort().join('|');if(seen.has(key))issues.push(`Pasangan berulang: ${key}`);seen.add(key);});});if(seen.size!==pairs)issues.push(`Putaran ${ri}: pasangan unik bukan ${pairs}`);}return issues;}
 const scheduleIssues=validateSchedule();
-let scores={},selectedRound=1,selectedMatchday=1,currentPage='dashboard',currentProfile=null;
+let selectedRound=1,selectedMatchday=1,currentPage='dashboard',currentProfile=null;
 const $=id=>document.getElementById(id),home=$('home'),detail=$('detail');
 const llNav=$('ll-primary-nav'),llToggle=$('ll-menu-toggle');
 
-let activeSeason=3;
 function updateSeasonTabs(){
  updateAdminSeasonPanels();
  document.querySelectorAll('.ll-season-tab').forEach(tab=>{const active=Number(tab.dataset.season)===activeSeason;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
