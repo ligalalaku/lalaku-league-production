@@ -689,6 +689,13 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 #detail.standings-page .standings-note,#detail.standings-page .muted{letter-spacing:.015em}
 #detail.standings-page .standings-table td:nth-child(2){text-transform:uppercase}
 </style>
+<style id="production-ui-polish">
+/* Production refinements: gold navigation frame, exclusive active state, squared season tabs */
+#ll-primary-nav{border:1px solid #d6b45d!important;box-shadow:inset 0 0 0 1px #f2d27b30,0 5px 18px #0008!important}
+#ll-primary-nav .ll-nav-link,#ll-primary-nav .ll-admin-link{text-transform:uppercase}
+#ll-primary-nav .ll-nav-link.active,#ll-primary-nav .ll-admin-link.active{background:linear-gradient(135deg,#ffe28a,#e3a928)!important;color:#111a28!important;border-color:#f7d46e!important;box-shadow:0 2px 10px #f2c64c44}
+.ll-header-actions .ll-season-tab{border-radius:5px!important}
+</style>
 </head>
 <body>
 
@@ -743,13 +750,12 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
           <h1>THE NEXT<br><em>CHAPTER</em></h1>
           <div class="ll-hero-season-ribbon"><span id="ll-season-hero-label">SEASON 3</span></div>
           <p id="ll-season-hero-description">Perjalanan Lalaku League berlanjut. Kompetisi, strategi, dan persaingan terbaik kembali hadir di Season 3.</p>
-          <div class="ll-hero-actions"><button class="ll-primary-btn" data-page="info">Jelajahi Liga <span>→</span></button></div>
         </div>
         <div class="ll-hero-art" aria-hidden="true"></div>
       </section>
       <section class="ll-stat-strip ll-reference-stats" aria-label="Ringkasan kompetisi">
         <div><span class="ll-stat-icon">♟</span><span><b id="ll-stat-players">12</b><small>Pemain Peserta</small></span></div>
-        <div><span class="ll-stat-icon">⚽</span><span><b id="ll-stat-total-matches">132</b><small>Total Pertandingan</small></span></div>
+        <div><span class="ll-stat-icon">⚽</span><span><b id="ll-stat-total-matches">132</b><small>Pertandingan Selesai</small></span></div>
         <div><span class="ll-stat-icon">▦</span><span><b>0</b><small>Pertandingan Hari Ini</small></span></div>
         <div><span class="ll-stat-icon">🏆</span><span><b id="ll-stat-season-label">Season 3</b><small id="ll-stat-season-status">Menunggu pertandingan pertama</small></span></div>
       </section>
@@ -852,6 +858,12 @@ let selectedRound=1,selectedMatchday=1,currentPage='dashboard',currentProfile=nu
 const $=id=>document.getElementById(id),home=$('home'),detail=$('detail');
 const llNav=$('ll-primary-nav'),llToggle=$('ll-menu-toggle');
 
+function syncPrimaryNavActive(page='home'){
+ const target=page==='schedule'?'matches':page==='profile'?'players':page;
+ document.querySelectorAll('.ll-nav-link').forEach(link=>link.classList.toggle('active',link.dataset.page===target));
+ const adminLink=$('ll-admin-jump');if(adminLink)adminLink.classList.toggle('active',page==='admin');
+}
+
 function updateSeasonTabs(){
  updateAdminSeasonPanels();
  document.querySelectorAll('.ll-season-tab').forEach(tab=>{const active=Number(tab.dataset.season)===activeSeason;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
@@ -865,20 +877,20 @@ function updateSeasonHome(archiveScores=null){
  set('ll-season-hero-description',hero[activeSeason]);
  const list=$('ll-season-info-list'),wait=$('ll-season-info-wait'),matchTitle=$('ll-match-empty-title'),matchDesc=$('ll-match-empty-description'),matchStatus=$('ll-match-status');
  if(activeSeason===1){
-  set('ll-stat-players','—');set('ll-stat-total-matches','—');set('ll-stat-season-status','Arsip musim pertama');set('ll-match-status','ARSIP');set('ll-match-empty-title','Arsip Season 1 belum tersedia');
+  set('ll-stat-players','—');set('ll-stat-total-matches','— / —');set('ll-stat-season-status','Arsip musim pertama');set('ll-match-status','ARSIP');set('ll-match-empty-title','Arsip Season 1 belum tersedia');
   set('ll-match-empty-description','Tata letak kompetisi tetap sama. Data pertandingan, pemain, dan klasemen Season 1 akan ditampilkan setelah arsip musim pertama tersedia.');
   if(list)list.innerHTML='<li><i>◷</i> Arsip Season 1 belum tersedia</li><li><i>✓</i> Halaman menggunakan desain resmi Lalaku League</li><li><i>◷</i> Data historis menunggu proses pemulihan</li>';
   if(wait)wait.textContent='Arsip Season 1 menunggu data historis';
  }else if(activeSeason===2){
   const records=Object.values(archiveScores||season2Scores||{}).filter(x=>x&&x.status==='played'&&Number.isFinite(Number(x.homeScore))&&Number.isFinite(Number(x.awayScore)));
-  set('ll-stat-players','12');set('ll-stat-total-matches','132');set('ll-stat-season-status',records.length+' pertandingan selesai');set('ll-match-status','SELESAI');
+  set('ll-stat-players','12');set('ll-stat-total-matches',records.length+' / 132');set('ll-stat-season-status','Dari 132 pertandingan');set('ll-match-status','SELESAI');
   set('ll-match-empty-title',records.length?'Arsip hasil pertandingan Season 2':'Data hasil pertandingan belum tersedia');
   set('ll-match-empty-description',records.length?'Season 2 memiliki '+records.length+' pertandingan dengan skor tersimpan. Gunakan menu Pertandingan, Klasemen, dan Pemain untuk melihat detail arsip.':'Data skor Season 2 belum dapat ditampilkan. Silakan coba muat ulang atau periksa koneksi database.');
   if(list)list.innerHTML='<li><i>✓</i> Arsip pertandingan Season 2 terhubung ke Firebase Production</li><li><i>✓</i> Format kompetisi dua putaran · 132 pertandingan</li><li><i>✓</i> '+records.length+' pertandingan dengan skor tersimpan</li>';
   if(wait)wait.textContent='Season 2 · Arsip kompetisi selesai';
  }else{
   const records=Object.values(archiveScores||season3Scores||{}).filter(x=>x&&x.status==='played'&&Number.isFinite(Number(x.homeScore))&&Number.isFinite(Number(x.awayScore)));
-  set('ll-stat-players','15');set('ll-stat-total-matches','210');set('ll-stat-season-status',records.length+' pertandingan selesai');set('ll-match-status','PERSIAPAN');
+  set('ll-stat-players','15');set('ll-stat-total-matches',records.length+' / 210');set('ll-stat-season-status','Dari 210 pertandingan');set('ll-match-status','PERSIAPAN');
   set('ll-match-empty-title',records.length?'Pertandingan Season 3 mulai tercatat':'Jadwal Season 3 sudah tersedia');
   set('ll-match-empty-description',records.length?'Season 3 memiliki '+records.length+' pertandingan dengan skor tersimpan. Jadwal, klasemen, dan profil pemain diperbarui otomatis.':'Jadwal 15 pemain sudah disusun: 15 pekan per putaran, 7 pertandingan setiap pekan, dan satu pemain istirahat. Skor akan tampil setelah admin memasukkannya.');
   if(list)list.innerHTML='<li><i>✓</i> 15 pemain resmi terdaftar dalam kompetisi</li><li><i>✓</i> Format dua putaran · 210 pertandingan</li><li><i>◷</i> 15 pekan per putaran · 7 laga setiap pekan · 1 pemain istirahat</li>';
@@ -889,7 +901,7 @@ function updateSeasonHome(archiveScores=null){
 function switchSeason(season){
  activateSeasonData(season);updateSeasonTabs();
  currentPage='home';currentProfile=null;home.classList.remove('hidden');detail.classList.add('hidden');detail.classList.remove('standings-page');
- setActiveCard('home');updateSeasonHome();
+ setActiveCard('home');syncPrimaryNavActive('home');updateSeasonHome();
  window.scrollTo({top:0,behavior:'smooth'});
  if(activeSeason===2){
   const status=$('ll-stat-season-status');if(status)status.textContent='Memuat arsip pertandingan…';
@@ -902,7 +914,7 @@ function switchSeason(season){
 
 
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
-$('ll-admin-jump').addEventListener('click',()=>{home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'});});
+$('ll-admin-jump').addEventListener('click',()=>{currentPage='admin';syncPrimaryNavActive('admin');home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'});});
 $('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);window.scrollTo({top:0,behavior:'smooth'});});
 
 function isAdmin(user=auth.currentUser){return !!user&&user.uid===ADMIN_UID;}
@@ -962,9 +974,9 @@ function playerRecentForm(name){return playedRecords().filter(s=>s.home===name||
 function formChip(result){const cls=result==='M'?'form-win':result==='K'?'form-loss':'form-draw';const label=result==='M'?'Menang':result==='K'?'Kalah':'Seri';return `<span class="form-chip ${cls}" title="${label}" aria-label="${label}">${result}</span>`;}
 function renderPlayers(){return `<p class="muted">Pilih kartu pemain untuk melihat profil, statistik, dan riwayat pertandingan.</p><div class="player-grid">${players.map(p=>{const photo=playerImageFile(p),avatar=p.split(/\\s+/).map(x=>x[0]).join('').slice(0,3);return `<button class="player-card" data-player="${p}"><span class="player-card-art">${photo?`<img class="player-photo" src="${photo}" alt="Foto ${p}" loading="lazy">`:`<span class="player-photo-placeholder">${avatar}</span>`}<span class="player-shield">LALAKU · S${activeSeason}</span></span><span class="player-card-name"><strong>${p}</strong><small>e_FOOTBALL · SEASON ${activeSeason}</small></span></button>`;}).join('')}</div>`; }
 function setActiveCard(page){document.querySelectorAll('.menu-card').forEach(card=>{const active=card.dataset.page===page||page==='schedule'&&card.dataset.page==='matches';card.classList.toggle('active',active);if(active)card.setAttribute('aria-current','page');else card.removeAttribute('aria-current');});}
-function showDashboard(){if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);currentPage='home';currentProfile=null;setActiveCard('home');home.classList.remove('hidden');detail.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-function openPage(page){if(page==='matches')page='schedule';if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else body=`<h3>Identitas Liga</h3><p class="muted">e_Football Lalaku League Season ${activeSeason} — COMPETE • CONQUER • BECOME LEGEND.</p><div class="stats"><div class="stat"><span>Peserta</span><b>${players.length}</b></div><div class="stat"><span>Pekan per putaran</span><b>${firstRound.length}</b></div><div class="stat"><span>Total laga</span><b>${players.length*(players.length-1)}</b></div></div><h3>Format Kompetisi</h3><p>Setiap pemain bertemu seluruh lawan sebanyak dua kali. Putaran pertama dan kedua saling membalik status kandang dan tandang. Untuk jumlah pemain ganjil, setiap pekan ada satu pemain yang mendapat giliran istirahat.</p>`;detail.innerHTML=`<button class="btn secondary" data-page="home">← Kembali ke Menu Utama</button><h2>${titles[page]||'Informasi Liga'}</h2>${body}`;if(page==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'});}
-function openPlayer(name){currentPage='profile';currentProfile=name;setActiveCard('players');home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.remove('standings-page');detail.innerHTML=renderPlayerProfile(name);window.scrollTo({top:0,behavior:'smooth'});}
+function showDashboard(){if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);currentPage='home';currentProfile=null;setActiveCard('home');syncPrimaryNavActive('home');home.classList.remove('hidden');detail.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function openPage(page){if(page==='matches')page='schedule';if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);syncPrimaryNavActive(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else body=`<h3>Identitas Liga</h3><p class="muted">e_Football Lalaku League Season ${activeSeason} — COMPETE • CONQUER • BECOME LEGEND.</p><div class="stats"><div class="stat"><span>Peserta</span><b>${players.length}</b></div><div class="stat"><span>Pekan per putaran</span><b>${firstRound.length}</b></div><div class="stat"><span>Total laga</span><b>${players.length*(players.length-1)}</b></div></div><h3>Format Kompetisi</h3><p>Setiap pemain bertemu seluruh lawan sebanyak dua kali. Putaran pertama dan kedua saling membalik status kandang dan tandang. Untuk jumlah pemain ganjil, setiap pekan ada satu pemain yang mendapat giliran istirahat.</p>`;detail.innerHTML=`<button class="btn secondary" data-page="home">← Kembali ke Menu Utama</button><h2>${titles[page]||'Informasi Liga'}</h2>${body}`;if(page==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'});}
+function openPlayer(name){currentPage='profile';currentProfile=name;setActiveCard('players');syncPrimaryNavActive('profile');home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.remove('standings-page');detail.innerHTML=renderPlayerProfile(name);window.scrollTo({top:0,behavior:'smooth'});}
 /* SMART BACK NAVIGATION + SCROLL RESTORATION
    UI history only: no Firebase writes and no match-score data changes. */
 const LALAKU_HISTORY_KEY='lalakuLeagueNavigation';
