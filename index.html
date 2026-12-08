@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,interactive-widget=resizes-content">
 <meta name="theme-color" content="#07101e">
 <title>Lalaku League — Official Competition Portal</title>
 <style>
@@ -1554,5 +1554,23 @@ showDashboard();
   }
 }
 </style>
+/* Kunci skala halaman saat kolom pencarian Season 3 mendapat fokus di ponsel */
+.s3-public input[type="search"],
+.s3-public input[type="text"],
+.s3-public select{
+  touch-action:manipulation!important;
+  transform:none!important;
+  zoom:1!important;
+  -webkit-appearance:none;
+  appearance:none;
+}
+.s3-public input[type="search"]:focus,
+.s3-public input[type="text"]:focus,
+.s3-public select:focus{
+  font-size:16px!important;
+  transform:none!important;
+  outline-offset:1px;
+}
+
 
 </body></html>
