@@ -666,6 +666,17 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .ll-info-wait{font-size:.56rem!important}
 }
 </style>
+
+<style id="ll-season-panel-uniform-size">
+/* Keep Match Center and Season Info exactly the same height in every season */
+.ll-feature-grid{grid-auto-rows:260px!important;align-items:stretch!important}
+.ll-feature-grid>.ll-upcoming{height:260px!important;min-height:0!important;max-height:260px!important;box-sizing:border-box!important;overflow:hidden!important}
+.ll-feature-grid>.ll-upcoming .ll-section-heading{flex-shrink:0}
+@media(max-width:760px){
+ .ll-feature-grid{grid-auto-rows:244px!important}
+ .ll-feature-grid>.ll-upcoming{height:244px!important;min-height:0!important;max-height:244px!important;padding:7px 8px!important}
+}
+</style>
 </head>
 <body>
 
