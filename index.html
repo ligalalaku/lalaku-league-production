@@ -678,6 +678,17 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .ll-feature-grid>.ll-upcoming{height:244px!important;min-height:0!important;max-height:244px!important;padding:7px 8px!important}
 }
 </style>
+
+<style id="ll-standings-uppercase-and-nav">
+/* NAVIGASI UTAMA SELALU TAMPIL DI ATAS KONTEN HALAMAN */
+#ll-primary-nav{position:relative;z-index:12;text-transform:uppercase}
+#ll-primary-nav .ll-nav-link,#ll-primary-nav .ll-admin-link{letter-spacing:.035em}
+.ll-season-tab{text-transform:uppercase}
+/* TAMPILAN KLASEMEN MENGGUNAKAN HURUF KAPITAL */
+#detail.standings-page{text-transform:uppercase}
+#detail.standings-page .standings-note,#detail.standings-page .muted{letter-spacing:.015em}
+#detail.standings-page .standings-table td:nth-child(2){text-transform:uppercase}
+</style>
 </head>
 <body>
 
@@ -845,7 +856,7 @@ function updateSeasonTabs(){
  updateAdminSeasonPanels();
  document.querySelectorAll('.ll-season-tab').forEach(tab=>{const active=Number(tab.dataset.season)===activeSeason;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
  document.querySelectorAll('.ll-nav-link').forEach(link=>{link.hidden=false;});
- if(llNav&&llNav.parentElement!==home)home.insertBefore(llNav,home.firstElementChild);
+ if(llNav&&home.parentElement&&(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home))home.insertAdjacentElement('beforebegin',llNav);
 }
 function updateSeasonHome(archiveScores=null){
  const label='Season '+activeSeason;const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
@@ -892,7 +903,7 @@ function switchSeason(season){
 
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
 $('ll-admin-jump').addEventListener('click',()=>{home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'});});
-$('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');if(activeSeason===3){home.insertBefore(llNav,home.firstElementChild);}window.scrollTo({top:0,behavior:'smooth'});});
+$('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);window.scrollTo({top:0,behavior:'smooth'});});
 
 function isAdmin(user=auth.currentUser){return !!user&&user.uid===ADMIN_UID;}
 // Login/logout handlers: explicit bindings for both admin controls.
@@ -915,10 +926,11 @@ function allFixtures(){const out=[];[1,2].forEach(r=>(r===1?firstRound:secondRou
 function fixtureScore(f){const s=scores[f.id];return validScore(s)&&s.home===f.home&&s.away===f.away?s:null;}
 function playedRecords(){return allFixtures().map(f=>{const s=fixtureScore(f);return s?{...f,...s}:null;}).filter(Boolean);}
 function computeStandings(){const rows=Object.fromEntries(players.map(p=>[p,{p,main:0,w:0,d:0,l:0,gm:0,gk:0,pts:0}]));const records=playedRecords();for(const s of records){const h=rows[s.home],a=rows[s.away];h.main++;a.main++;h.gm+=s.homeScore;h.gk+=s.awayScore;a.gm+=s.awayScore;a.gk+=s.homeScore;if(s.homeScore>s.awayScore){h.w++;h.pts+=3;a.l++;}else if(s.homeScore<s.awayScore){a.w++;a.pts+=3;h.l++;}else{h.d++;a.d++;h.pts++;a.pts++;}}
-  const list=Object.values(rows);const base=(a,b)=>b.pts-a.pts||(b.gm-b.gk)-(a.gm-a.gk)||b.gm-a.gm;
-  list.sort((a,b)=>base(a,b));
-  // Head-to-head dipakai hanya jika PTS, SG, dan GM sama dalam kelompok yang seri.
-  for(let i=0;i<list.length;){let j=i+1;while(j<list.length&&base(list[i],list[j])===0)j++;if(j-i>1){const group=list.slice(i,j),names=new Set(group.map(x=>x.p)),mini=Object.fromEntries(group.map(x=>[x.p,{pts:0,gd:0,gm:0}]));records.filter(s=>names.has(s.home)&&names.has(s.away)).forEach(s=>{const h=mini[s.home],a=mini[s.away];h.gm+=s.homeScore;h.gd+=s.homeScore-s.awayScore;a.gm+=s.awayScore;a.gd+=s.awayScore-s.homeScore;if(s.homeScore>s.awayScore)h.pts+=3;else if(s.homeScore<s.awayScore)a.pts+=3;else{h.pts++;a.pts++;}});group.sort((a,b)=>mini[b.p].pts-mini[a.p].pts||mini[b.p].gd-mini[a.p].gd||mini[b.p].gm-mini[a.p].gm||a.p.localeCompare(b.p));list.splice(i,group.length,...group);}i=j;}
+  const list=Object.values(rows),base=(a,b)=>b.pts-a.pts||(b.gm-b.gk)-(a.gm-a.gk);
+  list.sort(base);
+  // URUTAN: POIN → SELISIH GOL → HEAD-TO-HEAD → GOL MEMASUKKAN → NAMA.
+  // HEAD-TO-HEAD dihitung hanya untuk pemain yang POIN dan SELISIH GOL keseluruhannya sama.
+  for(let i=0;i<list.length;){let j=i+1;while(j<list.length&&base(list[i],list[j])===0)j++;if(j-i>1){const group=list.slice(i,j),names=new Set(group.map(x=>x.p)),mini=Object.fromEntries(group.map(x=>[x.p,{pts:0,gd:0,gm:0}]));records.filter(s=>names.has(s.home)&&names.has(s.away)).forEach(s=>{const h=mini[s.home],a=mini[s.away];h.gm+=s.homeScore;h.gd+=s.homeScore-s.awayScore;a.gm+=s.awayScore;a.gd+=s.awayScore-s.homeScore;if(s.homeScore>s.awayScore)h.pts+=3;else if(s.homeScore<s.awayScore)a.pts+=3;else{h.pts++;a.pts++;}});group.sort((a,b)=>mini[b.p].pts-mini[a.p].pts||mini[b.p].gd-mini[a.p].gd||mini[b.p].gm-mini[a.p].gm||b.gm-a.gm||a.p.localeCompare(b.p));list.splice(i,group.length,...group);}i=j;}
   return list;}
 function renderStandings(){
  const list=computeStandings(),totalMatches=players.length*(players.length-1);
@@ -950,8 +962,8 @@ function playerRecentForm(name){return playedRecords().filter(s=>s.home===name||
 function formChip(result){const cls=result==='M'?'form-win':result==='K'?'form-loss':'form-draw';const label=result==='M'?'Menang':result==='K'?'Kalah':'Seri';return `<span class="form-chip ${cls}" title="${label}" aria-label="${label}">${result}</span>`;}
 function renderPlayers(){return `<p class="muted">Pilih kartu pemain untuk melihat profil, statistik, dan riwayat pertandingan.</p><div class="player-grid">${players.map(p=>{const photo=playerImageFile(p),avatar=p.split(/\\s+/).map(x=>x[0]).join('').slice(0,3);return `<button class="player-card" data-player="${p}"><span class="player-card-art">${photo?`<img class="player-photo" src="${photo}" alt="Foto ${p}" loading="lazy">`:`<span class="player-photo-placeholder">${avatar}</span>`}<span class="player-shield">LALAKU · S${activeSeason}</span></span><span class="player-card-name"><strong>${p}</strong><small>e_FOOTBALL · SEASON ${activeSeason}</small></span></button>`;}).join('')}</div>`; }
 function setActiveCard(page){document.querySelectorAll('.menu-card').forEach(card=>{const active=card.dataset.page===page||page==='schedule'&&card.dataset.page==='matches';card.classList.toggle('active',active);if(active)card.setAttribute('aria-current','page');else card.removeAttribute('aria-current');});}
-function showDashboard(){currentPage='home';currentProfile=null;setActiveCard('home');home.classList.remove('hidden');detail.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
-function openPage(page){if(page==='matches')page='schedule';if(activeSeason===3&&llNav.parentElement!==home){home.insertBefore(llNav,home.firstElementChild);}else if(activeSeason!==3&&llNav.parentElement!==detail)detail.insertAdjacentElement('beforebegin',llNav);if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else body=`<h3>Identitas Liga</h3><p class="muted">e_Football Lalaku League Season ${activeSeason} — COMPETE • CONQUER • BECOME LEGEND.</p><div class="stats"><div class="stat"><span>Peserta</span><b>${players.length}</b></div><div class="stat"><span>Pekan per putaran</span><b>${firstRound.length}</b></div><div class="stat"><span>Total laga</span><b>${players.length*(players.length-1)}</b></div></div><h3>Format Kompetisi</h3><p>Setiap pemain bertemu seluruh lawan sebanyak dua kali. Putaran pertama dan kedua saling membalik status kandang dan tandang. Untuk jumlah pemain ganjil, setiap pekan ada satu pemain yang mendapat giliran istirahat.</p>`;detail.innerHTML=`<button class="btn secondary" data-page="home">← Kembali ke Menu Utama</button><h2>${titles[page]||'Informasi Liga'}</h2>${body}`;if(page==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'});}
+function showDashboard(){if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);currentPage='home';currentProfile=null;setActiveCard('home');home.classList.remove('hidden');detail.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+function openPage(page){if(page==='matches')page='schedule';if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else body=`<h3>Identitas Liga</h3><p class="muted">e_Football Lalaku League Season ${activeSeason} — COMPETE • CONQUER • BECOME LEGEND.</p><div class="stats"><div class="stat"><span>Peserta</span><b>${players.length}</b></div><div class="stat"><span>Pekan per putaran</span><b>${firstRound.length}</b></div><div class="stat"><span>Total laga</span><b>${players.length*(players.length-1)}</b></div></div><h3>Format Kompetisi</h3><p>Setiap pemain bertemu seluruh lawan sebanyak dua kali. Putaran pertama dan kedua saling membalik status kandang dan tandang. Untuk jumlah pemain ganjil, setiap pekan ada satu pemain yang mendapat giliran istirahat.</p>`;detail.innerHTML=`<button class="btn secondary" data-page="home">← Kembali ke Menu Utama</button><h2>${titles[page]||'Informasi Liga'}</h2>${body}`;if(page==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'});}
 function openPlayer(name){currentPage='profile';currentProfile=name;setActiveCard('players');home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.remove('standings-page');detail.innerHTML=renderPlayerProfile(name);window.scrollTo({top:0,behavior:'smooth'});}
 /* SMART BACK NAVIGATION + SCROLL RESTORATION
    UI history only: no Firebase writes and no match-score data changes. */
