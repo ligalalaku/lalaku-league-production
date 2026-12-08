@@ -868,8 +868,8 @@ function updateSeasonHome(archiveScores=null){
  }else{
   const records=Object.values(archiveScores||season3Scores||{}).filter(x=>x&&x.status==='played'&&Number.isFinite(Number(x.homeScore))&&Number.isFinite(Number(x.awayScore)));
   set('ll-stat-players','15');set('ll-stat-total-matches','210');set('ll-stat-season-status',records.length+' pertandingan selesai');set('ll-match-status','PERSIAPAN');
-  set('ll-match-empty-title',records.length?'Pertandingan Season 3 mulai tercatat':'Belum ada pertandingan diterbitkan');
-  set('ll-match-empty-description',records.length?'Season 3 memiliki '+records.length+' pertandingan dengan skor tersimpan. Jadwal, klasemen, dan profil pemain diperbarui otomatis.':'Season 3 diikuti 15 pemain dalam dua putaran kandang dan tandang, total 210 pertandingan.');
+  set('ll-match-empty-title',records.length?'Pertandingan Season 3 mulai tercatat':'Jadwal Season 3 sudah tersedia');
+  set('ll-match-empty-description',records.length?'Season 3 memiliki '+records.length+' pertandingan dengan skor tersimpan. Jadwal, klasemen, dan profil pemain diperbarui otomatis.':'Jadwal 15 pemain sudah disusun: 15 pekan per putaran, 7 pertandingan setiap pekan, dan satu pemain istirahat. Skor akan tampil setelah admin memasukkannya.');
   if(list)list.innerHTML='<li><i>✓</i> 15 pemain resmi terdaftar dalam kompetisi</li><li><i>✓</i> Format dua putaran · 210 pertandingan</li><li><i>◷</i> 15 pekan per putaran · 7 laga setiap pekan · 1 pemain istirahat</li>';
   if(wait)wait.textContent=records.length+' / 210 pertandingan selesai';
  }
