@@ -916,6 +916,41 @@ function updateSeasonTabs(){
  document.querySelectorAll('.ll-nav-link').forEach(link=>{link.hidden=false;});
  if(llNav&&home.parentElement&&(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home))home.insertAdjacentElement('beforebegin',llNav);
 }
+function renderMatchCenter(){
+ const panel=document.querySelector('.ll-match-center .ll-match-empty-reference');
+ const statusPill=$('ll-match-status');
+ if(!panel)return;
+ if(activeSeason===1){
+  if(statusPill)statusPill.textContent='ARSIP';
+  panel.innerHTML='<div class="ll-mc-empty"><strong>Arsip Season 1 belum tersedia</strong><p>Data historis pertandingan Season 1 belum tersedia di Firebase Production.</p></div>';
+  const flow=document.querySelector('.ll-match-center .ll-readiness-flow');if(flow)flow.style.display='none';
+  return;
+ }
+ const fixtures=allFixtures();
+ const live=fixtures.filter(f=>{const r=scores[f.id];return r&&['live','ongoing','in_progress'].includes(String(r.status||'').toLowerCase());});
+ const completed=fixtures.filter(f=>{const r=scores[f.id];return r&&r.status==='played'&&validScore(r)&&r.home===f.home&&r.away===f.away;});
+ const upcoming=fixtures.find(f=>{const r=scores[f.id];return !(r&&r.status==='played'&&validScore(r))&&!(r&&['live','ongoing','in_progress'].includes(String(r.status||'').toLowerCase()));});
+ const current=live[0]||upcoming||null;
+ const latest=completed.map(f=>({fixture:f,record:scores[f.id]})).sort((a,b)=>(b.record.updatedAt||0)-(a.record.updatedAt||0))[0];
+ const fmt=f=>(f.round===1?'PUTARAN PERTAMA':'PUTARAN KEDUA')+' · PEKAN '+f.matchday;
+ let main='';
+ if(current){
+  const isLive=live.length>0;
+  const r=scores[current.id]||{};
+  if(statusPill)statusPill.textContent=isLive?'LIVE':'JADWAL BERIKUTNYA';
+  main='<div class="ll-mc-feature '+(isLive?'is-live':'')+'"><div class="ll-mc-feature-top"><span class="ll-mc-kicker">'+(isLive?'PERTANDINGAN SEDANG BERLANGSUNG':'PERTANDINGAN BERIKUTNYA')+'</span><span class="ll-mc-state '+(isLive?'live':'upcoming')+'">'+(isLive?'● LIVE':'SEGERA')+'</span></div><div class="ll-mc-teams"><div class="ll-mc-team"><span class="ll-mc-team-mark">'+current.home.slice(0,2).toUpperCase()+'</span><strong>'+current.home+'</strong><small>KANDANG</small></div><div class="ll-mc-score">'+(isLive&&Number.isFinite(Number(r.homeScore))&&Number.isFinite(Number(r.awayScore))?Number(r.homeScore)+' : '+Number(r.awayScore):'VS')+'</div><div class="ll-mc-team"><span class="ll-mc-team-mark">'+current.away.slice(0,2).toUpperCase()+'</span><strong>'+current.away+'</strong><small>TANDANG</small></div></div><div class="ll-mc-meta">'+fmt(current)+' · PERTANDINGAN '+(current.index+1)+'</div></div>';
+ }else{
+  if(statusPill)statusPill.textContent='SELESAI';
+  main='<div class="ll-mc-empty"><strong>Seluruh pertandingan telah selesai</strong><p>Tidak ada jadwal berikutnya untuk musim ini.</p></div>';
+ }
+ let latestHtml=latest?'<div class="ll-mc-latest"><span>HASIL TERAKHIR</span><strong>'+latest.fixture.home+' <b>'+latest.record.homeScore+' – '+latest.record.awayScore+'</b> '+latest.fixture.away+'</strong><small>'+fmt(latest.fixture)+'</small></div>':'';
+ const photos=[
+  ['Bang YAR','player-bang-yar.webp'],['D. A. Mrp','player-d-a-mrp.webp'],['Fiqri','player-fiqri.webp'],['Ketua Sekte Gn. Santi','player-ketua-sekte-gn-santi.webp'],['Manik','player-manik.webp'],['Nino','player-nino.webp'],['Okri','player-okri.webp'],['Radiansyah','player-radiansyah.webp'],['Tito','player-tito.webp'],['Waone','player-waone.webp'],['Yudha','player-yudha.webp'],['Zebua','player-zebua.webp']
+ ];
+ const gallery=photos.map((p,i)=>'<article class="ll-mc-gallery-card"><img src="'+p[1]+'" alt="Foto pemain '+p[0]+'" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+p[0]+'</strong></article>').join('');
+ panel.innerHTML=main+latestHtml+'<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">PLAYER GALLERY</span><strong>Galeri Foto Pemain</strong></div><small>'+(activeSeason===3?'Foto contoh sementara · Season 3':'Koleksi pemain Season 2')+'</small></div><div class="ll-mc-gallery-track" aria-label="Galeri foto pemain, geser untuk melihat foto lainnya">'+gallery+'</div>';
+ const flow=document.querySelector('.ll-match-center .ll-readiness-flow');if(flow)flow.style.display=current?'':'none';
+}
 function updateSeasonHome(archiveScores=null){
  const label='Season '+activeSeason;const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
  set('ll-season-hero-label',label.toUpperCase());set('ll-stat-season-label',label);set('ll-season-info-title','Informasi '+label);set('ll-season-info-badge',label.toUpperCase());
@@ -953,6 +988,7 @@ function updateSeasonHome(archiveScores=null){
   set('ll-stat-season-status',currentLeader?'PEMUNCAK SEMENTARA · '+currentLeader.pts+' POIN':'BELUM ADA PEMUNCAK');
  }
  const ribbon=$('ll-season-hero-label');if(ribbon)ribbon.textContent=label.toUpperCase();
+ renderMatchCenter();
 }
 function switchSeason(season){
  activateSeasonData(season);updateSeasonTabs();
@@ -1314,6 +1350,8 @@ db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{season2Scores=snap.val()
 db.ref('lalakuLeagueSeason3/matches').on('value',snap=>{season3Scores=snap.val()||{};if(activeSeason===3){scores=season3Scores;renderAll();updateSeasonHome(season3Scores);if(isAdmin())renderSeason3QuickInput();}},err=>{console.error('Gagal membaca data Season 3:',err);});
 updateSeasonHome(season3Scores);
 showDashboard();
+// Galeri foto bergerak otomatis setiap 6 detik; pengunjung tetap dapat menggeser manual.
+window.setInterval(()=>{if(document.hidden)return;const track=document.querySelector('.ll-mc-gallery-track');if(!track)return;const cards=track.querySelectorAll('.ll-mc-gallery-card');if(cards.length<2)return;const next=Math.round(track.scrollLeft/(cards[0].offsetWidth+9))+1;track.scrollTo({left:cards[next%cards.length].offsetLeft-track.offsetLeft,behavior:'smooth'});},6000);
 </script>
 
 
@@ -1699,4 +1737,29 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 </style>
 
+<style id="ll-match-center-final">
+.ll-match-center .ll-match-empty-reference{display:block!important;min-height:0!important;padding:0!important;background:transparent!important;border:0!important;overflow:visible!important}
+.ll-mc-feature{padding:15px;border:1px solid #40536a;border-radius:13px;background:linear-gradient(145deg,#10263d,#091522);box-shadow:inset 0 1px #ffffff12}
+.ll-mc-feature.is-live{border-color:#b84d52;box-shadow:0 0 18px #b84d5222,inset 0 1px #ffffff12}
+.ll-mc-feature-top,.ll-mc-gallery-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ll-mc-kicker{font-size:.59rem;font-weight:950;letter-spacing:.13em;color:#d7b66a}
+.ll-mc-state{font-size:.58rem;font-weight:950;letter-spacing:.08em;padding:5px 8px;border-radius:5px}
+.ll-mc-state.live{background:#67262b;color:#ffd9d9}.ll-mc-state.upcoming{background:#26384b;color:#d8e8f7}
+.ll-mc-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:17px 0 12px}
+.ll-mc-team{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.ll-mc-team-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #b9954c;border-radius:50%;background:linear-gradient(145deg,#203c59,#0b1726);color:#f2d995;font-size:.75rem;font-weight:950}
+.ll-mc-team strong{font-size:.82rem;color:#f5f4ef;overflow-wrap:anywhere}.ll-mc-team small{font-size:.52rem;letter-spacing:.12em;color:#aab8c8}
+.ll-mc-score{font-size:1.18rem;font-weight:950;letter-spacing:.06em;color:#f0d99c;white-space:nowrap}
+.ll-mc-meta{text-align:center;border-top:1px solid #ffffff18;padding-top:10px;color:#aebed0;font-size:.61rem;letter-spacing:.06em}
+.ll-mc-latest{display:flex;flex-direction:column;gap:5px;margin-top:9px;padding:10px 12px;border:1px solid #344353;border-radius:9px;background:#111d2a}
+.ll-mc-latest>span{font-size:.56rem;letter-spacing:.12em;font-weight:900;color:#d7b66a}
+.ll-mc-latest strong{font-size:.73rem;color:#f1f3f6;display:flex;justify-content:space-between;gap:6px;align-items:center}.ll-mc-latest strong b{color:#f0d99c;white-space:nowrap}
+.ll-mc-latest small{font-size:.59rem;color:#9eacbc}
+.ll-mc-empty{padding:18px 12px;text-align:center;border:1px dashed #506176;border-radius:10px;background:#0d1b2b}.ll-mc-empty strong{font-size:.82rem;color:#f0d99c}.ll-mc-empty p{font-size:.68rem;color:#aebed0;margin:5px 0 0}
+.ll-mc-gallery-head{margin:13px 0 8px;align-items:flex-end}.ll-mc-gallery-head>div{display:flex;flex-direction:column;gap:3px}.ll-mc-gallery-head>div strong{font-size:.78rem;color:#f1f3f6}.ll-mc-gallery-head>small{font-size:.55rem;color:#aab8c8;text-align:right}
+.ll-mc-gallery-track{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 1px 8px;-webkit-overflow-scrolling:touch}.ll-mc-gallery-track::-webkit-scrollbar{display:none}
+.ll-mc-gallery-card{flex:0 0 104px;scroll-snap-align:start;overflow:hidden;border:1px solid #394a5d;border-radius:9px;background:#111d2a}
+.ll-mc-gallery-card img{display:block;width:100%;height:105px;object-fit:cover;object-position:center top;background:#1b2b3d}.ll-mc-gallery-card strong{display:block;padding:7px 6px;font-size:.61rem;color:#e9edf2;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:480px){.ll-mc-feature{padding:12px}.ll-mc-teams{gap:5px}.ll-mc-team strong{font-size:.73rem}.ll-mc-score{font-size:1rem}.ll-mc-gallery-card{flex-basis:94px}.ll-mc-gallery-card img{height:96px}}
+</style>
 </body></html>
