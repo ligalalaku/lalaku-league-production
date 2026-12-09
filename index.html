@@ -933,12 +933,22 @@ function renderMatchCenter(){
  const current=live[0]||upcoming||null;
  const latest=completed.map(f=>({fixture:f,record:scores[f.id]})).sort((a,b)=>(b.record.updatedAt||0)-(a.record.updatedAt||0))[0];
  const fmt=f=>(f.round===1?'PUTARAN PERTAMA':'PUTARAN KEDUA')+' · PEKAN '+f.matchday;
+ const playerPhoto={
+  'Bang YAR':'player-bang-yar.webp','D. A. Mrp':'player-d-a-mrp.webp','Fiqri':'player-fiqri.webp',
+  'Ketua Sekte Gn. Santi':'player-ketua-sekte-gn-santi.webp','Manik':'player-manik.webp','Nino':'player-nino.webp',
+  'Okri':'player-okri.webp','Radiansyah':'player-radiansyah.webp','Tito':'player-tito.webp','Waone':'player-waone.webp',
+  'Yudha':'player-yudha.webp','Zebua':'player-zebua.webp'
+ };
+ const teamVisual=name=>{
+  const src=playerPhoto[name];
+  return '<div class="ll-mc-team-portrait">'+(src?'<img src="'+src+'" alt="Foto '+name+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="ll-mc-team-mark">'+name.slice(0,2).toUpperCase()+'</span>')+'<span class="ll-mc-flag" aria-label="Indonesia">🇮🇩</span></div>';
+ };
  let main='';
  if(current){
   const isLive=live.length>0;
   const r=scores[current.id]||{};
   if(statusPill)statusPill.textContent=isLive?'LIVE':'JADWAL BERIKUTNYA';
-  main='<div class="ll-mc-feature '+(isLive?'is-live':'')+'"><div class="ll-mc-feature-top"><span class="ll-mc-kicker">'+(isLive?'PERTANDINGAN SEDANG BERLANGSUNG':'PERTANDINGAN BERIKUTNYA')+'</span><span class="ll-mc-state '+(isLive?'live':'upcoming')+'">'+(isLive?'● LIVE':'SEGERA')+'</span></div><div class="ll-mc-teams"><div class="ll-mc-team"><span class="ll-mc-team-mark">'+current.home.slice(0,2).toUpperCase()+'</span><strong>'+current.home+'</strong><small>KANDANG</small></div><div class="ll-mc-score">'+(isLive&&Number.isFinite(Number(r.homeScore))&&Number.isFinite(Number(r.awayScore))?Number(r.homeScore)+' : '+Number(r.awayScore):'VS')+'</div><div class="ll-mc-team"><span class="ll-mc-team-mark">'+current.away.slice(0,2).toUpperCase()+'</span><strong>'+current.away+'</strong><small>TANDANG</small></div></div><div class="ll-mc-meta">'+fmt(current)+' · PERTANDINGAN '+(current.index+1)+'</div></div>';
+  main='<div class="ll-mc-feature '+(isLive?'is-live':'')+'"><div class="ll-mc-feature-top"><span class="ll-mc-kicker">'+(isLive?'PERTANDINGAN SEDANG BERLANGSUNG':'PERTANDINGAN BERIKUTNYA')+'</span><span class="ll-mc-state '+(isLive?'live':'upcoming')+'">'+(isLive?'● LIVE':'SEGERA')+'</span></div><div class="ll-mc-teams"><div class="ll-mc-team">'+teamVisual(current.home)+'<strong>'+current.home+'</strong><small>KANDANG</small></div><div class="ll-mc-score">'+(isLive&&Number.isFinite(Number(r.homeScore))&&Number.isFinite(Number(r.awayScore))?Number(r.homeScore)+' : '+Number(r.awayScore):'VS')+'</div><div class="ll-mc-team">'+teamVisual(current.away)+'<strong>'+current.away+'</strong><small>TANDANG</small></div></div><div class="ll-mc-meta">'+fmt(current)+' · PERTANDINGAN '+(current.index+1)+'</div></div>';
  }else{
   if(statusPill)statusPill.textContent='SELESAI';
   main='<div class="ll-mc-empty"><strong>Seluruh pertandingan telah selesai</strong><p>Tidak ada jadwal berikutnya untuk musim ini.</p></div>';
@@ -1765,7 +1775,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .ll-mc-state{font-size:.58rem;font-weight:950;letter-spacing:.08em;padding:5px 8px;border-radius:5px}
 .ll-mc-state.live{background:#67262b;color:#ffd9d9}.ll-mc-state.upcoming{background:#26384b;color:#d8e8f7}
 .ll-mc-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:17px 0 12px}
-.ll-mc-team{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}
+.ll-mc-team{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-width:0}.ll-mc-team-portrait{position:relative;width:clamp(64px,8vw,88px);height:clamp(70px,8.8vw,96px);display:grid;place-items:center;overflow:visible;border:2px solid #d8b45d;border-radius:13px 13px 20px 20px;background:linear-gradient(145deg,#203c59,#0b1726);box-shadow:0 0 14px #e7bd5540,inset 0 0 12px #ffffff10}.ll-mc-team-portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:10px 10px 17px 17px}.ll-mc-team-portrait .ll-mc-team-mark{width:100%;height:100%;border:0;border-radius:inherit}.ll-mc-flag{position:absolute;right:-7px;bottom:-6px;width:25px;height:19px;display:grid;place-items:center;border:1px solid #f4d47c;border-radius:4px;background:#071426;font-size:15px;line-height:1;box-shadow:0 2px 7px #0009}
 .ll-mc-team-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #b9954c;border-radius:50%;background:linear-gradient(145deg,#203c59,#0b1726);color:#f2d995;font-size:.75rem;font-weight:950}
 .ll-mc-team strong{font-size:.82rem;color:#f5f4ef;overflow-wrap:anywhere}.ll-mc-team small{font-size:.52rem;letter-spacing:.12em;color:#aab8c8}
 .ll-mc-score{font-size:1.18rem;font-weight:950;letter-spacing:.06em;color:#f0d99c;white-space:nowrap}
