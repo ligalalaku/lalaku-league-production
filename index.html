@@ -1700,6 +1700,24 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 </style>
 
+
+<style id="ll-archive-buttons-locked">
+/* Tombol arsip Legends dikunci sementara sampai tahap pengerjaan akhir. */
+.ll-archive-locked,
+.ll-archive-locked:disabled{
+  opacity:.72!important;
+  cursor:not-allowed!important;
+  filter:saturate(.62);
+  pointer-events:none!important;
+  box-shadow:inset 0 0 0 1px rgba(255,218,130,.24)!important;
+}
+.ll-archive-locked [aria-hidden="true"]{
+  display:inline-block;
+  margin-right:5px;
+  filter:drop-shadow(0 0 4px rgba(255,211,112,.38));
+}
+</style>
+
 </head>
 <body>
 
@@ -1773,12 +1791,12 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       <section class="ll-season-section ll-legends-section">
         <div class="ll-section-heading ll-legends-heading"><div><span class="ll-eyebrow">GALERI PRESTASI & SEJARAH</span><h2>♛ LEGENDS OF LALAKU</h2><p>Galeri prestasi, pemain legendaris, dan rekor liga.</p></div></div>
         <div class="ll-season-grid ll-legends-grid">
-          <article class="ll-season-card ll-legend-card archive-one"><span class="ll-legend-symbol">🏆</span><div><small>GALERI JUARA</small><h3>Champions</h3><p>Daftar juara setiap musim Lalaku League.</p><button class="ll-text-btn" type="button" data-page="info">Lihat Juara →</button></div></article>
-          <article class="ll-season-card ll-legend-card archive-two"><span class="ll-legend-symbol">♟</span><div><small>PEMAIN TERBAIK</small><h3>Legendary Players</h3><p>Pemain dengan prestasi dan kontribusi terbaik.</p><button class="ll-text-btn" type="button" data-page="players">Lihat Pemain →</button></div></article>
-          <article class="ll-season-card ll-legend-card active-season"><span class="ll-legend-symbol">↗</span><div><small>STATISTIK SEPANJANG MASA</small><h3>All-Time Records</h3><p>Rekor dan pencapaian terbaik kompetisi.</p><button class="ll-text-btn" type="button" data-page="standings">Lihat Rekor →</button></div></article>
+          <article class="ll-season-card ll-legend-card archive-one"><span class="ll-legend-symbol">🏆</span><div><small>GALERI JUARA</small><h3>Champions</h3><p>Daftar juara setiap musim Lalaku League.</p><button class="ll-text-btn ll-archive-locked" type="button" disabled aria-disabled="true" title="Fitur arsip juara akan dibuka pada tahap berikutnya"><span aria-hidden="true">🔒</span> Lihat Juara</button></div></article>
+          <article class="ll-season-card ll-legend-card archive-two"><span class="ll-legend-symbol">♟</span><div><small>PEMAIN TERBAIK</small><h3>Legendary Players</h3><p>Pemain dengan prestasi dan kontribusi terbaik.</p><button class="ll-text-btn ll-archive-locked" type="button" disabled aria-disabled="true" title="Galeri pemain legendaris akan dibuka pada tahap berikutnya"><span aria-hidden="true">🔒</span> Lihat Pemain</button></div></article>
+          <article class="ll-season-card ll-legend-card active-season"><span class="ll-legend-symbol">↗</span><div><small>STATISTIK SEPANJANG MASA</small><h3>All-Time Records</h3><p>Rekor dan pencapaian terbaik kompetisi.</p><button class="ll-text-btn ll-archive-locked" type="button" disabled aria-disabled="true" title="Rekor sepanjang masa akan dibuka pada tahap berikutnya"><span aria-hidden="true">🔒</span> Lihat Rekor</button></div></article>
         </div>
       </section>
-      <section class="ll-hof-strip ll-reference-hof"><div class="ll-hof-mark">♛</div><div><span class="ll-eyebrow">PENGHARGAAN KOMPETISI</span><h2>Hall of Fame</h2><p>Tempat para juara, pencapaian terbaik, dan rekor bersejarah Lalaku League.</p></div><button class="ll-primary-btn ll-hof-action" type="button" data-page="info">Lihat Sejarah Juara <span>→</span></button></section>
+      <section class="ll-hof-strip ll-reference-hof"><div class="ll-hof-mark">♛</div><div><span class="ll-eyebrow">PENGHARGAAN KOMPETISI</span><h2>Hall of Fame</h2><p>Tempat para juara, pencapaian terbaik, dan rekor bersejarah Lalaku League.</p></div><button class="ll-primary-btn ll-hof-action ll-archive-locked" type="button" disabled aria-disabled="true" title="Sejarah juara akan dibuka pada tahap berikutnya"><span aria-hidden="true">🔒</span> Lihat Sejarah Juara</button></section>
       <section id="dashboard-live" class="dashboard-live page-panel ll-season2-dashboard" style="margin-top:18px"><div class="ll-section-heading"><div><span class="ll-eyebrow">ARSIP SEASON 2</span><h2>Ringkasan Musim Kedua</h2><p>Data historis tetap dibaca dari Firebase Production.</p></div><span class="ll-status-pill">ARSIP</span></div><p class="muted">Memuat data arsip Season 2...</p></section>
     </section>
 <section id="detail" class="page-panel hidden"></section>
