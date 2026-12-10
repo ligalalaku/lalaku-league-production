@@ -3158,9 +3158,9 @@ html,body{max-width:100%;overflow-x:hidden}
 <style id="ll-profile-firework-flip-effect">
 
 /* Season 3: gold-and-navy firework burst behind the Match Center photo on flip. */
-.ll-profile-flip-back{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#173c60 0%,#081b32 52%,#020812 100%)!important}
-.ll-profile-flip-back:before,
-.ll-profile-flip-back:after{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;opacity:0;transform:scale(.22) rotate(-18deg);will-change:transform,opacity}
+.ll-profile-season3 .ll-profile-flip-back{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#173c60 0%,#081b32 52%,#020812 100%)!important}
+.ll-profile-season3 .ll-profile-flip-back:before,
+.ll-profile-season3 .ll-profile-flip-back:after{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;opacity:0;transform:scale(.22) rotate(-18deg);will-change:transform,opacity}
 .ll-profile-flip-back:before{
  background:
   radial-gradient(circle at 50% 48%,#fff6c8 0 1.5px,transparent 3px),
@@ -3180,10 +3180,10 @@ html,body{max-width:100%;overflow-x:hidden}
   radial-gradient(circle at 50% 15%,#d7f5ff 0 1px,transparent 3px);
  filter:drop-shadow(0 0 8px #42baff);
 }
-.ll-profile-flip-back .ll-profile-poster-img{position:relative;z-index:2}
-.ll-profile-flip-back .ll-profile-flip-placeholder{position:relative;z-index:2}
-.ll-profile-flip.is-flipped .ll-profile-flip-back:before{animation:llGoldFirework .95s cubic-bezier(.12,.65,.25,1) both}
-.ll-profile-flip.is-flipped .ll-profile-flip-back:after{animation:llBlueFirework 1.15s .06s cubic-bezier(.12,.65,.25,1) both}
+.ll-profile-season3 .ll-profile-flip-back .ll-profile-poster-img{position:relative;z-index:2}
+.ll-profile-season3 .ll-profile-flip-back .ll-profile-flip-placeholder{position:relative;z-index:2}
+.ll-profile-season3 .ll-profile-flip.is-flipped .ll-profile-flip-back:before{animation:llGoldFirework .95s cubic-bezier(.12,.65,.25,1) both}
+.ll-profile-season3 .ll-profile-season3 .ll-profile-flip.is-flipped .ll-profile-flip-back:after{animation:llBlueFirework 1.15s .06s cubic-bezier(.12,.65,.25,1) both}
 @keyframes llGoldFirework{
  0%{opacity:0;transform:scale(.18) rotate(-18deg)}
  16%{opacity:.95}
@@ -3197,7 +3197,7 @@ html,body{max-width:100%;overflow-x:hidden}
  100%{opacity:0;transform:scale(1.3) rotate(-22deg)}
 }
 @media(prefers-reduced-motion:reduce){
- .ll-profile-flip.is-flipped .ll-profile-flip-back:before,
+ .ll-profile-season3 .ll-profile-flip.is-flipped .ll-profile-flip-back:before,
  .ll-profile-flip.is-flipped .ll-profile-flip-back:after{animation:none;opacity:.22;transform:none}
 }
 
