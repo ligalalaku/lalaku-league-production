@@ -1740,6 +1740,47 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 </style>
 
+
+<style id="ll-match-center-cutout-photo-final">
+/* Match Center: tampilkan foto pemain cut-out tanpa kotak navy dan perbesar ±22%. */
+.ll-match-center .ll-mc-team-portrait{
+  width:clamp(83px,22vw,112px)!important;
+  height:clamp(93px,25.6vw,124px)!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.ll-match-center .ll-mc-team-portrait img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.ll-match-center .ll-mc-team-portrait .ll-mc-team-mark{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.ll-match-center .ll-mc-team-portrait .ll-mc-flag{z-index:5}
+@media(max-width:760px){
+  .ll-match-center .ll-mc-match-slide .ll-mc-team-portrait{
+    width:clamp(73px,23vw,95px)!important;
+    height:clamp(83px,25.6vw,107px)!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
