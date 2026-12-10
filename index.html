@@ -1129,6 +1129,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 const firebaseConfig={apiKey:"AIzaSyCDsdGEAJfMZXT940Xvc2ZbE5XgDNXiRFw",authDomain:"lalaku-league-production.firebaseapp.com",databaseURL:"https://lalaku-league-production-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"lalaku-league-production",storageBucket:"lalaku-league-production.firebasestorage.app",messagingSenderId:"968593060294",appId:"1:968593060294:web:4195d22e629f763b2fc2c7"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
+window.lalakuFirebaseAuth=auth;
 const ADMIN_UID='z5ZL8K5Fb4bEfwzzHDMcHU7fkYF3';
 const season2Players=["Bang YAR","Ketua Sekte Gn. Santi","D. A. Mrp","Yudha","Tito","Waone","Radiansyah","Zebua","Manik","Okri","Nino","Fiqri"];
 const season3Players=["BangYAR","GENG_OSLO","Zular FC","BOGEL","Sooyaaa","Main Hoon Na","Babaneon","Tito fc","TryGoalMachine","Labi - Labi Darat","Jampidsus","One heart","Dah TUA SA","Spartan","Wayang Tot"];
@@ -1585,18 +1586,18 @@ showDashboard();
     if(!email||!password)return;
     submit.disabled=true;status.textContent='Memverifikasi akun admin Production...';
     try{
-      const credential=await auth.signInWithEmailAndPassword(email,password);
+      const maintenanceAuth=window.lalakuFirebaseAuth;if(!maintenanceAuth)throw new Error('Firebase Authentication belum siap. Muat ulang halaman.');const credential=await maintenanceAuth.signInWithEmailAndPassword(email,password);
       if(credential.user&&credential.user.uid===ADMIN_UID){
         status.textContent='Admin Production terverifikasi. Membuka website...';
         hideLock();
       }else{
-        await auth.signOut();
+        await maintenanceAuth.signOut();
         status.textContent='Akun ini bukan UID admin Production yang diizinkan.';
       }
     }catch(error){const code=error&&error.code?error.code:'auth/unknown-error';const message=error&&error.message?error.message:'Tidak ada detail dari Firebase.';console.error('[LALAKU PRODUCTION LOGIN]',code,message);status.textContent='Login gagal ('+code+'). '+message;}
     finally{submit.disabled=false;document.getElementById('lalaku-maintenance-password').value='';}
   });
-  auth.onAuthStateChanged(user=>{
+  const maintenanceAuth=window.lalakuFirebaseAuth;if(!maintenanceAuth){status.textContent='Firebase Authentication belum siap. Muat ulang halaman.';return;}maintenanceAuth.onAuthStateChanged(user=>{
     if(user&&user.uid===ADMIN_UID)hideLock();
     else showLock();
   });
