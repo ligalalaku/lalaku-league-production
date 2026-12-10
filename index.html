@@ -1129,6 +1129,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 const firebaseConfig={apiKey:"AIzaSyCDsdGEAJfMZXT940Xvc2ZbE5XgDNXiRFw",authDomain:"lalaku-league-production.firebaseapp.com",databaseURL:"https://lalaku-league-production-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"lalaku-league-production",storageBucket:"lalaku-league-production.firebasestorage.app",messagingSenderId:"968593060294",appId:"1:968593060294:web:4195d22e629f763b2fc2c7"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
+// Expose Firebase Auth explicitly for the separate Maintenance Mode script.
 window.lalakuFirebaseAuth=auth;
 const ADMIN_UID='z5ZL8K5Fb4bEfwzzHDMcHU7fkYF3';
 const season2Players=["Bang YAR","Ketua Sekte Gn. Santi","D. A. Mrp","Yudha","Tito","Waone","Radiansyah","Zebua","Manik","Okri","Nino","Fiqri"];
@@ -1158,6 +1159,51 @@ function updateSeasonTabs(){
  document.querySelectorAll('.ll-season-tab').forEach(tab=>{const active=Number(tab.dataset.season)===activeSeason;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active));});
  document.querySelectorAll('.ll-nav-link').forEach(link=>{link.hidden=false;});
  if(llNav&&home.parentElement&&(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home))home.insertAdjacentElement('beforebegin',llNav);
+}
+function renderMatchCenter(){
+ const panel=document.querySelector('.ll-match-center .ll-match-empty-reference');
+ const statusPill=$('ll-match-status');
+ if(!panel)return;
+ if(activeSeason===1){
+  if(statusPill)statusPill.textContent='ARSIP';
+  panel.innerHTML='<div class="ll-mc-empty"><strong>Arsip Season 1 belum tersedia</strong><p>Data historis pertandingan Season 1 belum tersedia di Firebase Production.</p></div>';
+  const flow=document.querySelector('.ll-match-center .ll-readiness-flow');if(flow)flow.style.display='none';
+  return;
+ }
+ const fixtures=allFixtures();
+ const live=fixtures.filter(f=>{const r=scores[f.id];return r&&['live','ongoing','in_progress'].includes(String(r.status||'').toLowerCase());});
+ const completed=fixtures.filter(f=>{const r=scores[f.id];return r&&r.status==='played'&&validScore(r)&&r.home===f.home&&r.away===f.away;});
+ const upcoming=fixtures.find(f=>{const r=scores[f.id];return !(r&&r.status==='played'&&validScore(r))&&!(r&&['live','ongoing','in_progress'].includes(String(r.status||'').toLowerCase()));});
+ const current=live[0]||upcoming||null;
+ const latest=completed.map(f=>({fixture:f,record:scores[f.id]})).sort((a,b)=>(b.record.updatedAt||0)-(a.record.updatedAt||0))[0];
+ const fmt=f=>(f.round===1?'PUTARAN PERTAMA':'PUTARAN KEDUA')+' · PEKAN '+f.matchday;
+ const playerPhoto={
+  'Bang YAR':'player-bang-yar.webp','D. A. Mrp':'player-d-a-mrp.webp','Fiqri':'player-fiqri.webp',
+  'Ketua Sekte Gn. Santi':'player-ketua-sekte-gn-santi.webp','Manik':'player-manik.webp','Nino':'player-nino.webp',
+  'Okri':'player-okri.webp','Radiansyah':'player-radiansyah.webp','Tito':'player-tito.webp','Waone':'player-waone.webp',
+  'Yudha':'player-yudha.webp','Zebua':'player-zebua.webp'
+ };
+ const teamVisual=name=>{
+  const src=playerPhoto[name];
+  return '<div class="ll-mc-team-portrait">'+(src?'<img src="'+src+'" alt="Foto '+name+'" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="ll-mc-team-mark">'+name.slice(0,2).toUpperCase()+'</span>')+'<span class="ll-mc-flag" aria-label="Indonesia">🇮🇩</span></div>';
+ };
+ let main='';
+ if(current){
+  const isLive=live.length>0;
+  const r=scores[current.id]||{};
+  if(statusPill)statusPill.textContent=isLive?'LIVE':'JADWAL BERIKUTNYA';
+  main='<div class="ll-mc-feature '+(isLive?'is-live':'')+'"><div class="ll-mc-feature-top"><span class="ll-mc-kicker">'+(isLive?'PERTANDINGAN SEDANG BERLANGSUNG':'PERTANDINGAN BERIKUTNYA')+'</span><span class="ll-mc-state '+(isLive?'live':'upcoming')+'">'+(isLive?'● LIVE':'SEGERA')+'</span></div><div class="ll-mc-teams"><div class="ll-mc-team">'+teamVisual(current.home)+'<strong>'+current.home+'</strong><small>KANDANG</small></div><div class="ll-mc-score">'+(isLive&&Number.isFinite(Number(r.homeScore))&&Number.isFinite(Number(r.awayScore))?Number(r.homeScore)+' : '+Number(r.awayScore):'VS')+'</div><div class="ll-mc-team">'+teamVisual(current.away)+'<strong>'+current.away+'</strong><small>TANDANG</small></div></div><div class="ll-mc-meta">'+fmt(current)+' · PERTANDINGAN '+(current.index+1)+'</div></div>';
+ }else{
+  if(statusPill)statusPill.textContent='SELESAI';
+  main='<div class="ll-mc-empty"><strong>Seluruh pertandingan telah selesai</strong><p>Tidak ada jadwal berikutnya untuk musim ini.</p></div>';
+ }
+ let latestHtml=latest?'<div class="ll-mc-latest"><span>HASIL TERAKHIR</span><strong>'+latest.fixture.home+' <b>'+latest.record.homeScore+' – '+latest.record.awayScore+'</b> '+latest.fixture.away+'</strong><small>'+fmt(latest.fixture)+'</small></div>':'';
+ const photos=[
+  ['Bang YAR','player-bang-yar.webp'],['D. A. Mrp','player-d-a-mrp.webp'],['Fiqri','player-fiqri.webp'],['Ketua Sekte Gn. Santi','player-ketua-sekte-gn-santi.webp'],['Manik','player-manik.webp'],['Nino','player-nino.webp'],['Okri','player-okri.webp'],['Radiansyah','player-radiansyah.webp'],['Tito','player-tito.webp'],['Waone','player-waone.webp'],['Yudha','player-yudha.webp'],['Zebua','player-zebua.webp']
+ ];
+ const gallery=photos.map((p,i)=>'<article class="ll-mc-gallery-card"><img src="'+p[1]+'" alt="Foto pemain '+p[0]+'" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+p[0]+'</strong></article>').join('');
+ panel.innerHTML=main+latestHtml+'<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">PLAYER GALLERY</span><strong>Galeri Foto Pemain</strong></div><small>'+(activeSeason===3?'Foto contoh sementara · Season 3':'Koleksi pemain Season 2')+'</small></div><div class="ll-mc-gallery-track" aria-label="Galeri foto pemain, geser untuk melihat foto lainnya">'+gallery+'</div>';
+ const flow=document.querySelector('.ll-match-center .ll-readiness-flow');if(flow)flow.style.display=current?'':'none';
 }
 function updateSeasonHome(archiveScores=null){
  const label='Season '+activeSeason;const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
@@ -1196,6 +1242,7 @@ function updateSeasonHome(archiveScores=null){
   set('ll-stat-season-status',currentLeader?'PEMUNCAK SEMENTARA · '+currentLeader.pts+' POIN':'BELUM ADA PEMUNCAK');
  }
  const ribbon=$('ll-season-hero-label');if(ribbon)ribbon.textContent=label.toUpperCase();
+ renderMatchCenter();
 }
 function switchSeason(season){
  activateSeasonData(season);updateSeasonTabs();
@@ -1234,7 +1281,7 @@ $('admin-logout').addEventListener('click',async()=>{
 });
 function validScore(s){return !!s&&Number.isInteger(s.homeScore)&&s.homeScore>=0&&Number.isInteger(s.awayScore)&&s.awayScore>=0&&players.includes(s.home)&&players.includes(s.away)&&s.home!==s.away;}
 function allFixtures(){const out=[];[1,2].forEach(r=>(r===1?firstRound:secondRound).forEach((day,d)=>day.forEach((pair,i)=>out.push({...fixtureFor(r,d+1,i)}))));return out;}
-function fixtureScore(f){const s=scores[f.id];return validScore(s)&&s.home===f.home&&s.away===f.away?s:null;}
+function fixtureScore(f){const s=scores[f.id];return validScore(s)&&s.status==='played'&&s.home===f.home&&s.away===f.away?s:null;}
 function playedRecords(){return allFixtures().map(f=>{const s=fixtureScore(f);return s?{...f,...s}:null;}).filter(Boolean);}
 function computeStandings(){const rows=Object.fromEntries(players.map(p=>[p,{p,main:0,w:0,d:0,l:0,gm:0,gk:0,pts:0}]));const records=playedRecords();for(const s of records){const h=rows[s.home],a=rows[s.away];h.main++;a.main++;h.gm+=s.homeScore;h.gk+=s.awayScore;a.gm+=s.awayScore;a.gk+=s.homeScore;if(s.homeScore>s.awayScore){h.w++;h.pts+=3;a.l++;}else if(s.homeScore<s.awayScore){a.w++;a.pts+=3;h.l++;}else{h.d++;a.d++;h.pts++;a.pts++;}}
   const list=Object.values(rows),base=(a,b)=>b.pts-a.pts||(b.gm-b.gk)-(a.gm-a.gk);
@@ -1297,14 +1344,12 @@ function renderDashboard(){
 }
 function playerImageFile(name){const season3Files={"BangYAR":"bg_yar3.webp","GENG_OSLO":"olso3.webp","Zular FC":"zular3.webp","BOGEL":"bogel3.webp","Sooyaaa":"sooyaaa3.webp","Main Hoon Na":"hoon_na3.webp","Babaneon":"babaneon3.webp","Tito fc":"tito3.webp","TryGoalMachine":"try_gol3.webp","Labi - Labi Darat":"labi_labi3.webp","Jampidsus":"zebua3.webp","One heart":"one_heart3.webp","Dah TUA SA":"dah_tua3.webp","Spartan":"spartan3.webp","Wayang Tot":"wayang3.webp"};const season2Files={"Bang YAR":"player-bang-yar.webp","Ketua Sekte Gn. Santi":"player-ketua-sekte-gn-santi.webp","D. A. Mrp":"player-d-a-mrp.webp","Yudha":"player-yudha.webp","Tito":"player-tito.webp","Waone":"player-waone.webp","Radiansyah":"player-radiansyah.webp","Zebua":"player-zebua.webp","Manik":"player-manik.webp","Okri":"player-okri.webp","Nino":"player-nino.webp","Fiqri":"player-fiqri.webp"};const file=activeSeason===3?season3Files[name]:season2Files[name];return file?(activeSeason===3?"assets/players/season-3/":"")+file:"";}
 function renderPlayerProfile(name){
- const standings=computeStandings(),r=standings.find(x=>x.p===name),rank=standings.findIndex(x=>x.p===name)+1,history=playedRecords().filter(x=>x.home===name||x.away===name).sort((a,b)=>a.round-b.round||a.matchday-b.matchday||a.index-b.index),form=playerRecentForm(name),photo=playerImageFile(name),avatar=name.split(/\s+/).map(x=>x[0]).join('').slice(0,3),seasonLabel=activeSeason===3?'SEASON 3':'SEASON '+activeSeason;
- if(!r)return '<div class="empty-state">Data pemain tidak ditemukan.</div>';
- const historyRows=history.length?history.map((x,i)=>{const home=x.home===name,op=home?x.away:x.home,own=home?x.homeScore:x.awayScore,opp=home?x.awayScore:x.homeScore,result=own>opp?'M':own<opp?'K':'S',label=result==='M'?'MENANG':result==='K'?'KALAH':'SERI';return '<tr><td>'+(i+1)+'</td><td>Putaran '+x.round+' · Pekan '+x.matchday+'</td><td><strong>'+name+'</strong><span class="ll-profile-vs"> vs </span>'+op+'</td><td class="ll-profile-score">'+own+' – '+opp+'</td><td><span class="ll-profile-result ll-profile-result-'+result.toLowerCase()+'">'+label+'</span></td></tr>';}).join(''):'';
- return '<div class="ll-profile-page"><button class="btn secondary ll-profile-back" data-page="players">← Kembali ke Pemain</button><section class="ll-profile-overview"><div class="ll-profile-poster">'+(photo?'<img class="ll-profile-poster-img" src="'+photo+'" alt="Kartu pemain '+name+'">':'<div class="profile-photo-placeholder">'+avatar+'</div>')+'</div><div class="ll-profile-main">(activeSeason===3?'':'<div class="ll-profile-topline"><span>OFFICIAL PLAYER</span><span>·</span><span>LALAKU '+seasonLabel+'</span></div>')<div class="ll-profile-title-row"><div>'+(activeSeason===3?'<div class="ll-profile-topline ll-profile-topline-inline"><span>OFFICIAL PLAYER</span><span>·</span><span>LALAKU '+seasonLabel+'</span></div>':'')+'<h2>'+name+'</h2><div class="ll-profile-country"><span class="ll-profile-flag" aria-label="Indonesia"></span><span>PEMAIN LALAKU LEAGUE</span></div></div><div class="ll-profile-rank"><span class="ll-profile-crown">♛</span><small>RANK</small><strong>'+(rank>0?'#'+rank:'—')+'</strong></div></div><div class="ll-profile-meta"><div><span class="ll-profile-meta-icon">◈</span><span><small>Status</small><b class="ll-profile-active">Pemain Aktif</b></span></div><div><span class="ll-profile-meta-icon">▦</span><span><small>Bergabung</small><b>'+(activeSeason===3?'Season 3':'Season '+activeSeason)+'</b></span></div><div><span class="ll-profile-meta-icon">🏆</span><span><small>Kompetisi</small><b>eFootball</b></span></div></div><div class="ll-profile-stats-primary"><div class="ll-profile-points"><small>★ POIN</small><strong>'+r.pts+'</strong></div><div class="ll-profile-records"><div><small>MAIN</small><strong>'+r.main+'</strong></div><div><small><i class="ll-dot win"></i> MENANG</small><strong>'+r.w+'</strong></div><div><small><i class="ll-dot draw"></i> SERI</small><strong>'+r.d+'</strong></div><div><small><i class="ll-dot loss"></i> KALAH</small><strong>'+r.l+'</strong></div></div></div>'+(activeSeason===3?'<div class="ll-profile-bottom-grid"><div class="ll-profile-stats-secondary"><div><small>⚽ GM</small><strong>'+r.gm+'</strong></div><div><small>🥅 GK</small><strong>'+r.gk+'</strong></div><div><small>⚖ SG</small><strong>'+(r.gm-r.gk)+'</strong></div></div><div class="ll-profile-form"><div><b>FORM 5 LAGA TERAKHIR</b><small>Terbaru</small></div><div class="ll-profile-form-chips">'+(form.length?form.slice().reverse().map(formChip).join(''):'<span class="form-chip form-empty">—</span>')+'</div></div></div>':'<div class="ll-profile-stats-secondary"><div><small>⚽ GM</small><strong>'+r.gm+'</strong></div><div><small>🥅 GK</small><strong>'+r.gk+'</strong></div><div><small>⚖ SG</small><strong>'+(r.gm-r.gk)+'</strong></div></div><div class="ll-profile-form"><div><b>FORM 5 LAGA TERAKHIR</b><small>Terbaru</small></div><div class="ll-profile-form-chips">'+(form.length?form.slice().reverse().map(formChip).join(''):'<span class="form-chip form-empty">—</span>')+'</div></div>')+'</div></section><section class="ll-profile-history-panel"><div class="ll-profile-section-heading"><span>▤</span><h3>RIWAYAT PERTANDINGAN</h3></div><div class="ll-profile-table-wrap">'+(history.length?'<table class="ll-profile-table"><thead><tr><th>NO</th><th>TANGGAL / PEKAN</th><th>PERTANDINGAN</th><th>SKOR</th><th>HASIL</th></tr></thead><tbody>'+historyRows+'</tbody></table>':'<div class="ll-profile-empty"><span>🏟</span><p>Belum ada pertandingan yang tercatat.</p></div>')+'</div></section></div>';
+ const r=computeStandings().find(x=>x.p===name),history=playedRecords().filter(s=>s.home===name||s.away===name).sort((a,b)=>a.round-b.round||a.matchday-b.matchday||a.index-b.index),form=playerRecentForm(name),photo=playerImageFile(name),avatar=name.split(/\\s+/).map(x=>x[0]).join('').slice(0,3);
+ return `<button class="btn secondary" data-page="players">← Kembali ke Pemain</button><div class="profile-hero">${photo?`<img class="profile-photo" src="${photo}" alt="Foto ${name}">`:`<div class="profile-photo-placeholder">${avatar}</div>`}<div><div class="profile-kicker">OFFICIAL PLAYER · LALAKU SEASON ${activeSeason}</div><h2>${name}</h2><p class="muted">Statistik dan riwayat pertandingan diperbarui berdasarkan skor Database Production.</p></div></div><div class="stats"><div class="stat"><span>Poin</span><b>${r.pts}</b></div><div class="stat"><span>Menang / Seri / Kalah</span><b>${r.w} / ${r.d} / ${r.l}</b></div><div class="stat"><span>GM / GK / SG</span><b>${r.gm} / ${r.gk} / ${r.gm-r.gk}</b></div></div><div class="profile-form-row"><span class="profile-form-label">Main: ${r.main} · 5 laga terakhir</span><span class="profile-form-chips" aria-label="Form lima pertandingan terbaru">${form.length?form.map(formChip).join(''):'<span class="form-chip form-empty" title="Belum ada pertandingan">—</span>'}</span></div><h3 class="profile-history">Riwayat Pertandingan</h3>${history.length?history.map(s=>{const isHome=s.home===name,op=isHome?s.away:s.home,own=isHome?s.homeScore:s.awayScore,opp=isHome?s.awayScore:s.homeScore;return `<div class="row-item"><div><b>${name} vs ${op}</b><div class="muted small">Putaran ${s.round} · Pekan ${s.matchday}</div></div><span class="profile-score">${own} – ${opp}</span></div>`;}).join(''):'<div class="empty-state">Belum ada pertandingan yang tercatat.</div>'}`;
 }
 function playerRecentForm(name){return playedRecords().filter(s=>s.home===name||s.away===name).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)||b.round-a.round||b.matchday-a.matchday||b.index-a.index).slice(0,5).map(s=>{const home=s.home===name,own=home?s.homeScore:s.awayScore,opp=home?s.awayScore:s.homeScore;return own>opp?'M':own<opp?'K':'S';});}
 function formChip(result){const cls=result==='M'?'form-win':result==='K'?'form-loss':'form-draw';const label=result==='M'?'Menang':result==='K'?'Kalah':'Seri';return `<span class="form-chip ${cls}" title="${label}" aria-label="${label}">${result}</span>`;}
-function renderPlayers(){return `<p class="muted">Pilih kartu pemain untuk melihat profil, statistik, dan riwayat pertandingan.</p><div class="player-grid">${players.map(p=>{const photo=playerImageFile(p),avatar=p.split(/\\s+/).map(x=>x[0]).join('').slice(0,3),isSeason3=activeSeason===3;return `<button class="player-card${isSeason3?' season3-player-card':''}" data-player="${p}"><span class="player-card-art">${photo?`<img class="player-photo" src="${photo}" alt="Foto ${p}" loading="lazy">`:`<span class="player-photo-placeholder">${avatar}</span>`}<span class="player-shield">LALAKU · S${activeSeason}</span></span>${isSeason3?'<span class="player-card-name season3-player-name" aria-hidden="true"></span>':`<span class="player-card-name"><strong>${p}</strong><small>e_FOOTBALL · SEASON ${activeSeason}</small></span>`}</button>`;}).join('')}</div>`; }
+function renderPlayers(){return `<p class="muted">Pilih kartu pemain untuk melihat profil, statistik, dan riwayat pertandingan.</p><div class="player-grid">${players.map(p=>{const photo=playerImageFile(p),avatar=p.split(/\\s+/).map(x=>x[0]).join('').slice(0,3);return `<button class="player-card" data-player="${p}"><span class="player-card-art">${photo?`<img class="player-photo" src="${photo}" alt="Foto ${p}" loading="lazy">`:`<span class="player-photo-placeholder">${avatar}</span>`}<span class="player-shield">LALAKU · S${activeSeason}</span></span><span class="player-card-name"><strong>${p}</strong><small>e_FOOTBALL · SEASON ${activeSeason}</small></span></button>`;}).join('')}</div>`; }
 function setActiveCard(page){document.querySelectorAll('.menu-card').forEach(card=>{const active=card.dataset.page===page||page==='schedule'&&card.dataset.page==='matches';card.classList.toggle('active',active);if(active)card.setAttribute('aria-current','page');else card.removeAttribute('aria-current');});}
 function showDashboard(){const adminArea=$('admin-area');if(adminArea)adminArea.classList.add('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);currentPage='home';currentProfile=null;setActiveCard('home');syncPrimaryNavActive('home');home.classList.remove('hidden');detail.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
 function openPage(page){if(page==='matches')page='schedule';const adminArea=$('admin-area');if(adminArea)adminArea.classList.add('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);syncPrimaryNavActive(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else body=`<h3>Identitas Liga</h3><p class="muted">e_Football Lalaku League Season ${activeSeason} — COMPETE • CONQUER • BECOME LEGEND.</p><div class="stats"><div class="stat"><span>Peserta</span><b>${players.length}</b></div><div class="stat"><span>Pekan per putaran</span><b>${firstRound.length}</b></div><div class="stat"><span>Total laga</span><b>${players.length*(players.length-1)}</b></div></div><h3>Format Kompetisi</h3><p>Setiap pemain bertemu seluruh lawan sebanyak dua kali. Putaran pertama dan kedua saling membalik status kandang dan tandang. Untuk jumlah pemain ganjil, setiap pekan ada satu pemain yang mendapat giliran istirahat.</p>`;detail.innerHTML=`${body}`;if(page==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'});}
@@ -1361,7 +1406,7 @@ function renderSeason3QuickInput(){
  $('s3-week-progress').textContent=savedCount+' / 7 tersimpan';
  $('s3-quick-fixtures').innerHTML='<table class="ll-s3-score-table"><thead><tr><th>No</th><th>Pertandingan</th><th>Skor</th><th>Status</th></tr></thead><tbody>'+games.map(([homeName,awayName],i)=>{
    const f=season3FixtureFor(s3Round,s3Week,i),record=season3Scores[f.id],hs=record?record.homeScore:'',as=record?record.awayScore:'';
-   return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(record?'saved':'')+'">'+(record?'Tersimpan':'Belum diisi')+'</span></td></tr>';
+   const isLive=record&&['live','ongoing','in_progress'].includes(String(record.status||'').toLowerCase());return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(isLive?'live':record?'saved':'')+'">'+(isLive?'● LIVE':record?'Tersimpan':'Belum diisi')+'</span><button type="button" class="btn btn-small" data-s3-live="'+f.id+'" data-home="'+homeName+'" data-away="'+awayName+'">'+(isLive?'Akhiri LIVE':'Mulai LIVE')+'</button></td></tr>';
  }).join('')+'</tbody></table>';
 }
 function updateAdminSeasonPanels(){
@@ -1380,8 +1425,8 @@ function renderAdminFixtures(){
   const [homeName,awayName]=games[adminFixtureIndex]||[];
   const f=fixtureFor(adminRound,adminMatchday,adminFixtureIndex);
   if(!f){$('admin-fixtures-list').innerHTML='<div class="empty-state">Jadwal pertandingan tidak tersedia.</div>';return;}
-  const record=fixtureScore(f),homeValue=record?record.homeScore:'',awayValue=record?record.awayScore:'';
-  $('admin-fixtures-list').innerHTML=`<label class="admin-match-select">Pilih pertandingan resmi<select id="admin-fixture-select" aria-label="Pilih pertandingan resmi">${options}</select></label><div class="admin-fixture-row"><div class="admin-fixture-team">${homeName}</div><div class="admin-fixture-center"><strong class="fixture-vs">VS</strong><div class="admin-fixture-score"><input type="number" min="0" step="1" inputmode="numeric" aria-label="Gol ${homeName}" id="admin-home-${f.id}" value="${homeValue}" placeholder="0"><b>:</b><input type="number" min="0" step="1" inputmode="numeric" aria-label="Gol ${awayName}" id="admin-away-${f.id}" value="${awayValue}" placeholder="0"></div><div class="admin-fixture-actions"><span class="admin-fixture-state ${record?'played':''}">${record?'Tersimpan':'Belum dimainkan'}</span><button type="button" class="btn" data-admin-save="${f.id}" data-home="${homeName}" data-away="${awayName}" data-round="${adminRound}" data-day="${adminMatchday}">Simpan Skor</button></div></div><div class="admin-fixture-team">${awayName}</div></div>`;
+  const rawRecord=scores[f.id],record=fixtureScore(f),hasValidSavedScore=validScore(rawRecord)&&rawRecord.home===f.home&&rawRecord.away===f.away,homeValue=hasValidSavedScore?rawRecord.homeScore:'',awayValue=hasValidSavedScore?rawRecord.awayScore:'';
+  $('admin-fixtures-list').innerHTML=`<label class="admin-match-select">Pilih pertandingan resmi<select id="admin-fixture-select" aria-label="Pilih pertandingan resmi">${options}</select></label><div class="admin-fixture-row"><div class="admin-fixture-team">${homeName}</div><div class="admin-fixture-center"><strong class="fixture-vs">VS</strong><div class="admin-fixture-score"><input type="number" min="0" step="1" inputmode="numeric" aria-label="Gol ${homeName}" id="admin-home-${f.id}" value="${homeValue}" placeholder="0"><b>:</b><input type="number" min="0" step="1" inputmode="numeric" aria-label="Gol ${awayName}" id="admin-away-${f.id}" value="${awayValue}" placeholder="0"></div><div class="admin-fixture-actions"><span class="admin-fixture-state ${scores[f.id]&&String(scores[f.id].status||'').toLowerCase()==='live'?'live':record?'played':''}">${scores[f.id]&&String(scores[f.id].status||'').toLowerCase()==='live'?'● LIVE':record?'Tersimpan':'Belum dimainkan'}</span><button type="button" class="btn" data-admin-live="${f.id}" data-home="${homeName}" data-away="${awayName}" data-round="${adminRound}" data-day="${adminMatchday}">${scores[f.id]&&String(scores[f.id].status||'').toLowerCase()==='live'?'Akhiri LIVE':'Mulai LIVE'}</button><button type="button" class="btn" data-admin-save="${f.id}" data-home="${homeName}" data-away="${awayName}" data-round="${adminRound}" data-day="${adminMatchday}">Simpan Skor Akhir</button></div></div><div class="admin-fixture-team">${awayName}</div></div>`;
   document.querySelectorAll('[data-admin-round]').forEach(b=>b.classList.toggle('active',Number(b.dataset.adminRound)===adminRound));
 }
 
@@ -1421,6 +1466,21 @@ $('admin-season3-panel').addEventListener('change',e=>{
 $('admin-season3-panel').addEventListener('click',async e=>{
  const rb=e.target.closest('[data-s3-round]');
  if(rb){s3Round=Number(rb.dataset.s3Round);renderSeason3QuickInput();return;}
+ const liveButton=e.target.closest('[data-s3-live]');
+ if(liveButton){
+  if(!isAdmin()){$('s3-save-status').textContent='Ditolak: akun ini bukan UID admin.';return;}
+  const id=liveButton.dataset.s3Live,homeName=liveButton.dataset.home,awayName=liveButton.dataset.away;
+  const homeInput=$('s3-quick-fixtures').querySelector('[data-s3-home="'+id+'"]'),awayInput=$('s3-quick-fixtures').querySelector('[data-s3-away="'+id+'"]');
+  const old=season3Scores[id]||{},hv=homeInput.value.trim(),av=awayInput.value.trim();
+  const homeScore=hv===''?(Number.isInteger(old.homeScore)?old.homeScore:0):Number(hv),awayScore=av===''?(Number.isInteger(old.awayScore)?old.awayScore:0):Number(av);
+  if(!Number.isInteger(homeScore)||homeScore<0||!Number.isInteger(awayScore)||awayScore<0){$('s3-save-status').textContent='Skor LIVE harus berupa bilangan bulat 0 atau lebih.';return;}
+  const nextStatus=['live','ongoing','in_progress'].includes(String(old.status||'').toLowerCase())?'played':'live';
+  const record={matchId:id,season:3,round:s3Round,matchday:s3Week,home:homeName,away:awayName,homeScore,awayScore,status:nextStatus,updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
+  $('s3-save-status').textContent=(nextStatus==='live'?'Mengaktifkan':'Mengakhiri')+' LIVE: '+homeName+' vs '+awayName+'...';
+  try{await db.ref('lalakuLeagueSeason3/matches/'+id).set(record);season3Scores[id]=record;if(activeSeason===3)scores=season3Scores;renderSeason3QuickInput();if(activeSeason===3)updateSeasonHome(season3Scores);$('s3-save-status').textContent=nextStatus==='live'?'Status LIVE aktif. Perbarui skor lalu tekan Akhiri LIVE saat selesai.':'LIVE diakhiri dan skor akhir tersimpan.';}
+  catch(err){$('s3-save-status').textContent='Gagal mengubah status LIVE: '+(err.code||err.message)+'. Periksa Firebase Rules Production.';}
+  return;
+ }
  if(e.target.closest('#s3-reload')){
   if(!isAdmin())return;
   $('s3-save-status').textContent='Memuat data Season 3...';
@@ -1452,15 +1512,19 @@ $('admin-score-panel').addEventListener('click',async e=>{
   if(roundButton){adminRound=Number(roundButton.dataset.adminRound);adminFixtureIndex=0;renderAdminFixtures();return;}
   const dayButton=e.target.closest('[data-admin-day]');
   if(dayButton){adminMatchday=Number(dayButton.dataset.adminDay);adminFixtureIndex=0;renderAdminFixtures();return;}
+  const liveButton=e.target.closest('[data-admin-live]');
   const saveButton=e.target.closest('[data-admin-save]');
-  if(!saveButton)return;
+  if(!liveButton&&!saveButton)return;
   if(!isAdmin()){ $('admin-save-status').textContent='Ditolak: akun ini bukan UID admin yang diizinkan.';return; }
-  const id=saveButton.dataset.adminSave,round=Number(saveButton.dataset.round),day=Number(saveButton.dataset.day),homeName=saveButton.dataset.home,awayName=saveButton.dataset.away;
-  const hv=$(`admin-home-${id}`).value,av=$(`admin-away-${id}`).value;
+  const sourceButton=liveButton||saveButton;
+  const id=liveButton?liveButton.dataset.adminLive:saveButton.dataset.adminSave,round=Number(sourceButton.dataset.round),day=Number(sourceButton.dataset.day),homeName=sourceButton.dataset.home,awayName=sourceButton.dataset.away;
+  let hv=$(`admin-home-${id}`).value,av=$(`admin-away-${id}`).value;
+  if(liveButton){const prior=scores[id]||{};if(hv==='')hv=String(Number.isInteger(prior.homeScore)?prior.homeScore:0);if(av==='')av=String(Number.isInteger(prior.awayScore)?prior.awayScore:0);}
   if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){$('admin-save-status').textContent=`Masukkan dua skor bulat 0 atau lebih untuk ${homeName} vs ${awayName}.`;return;}
-  const record={matchId:id,round,matchday:day,home:homeName,away:awayName,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
-  $('admin-save-status').textContent=`Menyimpan ${homeName} vs ${awayName}...`;
-  try{await db.ref('lalakuLeagueSeason2/matches/'+id).set(record);scores[id]=record;$('admin-save-status').textContent=`Skor berhasil disimpan: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}. Data Production diperbarui.`;renderAll();renderAdminFixtures();}
+  const oldRecord=scores[id]||{},isStartingLive=!!liveButton&&String(oldRecord.status||'').toLowerCase()!=='live',status=liveButton?(isStartingLive?'live':'played'):'played';
+  const record={matchId:id,season:2,round,matchday:day,home:homeName,away:awayName,homeScore:Number(hv),awayScore:Number(av),status,updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
+  $('admin-save-status').textContent=`${status==='live'?'Mengaktifkan LIVE':'Menyimpan skor akhir'} ${homeName} vs ${awayName}...`;
+  try{await db.ref('lalakuLeagueSeason2/matches/'+id).set(record);scores[id]=record;season2Scores[id]=record;$('admin-save-status').textContent=status==='live'?`LIVE aktif: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}. Ubah skor lalu tekan Akhiri LIVE saat selesai.`:`Skor akhir tersimpan: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}.`;renderAll();renderAdminFixtures();if(activeSeason===2)updateSeasonHome(season2Scores);}
   catch(err){$('admin-save-status').textContent='Gagal menyimpan: '+(err.code||err.message)+'. Periksa Firebase Rules Production.';}
 });
 $('admin-reload').addEventListener('click',async()=>{if(!isAdmin())return;$('admin-save-status').textContent='Memuat ulang skor...';try{const snap=await db.ref('lalakuLeagueSeason2/matches').once('value');season2Scores=snap.val()||{};scores=season2Scores;renderAll();renderAdminFixtures();$('admin-save-status').textContent='Data skor berhasil dimuat ulang.';}catch(e){$('admin-save-status').textContent='Gagal memuat: '+(e.code||e.message);}});
@@ -1559,6 +1623,8 @@ db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{season2Scores=snap.val()
 db.ref('lalakuLeagueSeason3/matches').on('value',snap=>{season3Scores=snap.val()||{};if(activeSeason===3){scores=season3Scores;renderAll();updateSeasonHome(season3Scores);if(isAdmin())renderSeason3QuickInput();}},err=>{console.error('Gagal membaca data Season 3:',err);});
 updateSeasonHome(season3Scores);
 showDashboard();
+// Galeri foto bergerak otomatis setiap 6 detik; pengunjung tetap dapat menggeser manual.
+window.setInterval(()=>{if(document.hidden)return;const track=document.querySelector('.ll-mc-gallery-track');if(!track)return;const cards=track.querySelectorAll('.ll-mc-gallery-card');if(cards.length<2)return;const next=Math.round(track.scrollLeft/(cards[0].offsetWidth+9))+1;track.scrollTo({left:cards[next%cards.length].offsetLeft-track.offsetLeft,behavior:'smooth'});},6000);
 </script>
 
 
@@ -1566,7 +1632,7 @@ showDashboard();
 <script>
 /* PRODUCTION MAINTENANCE MODE: visitors stay locked; only the existing authorized Production UID can enter. */
 (function(){
-  const MAINTENANCE_MODE=true;
+  const MAINTENANCE_MODE=false;
   if(!MAINTENANCE_MODE)return;
   const lock=document.getElementById('lalaku-maintenance-lock');
   const form=document.getElementById('lalaku-admin-form');
