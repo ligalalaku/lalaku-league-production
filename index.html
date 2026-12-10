@@ -827,7 +827,17 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .ll-profile-form{align-items:flex-start;flex-direction:column}
 }
 </style>
-\n<style id="ll-season3-profile-bottom-layout">\n/* Season 3 only: statistics and last-five form sit side by side. Seasons 1–2 retain their original layout. */\n.ll-profile-bottom-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:10px;align-items:stretch;min-width:0}\n.ll-profile-bottom-grid>.ll-profile-stats-secondary,.ll-profile-bottom-grid>.ll-profile-form{min-width:0;margin:0;min-height:100%}\n.ll-profile-bottom-grid .ll-profile-form{align-items:center;padding:9px 10px}\n.ll-profile-bottom-grid .ll-profile-form-chips{gap:5px;flex-wrap:nowrap}\n.ll-profile-bottom-grid .ll-profile-form-chips .form-chip{width:clamp(21px,3vw,28px);height:clamp(21px,3vw,28px);flex:0 0 auto}\n@media(max-width:380px){.ll-profile-bottom-grid{grid-template-columns:minmax(0,1fr)}.ll-profile-bottom-grid .ll-profile-form{align-items:center;flex-direction:row}}\n</style>\n
+
+<style id="ll-season3-profile-bottom-layout">
+/* Season 3 only: statistics and last-five form sit side by side. Seasons 1–2 retain their original layout. */
+.ll-profile-bottom-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:10px;align-items:stretch;min-width:0}
+.ll-profile-bottom-grid>.ll-profile-stats-secondary,.ll-profile-bottom-grid>.ll-profile-form{min-width:0;margin:0;min-height:100%}
+.ll-profile-bottom-grid .ll-profile-form{align-items:center;padding:9px 10px}
+.ll-profile-bottom-grid .ll-profile-form-chips{gap:5px;flex-wrap:nowrap}
+.ll-profile-bottom-grid .ll-profile-form-chips .form-chip{width:clamp(21px,3vw,28px);height:clamp(21px,3vw,28px);flex:0 0 auto}
+@media(max-width:380px){.ll-profile-bottom-grid{grid-template-columns:minmax(0,1fr)}.ll-profile-bottom-grid .ll-profile-form{align-items:center;flex-direction:row}}
+</style>
+
 <style id="ll-season3-profile-layout-correction">
 /* Season 3 profile: keep the last-five form inside the statistics column.
    At tablet/mobile widths, stack the form below GM/GK/SG to prevent overlap. */
