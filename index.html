@@ -2336,23 +2336,66 @@ window.setInterval(()=>{if(document.hidden)return;const track=document.querySele
     event.preventDefault();
     const email=document.getElementById('lalaku-maintenance-email').value.trim();
     const password=document.getElementById('lalaku-maintenance-password').value;
-    if(!email||!password)return;
-    submit.disabled=true;status.textContent='Memverifikasi akun admin Production...';
+    if(!email||!password){status.textContent='Masukkan email dan kata sandi admin.';return;}
+    const maintenanceAuth=window.lalakuFirebaseAuth;
+    if(!maintenanceAuth){status.textContent='Firebase Authentication belum siap. Muat ulang halaman.';return;}
+    if(!navigator.onLine){status.textContent='Perangkat sedang offline. Periksa koneksi internet lalu coba lagi.';return;}
+    submit.disabled=true;status.textContent='Menghubungkan ke Firebase Production...';
+    let timeoutId=null;
     try{
-      const maintenanceAuth=window.lalakuFirebaseAuth;if(!maintenanceAuth)throw new Error('Firebase Authentication belum siap. Muat ulang halaman.');const credential=await maintenanceAuth.signInWithEmailAndPassword(email,password);
+      const timeout=new Promise((_,reject)=>{
+        timeoutId=window.setTimeout(()=>{
+          const error=new Error('Firebase tidak merespons dalam 15 detik. Periksa koneksi internet dan Authorized Domains Firebase.');
+          error.code='auth/request-timeout';
+          reject(error);
+        },15000);
+      });
+      const credential=await Promise.race([
+        maintenanceAuth.signInWithEmailAndPassword(email,password),
+        timeout
+      ]);
       if(credential.user&&credential.user.uid===ADMIN_UID){
         status.textContent='Admin Production terverifikasi. Membuka website...';
         hideLock();
       }else{
         await maintenanceAuth.signOut();
-        status.textContent='Akun ini bukan UID admin Production yang diizinkan.';
+        status.textContent='Akun berhasil masuk, tetapi bukan UID admin Production yang diizinkan.';
       }
-    }catch(error){const code=error&&error.code?error.code:'auth/unknown-error';const message=error&&error.message?error.message:'Tidak ada detail dari Firebase.';console.error('[LALAKU PRODUCTION LOGIN]',code,message);status.textContent='Login gagal ('+code+'). '+message;}
-    finally{submit.disabled=false;document.getElementById('lalaku-maintenance-password').value='';}
+    }catch(error){
+      const code=error&&error.code?error.code:'auth/unknown-error';
+      const messages={
+        'auth/invalid-email':'Format email tidak valid.',
+        'auth/user-disabled':'Akun admin dinonaktifkan di Firebase.',
+        'auth/user-not-found':'Akun tidak ditemukan di Firebase Production.',
+        'auth/wrong-password':'Kata sandi tidak sesuai.',
+        'auth/invalid-credential':'Email atau kata sandi tidak sesuai.',
+        'auth/too-many-requests':'Terlalu banyak percobaan. Tunggu sebentar sebelum mencoba lagi.',
+        'auth/network-request-failed':'Koneksi ke Firebase gagal. Periksa internet atau coba jaringan lain.',
+        'auth/unauthorized-domain':'Domain website belum diizinkan di Firebase Authentication.',
+        'auth/request-timeout':'Firebase tidak merespons dalam 15 detik. Periksa koneksi internet dan Authorized Domains Firebase.'
+      };
+      const message=messages[code]||(error&&error.message?error.message:'Terjadi kesalahan saat menghubungi Firebase.');
+      console.error('[LALAKU PRODUCTION LOGIN]',code,message);
+      status.textContent='Login belum berhasil ('+code+'). '+message;
+    }finally{
+      if(timeoutId!==null)window.clearTimeout(timeoutId);
+      submit.disabled=false;
+      document.getElementById('lalaku-maintenance-password').value='';
+    }
   });
-  const maintenanceAuth=window.lalakuFirebaseAuth;if(!maintenanceAuth){status.textContent='Firebase Authentication belum siap. Muat ulang halaman.';return;}maintenanceAuth.onAuthStateChanged(user=>{
-    if(user&&user.uid===ADMIN_UID)hideLock();
-    else showLock();
+  const maintenanceAuth=window.lalakuFirebaseAuth;
+  if(!maintenanceAuth){status.textContent='Firebase Authentication belum siap. Muat ulang halaman.';return;}
+  maintenanceAuth.onAuthStateChanged(user=>{
+    if(user&&user.uid===ADMIN_UID){
+      status.textContent='Sesi admin Production terverifikasi.';
+      hideLock();
+    }else{
+      showLock();
+    }
+  },error=>{
+    console.error('[LALAKU MAINTENANCE AUTH STATE]',error);
+    status.textContent='Status sesi Firebase gagal diperiksa. Coba muat ulang halaman.';
+    showLock();
   });
 })();
 </script>
