@@ -1424,6 +1424,31 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 
 <style id="ll-hide-home-season-info-card">.ll-feature-grid .ll-season-info{display:none!important}</style>
 <style id="ll-mc-seamless-loop-fix">.ll-mc-gallery-track.ll-mc-loop-reset{scroll-behavior:auto!important;scroll-snap-type:none!important}</style>
+<style id="ll-match-center-stadium-background">
+/* Match Center: stadium background visible across the full gallery panel. */
+.ll-feature-grid>.ll-match-center{
+ box-sizing:border-box!important;
+ padding:13px!important;
+ border:1px solid rgba(190,157,91,.62)!important;
+ border-radius:15px!important;
+ background:
+  linear-gradient(180deg,rgba(3,13,29,.60),rgba(3,13,29,.78)),
+  url("./matches-background.webp") center center/cover no-repeat!important;
+ box-shadow:0 8px 26px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)!important;
+}
+.ll-match-center .ll-match-empty-reference{background:transparent!important}
+.ll-match-center .ll-mc-gallery-card.ll-mc-match-slide{
+ background:
+  linear-gradient(120deg,rgba(3,14,29,.48),rgba(5,21,40,.38)),
+  url("./matches-background.webp") center center/cover!important;
+ border:1px solid rgba(213,178,105,.78)!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.10),0 5px 18px rgba(0,0,0,.20)!important;
+}
+.ll-match-center .ll-mc-gallery-head{padding:0 2px}
+@media(max-width:760px){
+ .ll-feature-grid>.ll-match-center{padding:10px!important;border-radius:13px!important}
+}
+</style>
 </head>
 <body>
 
