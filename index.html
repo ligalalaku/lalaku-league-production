@@ -1234,6 +1234,32 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 .ll-profile-page>.ll-profile-back{margin-bottom:4px!important}
 </style>
 
+
+<style id="ll-player-profile-spacing-polish">
+/* Profil tanpa tombol CLOSE: rapikan jarak atas, kartu, dan riwayat. */
+.ll-profile-page{
+  margin:8px auto 22px!important;
+}
+.ll-profile-overview{
+  margin-top:0!important;
+}
+.ll-profile-history-panel{
+  margin-top:10px!important;
+  padding-top:10px!important;
+}
+.ll-profile-section-heading{
+  margin:0 0 8px!important;
+}
+.ll-profile-empty{
+  padding:18px 8px!important;
+}
+@media(max-width:760px){
+  .ll-profile-page{margin:4px auto 18px!important}
+  .ll-profile-history-panel{margin-top:8px!important;padding-top:8px!important}
+  .ll-profile-empty{padding:14px 6px!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -1605,7 +1631,6 @@ function renderPlayerProfile(name){
   return '<tr><td>'+(i+1)+'</td><td>'+date+'</td><td><b>'+name+'</b><span class="ll-profile-vs"> vs </span>'+op+'</td><td class="ll-profile-score">'+own+' – '+opp+'</td><td><span class="ll-profile-result ll-profile-result-'+result.toLowerCase()+'">'+label+'</span></td></tr>';
  }).join(''):'';
  return '<div class="ll-profile-page">'+
-  '<button class="btn secondary ll-profile-back" data-page="players" aria-label="Close player profile"><span aria-hidden="true">×</span><span>CLOSE</span></button>'+
   '<section class="ll-profile-overview '+(activeSeason===3?'ll-profile-season3':'')+'">'+
    '<div class="ll-profile-poster">'+(photo?'<img class="ll-profile-poster-img" src="'+photo+'" alt="Kartu pemain '+name+'">':'<div class="profile-photo-placeholder">'+avatar+'</div>')+'</div>'+
    '<div class="ll-profile-main">'+
