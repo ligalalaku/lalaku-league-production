@@ -1999,7 +1999,7 @@ const season3FirstRound=generateRoundRobin(season3Players),season3SecondRound=se
 let activeSeason=3,players=season3Players,firstRound=season3FirstRound,secondRound=season3SecondRound;
 let season2Scores={},season3Scores={},scores=season3Scores;
 function activateSeasonData(season){if(Number(season)!==3)return;activeSeason=3;players=season3Players;firstRound=season3FirstRound;secondRound=season3SecondRound;scores=season3Scores;selectedRound=1;selectedMatchday=1;}
-function matchId(round,day,index){const prefix=activeSeason===3?'s3_':'';return `${prefix}leg${round}_md${String(day).padStart(2,'0')}_match${String(index+1).padStart(2,'0')}`;}
+function matchId(round,day,index){return `leg${round}_md${String(day).padStart(2,'0')}_match${String(index+1).padStart(2,'0')}`;}
 function fixtureFor(round,day,index){const pair=(round===1?firstRound:secondRound)[day-1]?.[index];return pair?{id:matchId(round,day,index),round,matchday:day,index,home:pair[0],away:pair[1]}:null;}
 function validateSchedule(){const issues=[],weeks=players.length%2?players.length:players.length-1,gamesPerWeek=Math.floor(players.length/2),pairs=players.length*(players.length-1)/2;for(const [ri,round] of [[1,firstRound],[2,secondRound]]){if(round.length!==weeks)issues.push(`Putaran ${ri}: seharusnya ${weeks} pekan`);const seen=new Set();round.forEach((games,wi)=>{if(games.length!==gamesPerWeek)issues.push(`Putaran ${ri} pekan ${wi+1}: jumlah laga tidak sesuai`);const weekly=new Set();games.forEach(([a,b])=>{if(!players.includes(a)||!players.includes(b)||a===b)issues.push('Fixture tidak valid');if(weekly.has(a)||weekly.has(b))issues.push(`Pemain bermain dua kali pada pekan ${wi+1}`);weekly.add(a);weekly.add(b);const key=[a,b].sort().join('|');if(seen.has(key))issues.push(`Pasangan berulang: ${key}`);seen.add(key);});});if(seen.size!==pairs)issues.push(`Putaran ${ri}: pasangan unik bukan ${pairs}`);}return issues;}
 const scheduleIssues=validateSchedule();
@@ -2235,7 +2235,7 @@ function renderSeason3PublicSchedule(){
  const round=s3PublicRound,week=s3PublicWeek;
  let fixtures=s3PublicFixtures(round,week),body='';
  if(s3PublicView==='results'){
-  const played=playedRecords().filter(x=>String(x.id||'').startsWith('s3_')).sort((x,y)=>x.round-y.round||x.matchday-y.matchday||x.index-y.index);
+  const played=playedRecords().sort((x,y)=>x.round-y.round||x.matchday-y.matchday||x.index-y.index);
   body=played.length?s3PublicFixtureTable(played):'<div class="s3-public-empty">Belum ada hasil pertandingan Season 3. Hasil akan muncul otomatis setelah admin menyimpan skor.</div>';
  }else{
   const buttons=Array.from({length:weeks},(_,i)=>'<button type="button" class="s3-public-week-btn '+(week===i+1?'active':'')+'" data-s3-public-week="'+(i+1)+'">MATCH '+(i+1)+'<span class="s3-week-check">'+(Array.from({length:7},(_,j)=>season3Scores[season3MatchId(round,i+1,j)]).filter(x=>x&&x.status==='played').length===7?'✓':'')+'</span></button>').join('');
@@ -2376,7 +2376,7 @@ function refreshCurrentPage(){if(currentPage==='dashboard')renderDashboard();els
 let adminRound=1,adminMatchday=1,adminFixtureIndex=0;
 
 let s3Round=1,s3Week=1;
-function season3MatchId(round,day,index){return `s3_leg${round}_md${String(day).padStart(2,'0')}_match${String(index+1).padStart(2,'0')}`;}
+function season3MatchId(round,day,index){return `leg${round}_md${String(day).padStart(2,'0')}_match${String(index+1).padStart(2,'0')}`;}
 function season3FixtureFor(round,day,index){const pair=(round===1?season3FirstRound:season3SecondRound)[day-1]?.[index];return pair?{id:season3MatchId(round,day,index),round,matchday:day,index,home:pair[0],away:pair[1]}:null;}
 function s3FixtureScore(round,week,index){const f=season3FixtureFor(round,week,index);return f?season3Scores[f.id]||null:null;}
 function renderSeason3QuickInput(){
