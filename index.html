@@ -3155,4 +3155,51 @@ html,body{max-width:100%;overflow-x:hidden}
 .ll-profile-flip-placeholder small{color:#aebed1;font-size:.6rem;font-weight:600;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.ll-profile-flip-inner{transition:none}}
 </style>
+<style id="ll-profile-firework-flip-effect">
+
+/* Season 3: gold-and-navy firework burst behind the Match Center photo on flip. */
+.ll-profile-flip-back{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#173c60 0%,#081b32 52%,#020812 100%)!important}
+.ll-profile-flip-back:before,
+.ll-profile-flip-back:after{content:"";position:absolute;inset:-12%;z-index:0;pointer-events:none;opacity:0;transform:scale(.22) rotate(-18deg);will-change:transform,opacity}
+.ll-profile-flip-back:before{
+ background:
+  radial-gradient(circle at 50% 48%,#fff6c8 0 1.5px,transparent 3px),
+  radial-gradient(circle at 18% 24%,#f5d16c 0 2px,transparent 4px),
+  radial-gradient(circle at 82% 22%,#ffe6a0 0 1.5px,transparent 4px),
+  radial-gradient(circle at 15% 76%,#e6b84d 0 2px,transparent 4px),
+  radial-gradient(circle at 86% 78%,#f8d879 0 2px,transparent 4px),
+  conic-gradient(from 0deg at 50% 48%,transparent 0deg 7deg,#f4cf69 8deg 9deg,transparent 10deg 24deg,#fff0b2 25deg 26deg,transparent 27deg 43deg,#dcae48 44deg 45deg,transparent 46deg 66deg,#ffe6a0 67deg 68deg,transparent 69deg 90deg,#f4cf69 91deg 92deg,transparent 93deg 360deg);
+ filter:drop-shadow(0 0 7px #f2c85b);
+}
+.ll-profile-flip-back:after{
+ background:
+  radial-gradient(circle at 28% 38%,#8ad8ff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 72% 34%,#54baff 0 2px,transparent 4px),
+  radial-gradient(circle at 35% 72%,#69caff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 78% 70%,#a3e4ff 0 1.5px,transparent 4px),
+  radial-gradient(circle at 50% 15%,#d7f5ff 0 1px,transparent 3px);
+ filter:drop-shadow(0 0 8px #42baff);
+}
+.ll-profile-flip-back .ll-profile-poster-img{position:relative;z-index:2}
+.ll-profile-flip-back .ll-profile-flip-placeholder{position:relative;z-index:2}
+.ll-profile-flip.is-flipped .ll-profile-flip-back:before{animation:llGoldFirework .95s cubic-bezier(.12,.65,.25,1) both}
+.ll-profile-flip.is-flipped .ll-profile-flip-back:after{animation:llBlueFirework 1.15s .06s cubic-bezier(.12,.65,.25,1) both}
+@keyframes llGoldFirework{
+ 0%{opacity:0;transform:scale(.18) rotate(-18deg)}
+ 16%{opacity:.95}
+ 72%{opacity:.72}
+ 100%{opacity:0;transform:scale(1.18) rotate(24deg)}
+}
+@keyframes llBlueFirework{
+ 0%{opacity:0;transform:scale(.12) rotate(16deg)}
+ 20%{opacity:.85}
+ 75%{opacity:.55}
+ 100%{opacity:0;transform:scale(1.3) rotate(-22deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .ll-profile-flip.is-flipped .ll-profile-flip-back:before,
+ .ll-profile-flip.is-flipped .ll-profile-flip-back:after{animation:none;opacity:.22;transform:none}
+}
+
+</style>
 </body></html>
