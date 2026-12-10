@@ -3303,10 +3303,12 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 </style>
 
-<style id="ll-geng-oslo-match-center-photo-position">
-/* GENG_OSLO only: lower the reverse Match Center photo to meet the inner gold line slightly; keep the gold frame, front photo, flip animation and fireworks unchanged. */
-.ll-profile-page .ll-profile-poster .ll-profile-flip-back img[src*="olso3.webp"]{
-  translate:0 13%!important;
+<style <style id="ll-geng-oslo-match-center-photo-position">
+/* GENG_OSLO only: move the reverse Match Center image down a small, measured amount; leave frame, front photo, flip and fireworks untouched. */
+.ll-profile-season3 .ll-profile-poster .ll-profile-flip-back img[alt*="GENG_OSLO"]{
+  position:relative!important;
+  top:2%!important;
+  translate:none!important;
   transform-origin:center center!important;
 }
 </style>
