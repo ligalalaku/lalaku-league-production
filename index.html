@@ -3252,9 +3252,19 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 
 <style id="ll-profile-back-inner-frame-bottom-balance">
-/* Season 3: extend only the inner reverse-photo frame downward to balance its top inset. */
-.ll-profile-season3 .ll-profile-flip-back{
-  bottom:-7.5%!important;
+/* Season 3 reverse photo: extend the inner gold frame, keeping its top edge fixed. */
+.ll-profile-season3 .ll-profile-flip-face.ll-profile-flip-back{
+  top:0!important;
+  right:0!important;
+  bottom:-8.5%!important;
+  left:0!important;
+  height:auto!important;
+  box-sizing:border-box!important;
+}
+.ll-profile-season3 .ll-profile-flip-back .ll-profile-poster-img{
+  height:100%!important;
+  width:100%!important;
+  object-fit:contain!important;
 }
 </style>
 </body></html>
