@@ -1617,7 +1617,10 @@ function renderMatchCenter(){
  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
  const photo=name=>{
   const src=playerImageFile(name);
-  return '<div class="ll-mc-team-portrait">'+(src?'<img src="'+esc(src)+'" alt="Foto '+esc(name)+'" loading="lazy" onerror="this.remove()">\'+this.parentElement.dataset.initial+\'</span>\'">':'<span class="ll-mc-team-mark">'+esc(name.slice(0,2).toUpperCase())+'</span>')+'<span class="ll-mc-flag" aria-label="Indonesia">🇮🇩</span></div>';
+  const portrait=src
+   ? '<img src="'+esc(src)+'" alt="Foto '+esc(name)+'" loading="lazy" onerror="this.remove()">'
+   : '<span class="ll-mc-team-mark">'+esc(name.slice(0,2).toUpperCase())+'</span>';
+  return '<div class="ll-mc-team-portrait">'+portrait+'<span class="ll-mc-flag" aria-label="Indonesia">🇮🇩</span></div>';
  };
  const cards=selected.map((f,index)=>{
   const record=scores[f.id]||f._record||{};
@@ -1634,8 +1637,9 @@ function renderMatchCenter(){
  if(track&&selected.length>1){
   window.__llMatchCarouselTimer=setInterval(()=>{
    if(!track.isConnected||!['home','dashboard'].includes(currentPage)){clearInterval(window.__llMatchCarouselTimer);window.__llMatchCarouselTimer=null;return;}
-   const width=track.clientWidth||1;
-   const current=Math.round(track.scrollLeft/width);
+   const cards=Array.from(track.querySelectorAll('[data-mc-slide]'));
+   let current=0;
+   cards.forEach((card,index)=>{if(Math.abs(card.offsetLeft-track.offsetLeft-track.scrollLeft)<Math.abs(cards[current].offsetLeft-track.offsetLeft-track.scrollLeft))current=index;});
    const next=(current+1)%selected.length;
    const nextCard=track.querySelector('[data-mc-slide="'+next+'"]');
    if(nextCard)track.scrollTo({left:nextCard.offsetLeft-track.offsetLeft,behavior:'smooth'});
