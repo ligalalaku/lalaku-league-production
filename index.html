@@ -3252,28 +3252,36 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 
 <style id="ll-profile-back-inner-frame-bottom-balance">
-/* Season 3: make the flip surface fill the poster's inner box so its gold back-frame has equal top and bottom insets. */
+/* Season 3: fill the poster vertically so the inner gold frame has equal top/bottom spacing for every player. */
 .ll-profile-season3 .ll-profile-poster{
   display:flex!important;
+  flex-direction:column!important;
   align-items:stretch!important;
+  justify-content:stretch!important;
 }
 .ll-profile-season3 .ll-profile-poster > .ll-profile-flip{
   display:block!important;
-  flex:1 1 auto!important;
+  position:relative!important;
+  flex:1 1 0!important;
   align-self:stretch!important;
   width:100%!important;
-  height:100%!important;
+  height:auto!important;
   min-height:0!important;
+  box-sizing:border-box!important;
 }
 .ll-profile-season3 .ll-profile-flip-inner{
   position:absolute!important;
   inset:0!important;
+  display:block!important;
   width:100%!important;
   height:100%!important;
   min-height:0!important;
 }
 .ll-profile-season3 .ll-profile-flip-face{
+  position:absolute!important;
   inset:0!important;
+  width:100%!important;
+  height:100%!important;
   box-sizing:border-box!important;
 }
 .ll-profile-season3 .ll-profile-flip-back{
