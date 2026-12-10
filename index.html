@@ -2388,7 +2388,7 @@ function renderSeason3QuickInput(){
  $('s3-week-progress').textContent=savedCount+' / '+games.length+' selesai';
  $('s3-quick-fixtures').innerHTML='<table class="ll-s3-score-table"><thead><tr><th>No</th><th>Pertandingan</th><th>Skor</th><th>Status / Aksi</th></tr></thead><tbody>'+games.map(([homeName,awayName],i)=>{
    const f=season3FixtureFor(s3Round,s3Week,i),record=season3Scores[f.id],saved=isValidSeason3SavedScore(record,f),hs=saved?record.homeScore:'',as=saved?record.awayScore:'';
-   return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(saved?'saved':'')+'">'+(saved?'SELESAI':'BELUM DIMAINKAN')+'</span><button type="button" class="btn ll-s3-save-one" data-s3-save="'+f.id+'">'+(saved?'Perbarui Skor':'Simpan')+'</button></td></tr>';
+   return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(saved?'saved':'')+'">'+(saved?'SELESAI':'BELUM DIMAINKAN')+'</span><button type="button" class="btn ll-s3-save-one" data-s3-save="'+f.id+'" data-s3-round="'+s3Round+'" data-s3-week="'+s3Week+'">'+(saved?'Perbarui Skor':'Simpan')+'</button></td></tr>';
  }).join('')+'</tbody></table>';
 }
 function updateAdminSeasonPanels(){
@@ -2435,23 +2435,56 @@ function searchSeason3Player(query){
 }
 $('s3-player-search').addEventListener('input',e=>searchSeason3Player(e.target.value));
 $('admin-season3-panel').addEventListener('click',async e=>{
- const result=e.target.closest('[data-s3-search-id]');
- if(result){s3Round=Number(result.dataset.s3SearchRound);s3Week=Number(result.dataset.s3SearchWeek);const matchIdToFocus=result.dataset.s3SearchId;renderSeason3QuickInput();$('s3-search-results').classList.add('hidden');$('s3-player-search').value='';const row=$('s3-row-'+matchIdToFocus);if(row){row.classList.add('search-highlight');row.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>row.classList.remove('search-highlight'),2600);}return;}
- const rb=e.target.closest('[data-s3-round]');
- if(rb){s3Round=Number(rb.dataset.s3Round);renderSeason3QuickInput();return;}
- if(e.target.closest('#s3-reload')){e.preventDefault();if(!isAdmin())return;$('s3-save-status').textContent='Memuat data Season 3...';try{const snap=await db.ref('lalakuLeagueSeason3/matches').once('value');season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;renderSeason3QuickInput();renderAll();$('s3-save-status').textContent='Data Season 3 berhasil dimuat ulang.';}catch(err){$('s3-save-status').textContent='Gagal memuat Season 3: '+(err.code||err.message)+'. Periksa Firebase Rules.';}return;}
- const save=e.target.closest('[data-s3-save]');
- if(!save)return;
- e.preventDefault();if(!isAdmin()){$('s3-save-status').textContent='Ditolak: akun ini bukan UID admin.';return;}
- const id=save.dataset.s3Save,matchIndex=Number((id.match(/_match(\d+)$/)||[])[1])-1,f=season3FixtureFor(s3Round,s3Week,matchIndex);
- const row=$('s3-row-'+id),homeInput=row?.querySelector('[data-s3-home="'+id+'"]'),awayInput=row?.querySelector('[data-s3-away="'+id+'"]');
- if(!f||!homeInput||!awayInput){$('s3-save-status').textContent='Pertandingan tidak ditemukan. Muat ulang data.';return;}
- const hv=homeInput.value.trim(),av=awayInput.value.trim();
- if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){$('s3-save-status').textContent='Masukkan dua skor bulat 0 atau lebih untuk '+f.home+' vs '+f.away+'.';return;}
- const record={matchId:f.id,season:3,round:f.round,matchday:f.matchday,home:f.home,away:f.away,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
- save.disabled=true;$('s3-save-status').textContent='Menyimpan skor '+f.home+' vs '+f.away+'...';
- try{await db.ref('lalakuLeagueSeason3/matches/'+f.id).set(record);season3Scores[f.id]=record;if(activeSeason===3)scores=season3Scores;renderSeason3QuickInput();renderAll();$('s3-save-status').textContent='Berhasil disimpan: '+f.home+' '+record.homeScore+'–'+record.awayScore+' '+f.away+'. Status pertandingan sekarang SELESAI.';}
- catch(err){save.disabled=false;$('s3-save-status').textContent='Gagal menyimpan: '+(err.code||err.message)+'. Periksa Firebase Rules Production.';}
+  const result=e.target.closest('[data-s3-search-id]');
+  if(result){
+    s3Round=Number(result.dataset.s3SearchRound);s3Week=Number(result.dataset.s3SearchWeek);
+    const matchIdToFocus=result.dataset.s3SearchId;renderSeason3QuickInput();
+    $('s3-search-results').classList.add('hidden');$('s3-player-search').value='';
+    const row=$('s3-row-'+matchIdToFocus);
+    if(row){row.classList.add('search-highlight');row.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>row.classList.remove('search-highlight'),2600);}
+    return;
+  }
+  const rb=e.target.closest('[data-s3-round]');
+  if(rb){s3Round=Number(rb.dataset.s3Round);renderSeason3QuickInput();return;}
+  if(e.target.closest('#s3-reload')){
+    e.preventDefault();
+    if(!isAdmin()){$('s3-save-status').textContent='Akses ditolak. Silakan login sebagai admin.';return;}
+    const reloadButton=$('s3-reload');reloadButton.disabled=true;
+    $('s3-save-status').textContent='Memuat data Season 3 dari Firebase...';
+    try{
+      const snap=await db.ref('lalakuLeagueSeason3/matches').once('value');
+      season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;
+      renderSeason3QuickInput();renderAll();$('s3-save-status').textContent='Data Season 3 berhasil dimuat ulang.';
+    }catch(err){
+      $('s3-save-status').textContent='Gagal memuat data: '+(err.code||err.message)+'. Periksa koneksi dan Firebase Database Rules.';
+    }finally{reloadButton.disabled=false;}
+    return;
+  }
+  const save=e.target.closest('[data-s3-save]');if(!save)return;
+  e.preventDefault();
+  if(!isAdmin()||!auth.currentUser){$('s3-save-status').textContent='Akses ditolak: login dengan akun administrator resmi terlebih dahulu.';return;}
+  const id=save.dataset.s3Save,round=Number(save.dataset.s3Round||s3Round),week=Number(save.dataset.s3Week||s3Week);
+  const matchIndex=Number((id.match(/_match(\\d+)$/)||[])[1])-1;
+  const f=season3FixtureFor(round,week,matchIndex),row=$('s3-row-'+id);
+  const homeInput=row?.querySelector('[data-s3-home="'+id+'"]'),awayInput=row?.querySelector('[data-s3-away="'+id+'"]');
+  if(!f||!homeInput||!awayInput){$('s3-save-status').textContent='Pertandingan tidak ditemukan. Pilih ulang pekan pertandingan lalu coba lagi.';return;}
+  const hv=homeInput.value.trim(),av=awayInput.value.trim();
+  if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){
+    $('s3-save-status').textContent='Masukkan dua skor bulat 0 atau lebih untuk '+f.home+' vs '+f.away+'.';return;
+  }
+  const record={matchId:f.id,season:3,round:f.round,matchday:f.matchday,home:f.home,away:f.away,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
+  save.disabled=true;const originalLabel=save.textContent;save.textContent='Menyimpan...';
+  $('s3-save-status').textContent='Sedang menyimpan '+f.home+' vs '+f.away+' ke Firebase Production...';
+  try{
+    await db.ref('lalakuLeagueSeason3/matches/'+f.id).set(record);
+    season3Scores[f.id]=record;if(activeSeason===3)scores=season3Scores;
+    renderSeason3QuickInput();renderAll();
+    $('s3-save-status').textContent='BERHASIL DISIMPAN — '+f.home+' '+record.homeScore+'–'+record.awayScore+' '+f.away+'. Status pertandingan: SELESAI.';
+  }catch(err){
+    if(save.isConnected){save.disabled=false;save.textContent=originalLabel;}
+    $('s3-save-status').textContent='GAGAL MENYIMPAN — '+(err.code||err.message)+'. Skor belum dikonfirmasi tersimpan. Periksa login admin dan Firebase Database Rules Production.';
+    console.error('Gagal menyimpan skor Season 3:',err);
+  }
 });
 $('admin-season3-panel').addEventListener('change',e=>{if(e.target.id==='s3-week-select'){s3Week=Number(e.target.value);renderSeason3QuickInput();}});
 $('admin-score-panel').addEventListener('change',e=>{if(e.target.id==='admin-fixture-select'){adminFixtureIndex=Number(e.target.value);renderAdminFixtures();}});
@@ -2577,7 +2610,7 @@ window.addEventListener('resize',()=>{const r=notificationWrap.getBoundingClient
  document.addEventListener('click',e=>{if(!e.target.closest('.notification-wrap')){$('notificationPanel').classList.add('hidden');$('notificationButton').setAttribute('aria-expanded','false');}});
 renderAdminFixtures();
 if(scheduleIssues.length)console.error('Validasi jadwal Season 3:',scheduleIssues);else console.info('Validasi jadwal Season 3: 210 fixture kandang/tandang valid.');
-auth.onAuthStateChanged(user=>{const admin=isAdmin(user);renderMaintenanceGate();if(!admin&&maintenanceEnabled){$('admin-area').classList.add('hidden');$('home').classList.add('hidden');}else if(admin){$('home').classList.remove('hidden');$('admin-area').classList.add('hidden');}updateAdminSeasonPanels();if(admin){renderAdminFixtures();if(activeSeason===3){$('admin-save-status').textContent='Memuat data Season 3...';db.ref('lalakuLeagueSeason3/matches').once('value').then(snap=>{season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;if(isAdmin()&&activeSeason===3)renderSeason3QuickInput();$('s3-save-status').textContent='Data Season 3 siap. Pilih pertandingan, isi skor, lalu simpan pada barisnya.';}).catch(err=>{$('admin-save-status').textContent='Data Season 3 belum dapat dibaca: '+(err.code||err.message)+'. Periksa Firebase Rules.';});}}$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Firebase Production aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
+auth.onAuthStateChanged(user=>{const admin=isAdmin(user);renderMaintenanceGate();if(!admin){$('admin-area').classList.add('hidden');if(maintenanceEnabled)$('home').classList.add('hidden');else $('home').classList.remove('hidden');}else{$('home').classList.toggle('hidden',currentPage==='admin');$('admin-area').classList.toggle('hidden',currentPage!=='admin');}updateAdminSeasonPanels();if(admin){renderAdminFixtures();if(activeSeason===3){$('admin-save-status').textContent='Memuat data Season 3...';db.ref('lalakuLeagueSeason3/matches').once('value').then(snap=>{season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;if(isAdmin()&&activeSeason===3)renderSeason3QuickInput();$('s3-save-status').textContent='Data Season 3 siap. Pilih pertandingan, isi skor, lalu simpan pada barisnya.';}).catch(err=>{$('admin-save-status').textContent='Data Season 3 belum dapat dibaca: '+(err.code||err.message)+'. Periksa Firebase Rules.';});}}$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Firebase Production aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
 // Public read listener: visitor and admin see the same saved match records.
 db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{season2Scores=snap.val()||{};if(activeSeason===2){scores=season2Scores;updateSeasonHome(season2Scores);}renderAll();try{renderNotifications();}catch(notificationError){console.error('Gagal memperbarui notifikasi:',notificationError);}if(isAdmin()&&activeSeason===2)renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Firebase Production: '+(err.code||err.message);const dashboard=$('dashboard-live');if(dashboard&&activeSeason===2)dashboard.innerHTML='<div class="empty-state">Tidak dapat memuat Database Production. Periksa koneksi atau izin baca Firebase.</div>';});
 db.ref('lalakuLeagueSeason3/matches').on('value',snap=>{season3Scores=snap.val()||{};if(activeSeason===3){scores=season3Scores;renderAll();updateSeasonHome(season3Scores);if(isAdmin())renderSeason3QuickInput();}},err=>{console.error('Gagal membaca data Season 3:',err);});
