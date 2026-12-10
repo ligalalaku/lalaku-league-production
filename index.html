@@ -887,6 +887,8 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 const firebaseConfig={apiKey:"AIzaSyCDsdGEAJfMZXT940Xvc2ZbE5XgDNXiRFw",authDomain:"lalaku-league-production.firebaseapp.com",databaseURL:"https://lalaku-league-production-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"lalaku-league-production",storageBucket:"lalaku-league-production.firebasestorage.app",messagingSenderId:"968593060294",appId:"1:968593060294:web:4195d22e629f763b2fc2c7"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
+// Expose Firebase Auth explicitly for the separate Maintenance Mode script.
+window.lalakuFirebaseAuth=auth;
 const ADMIN_UID='z5ZL8K5Fb4bEfwzzHDMcHU7fkYF3';
 const season2Players=["Bang YAR","Ketua Sekte Gn. Santi","D. A. Mrp","Yudha","Tito","Waone","Radiansyah","Zebua","Manik","Okri","Nino","Fiqri"];
 const season3Players=["BangYAR","GENG_OSLO","Zular FC","BOGEL","Sooyaaa","Main Hoon Na","Babaneon","Tito fc","TryGoalMachine","Labi - Labi Darat","Jampidsus","One heart","Dah TUA SA","Spartan","Wayang Tot"];
@@ -1025,13 +1027,14 @@ $('admin-login').addEventListener('click',async()=>{
   const email=$('admin-email').value.trim(),password=$('admin-password').value;
   if(!email||!password){$('admin-auth-status').textContent='Masukkan email dan kata sandi akun Firebase Production.';return;}
   const button=$('admin-login');button.disabled=true;$('admin-auth-status').textContent='Sedang memverifikasi akun admin...';
-  try{const credential=await auth.signInWithEmailAndPassword(email,password);if(credential.user&&credential.user.uid===ADMIN_UID){$('admin-auth-status').textContent='Admin terverifikasi (UID sesuai). Firebase Production aktif.';}else{$('admin-auth-status').textContent='Login berhasil, tetapi UID bukan admin yang diizinkan. Hak input skor dinonaktifkan.';}}
+  try{const maintenanceAuth=window.lalakuFirebaseAuth;if(!maintenanceAuth)throw new Error('Firebase Authentication belum siap.');
+      const credential=await maintenanceAuth.signInWithEmailAndPassword(email,password);if(credential.user&&credential.user.uid===ADMIN_UID){$('admin-auth-status').textContent='Admin terverifikasi (UID sesuai). Firebase Production aktif.';}else{$('admin-auth-status').textContent='Login berhasil, tetapi UID bukan admin yang diizinkan. Hak input skor dinonaktifkan.';}}
   catch(err){$('admin-auth-status').textContent='Login gagal: '+(err.code||err.message)+'. Periksa akun Firebase Production.';}
   finally{button.disabled=false;}
 });
 $('admin-logout').addEventListener('click',async()=>{
   const button=$('admin-logout');button.disabled=true;$('admin-auth-status').textContent='Sedang keluar dari akun...';
-  try{await auth.signOut();$('admin-auth-status').textContent='Berhasil keluar. Mode pengunjung aktif.';$('admin-password').value='';}
+  try{await maintenanceAuth.signOut();$('admin-auth-status').textContent='Berhasil keluar. Mode pengunjung aktif.';$('admin-password').value='';}
   catch(err){$('admin-auth-status').textContent='Gagal keluar: '+(err.code||err.message);}
   finally{button.disabled=false;}
 });
@@ -1419,7 +1422,9 @@ window.setInterval(()=>{if(document.hidden)return;const track=document.querySele
     }catch(error){status.textContent='Login gagal. Periksa email dan kata sandi akun Production.';}
     finally{submit.disabled=false;document.getElementById('lalaku-maintenance-password').value='';}
   });
-  auth.onAuthStateChanged(user=>{
+  const maintenanceAuth=window.lalakuFirebaseAuth;
+  if(!maintenanceAuth){status.textContent='Firebase Authentication belum siap. Muat ulang halaman.';return;}
+  maintenanceAuth.onAuthStateChanged(user=>{
     if(user&&user.uid===ADMIN_UID)hideLock();
     else showLock();
   });
