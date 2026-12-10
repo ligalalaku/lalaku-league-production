@@ -3296,20 +3296,13 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 
 <style id="ll-profile-match-center-back-photo-lower">
-/* Apply to every Match Center reverse photo in the Season 3 player profile, not a single player's image. Keep frame and flip/fireworks layers untouched. */
-.ll-profile-page .ll-profile-poster .ll-profile-flip-back img.ll-profile-poster-img{
-  translate:0 4.5%!important;
+/* Season 3: use the BangYAR inner-frame clearance as the common reference for every reverse Match Center photo. Move only the image; keep the gold frame, front image, flip and fireworks unchanged. */
+.ll-profile-season3 .ll-profile-poster .ll-profile-flip-back img.ll-profile-poster-img{
+  display:block!important;
+  transform:translateY(4.5%)!important;
   transform-origin:center center!important;
 }
 </style>
 
-<style <style id="ll-geng-oslo-match-center-photo-position">
-/* GENG_OSLO only: move the reverse Match Center image down a small, measured amount; leave frame, front photo, flip and fireworks untouched. */
-.ll-profile-season3 .ll-profile-poster .ll-profile-flip-back img[alt*="GENG_OSLO"]{
-  position:relative!important;
-  top:2%!important;
-  translate:none!important;
-  transform-origin:center center!important;
-}
-</style>
+
 </body></html>
