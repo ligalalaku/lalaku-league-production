@@ -2392,17 +2392,19 @@ function renderSeason3QuickInput(){
  }).join('')+'</tbody></table>';
 }
 function updateAdminSeasonPanels(){
- const admin=isAdmin();
- $('admin-score-panel').classList.add('hidden');
- $('admin-season3-panel').classList.toggle('hidden',!admin||activeSeason!==3);
- if(admin&&activeSeason===3)renderSeason3QuickInput();
+ const admin=isAdmin(),supportsScoreInput=activeSeason===2||activeSeason===3;
+ $('admin-score-panel').classList.toggle('hidden',!admin||!supportsScoreInput);
+ $('admin-season3-panel').classList.add('hidden');
+ if(admin&&supportsScoreInput)renderAdminFixtures();
 }
 
 function renderAdminFixtures(){
+  const weekCount=activeSeason===3?15:11;
   const games=(adminRound===1?firstRound:secondRound)[adminMatchday-1]||[];
+  if(adminMatchday>weekCount)adminMatchday=1;
   if(adminFixtureIndex>=games.length)adminFixtureIndex=0;
-  $('admin-matchday-title').textContent=`${adminRound===1?'Putaran Pertama':'Putaran Kedua'} · Pekan ${adminMatchday}`;
-  $('admin-matchday-tabs').innerHTML=Array.from({length:11},(_,i)=>`<button type="button" class="matchday-tab ${adminMatchday===i+1?'active':''}" data-admin-day="${i+1}">Pekan ${i+1}</button>`).join('');
+  $('admin-matchday-title').textContent=`${activeSeason===3?'Season 3 · ':''}${adminRound===1?'Putaran Pertama':'Putaran Kedua'} · Pekan ${adminMatchday}`;
+  $('admin-matchday-tabs').innerHTML=Array.from({length:weekCount},(_,i)=>`<button type="button" class="matchday-tab ${adminMatchday===i+1?'active':''}" data-admin-day="${i+1}">Pekan ${i+1}</button>`).join('');
   const options=games.map(([h,a],i)=>`<option value="${i}" ${i===adminFixtureIndex?'selected':''}>Pertandingan ${i+1} — ${h} vs ${a}</option>`).join('');
   const [homeName,awayName]=games[adminFixtureIndex]||[];
   const f=fixtureFor(adminRound,adminMatchday,adminFixtureIndex);
@@ -2475,24 +2477,25 @@ $('admin-season3-panel').addEventListener('click',async e=>{
 
 $('admin-score-panel').addEventListener('change',e=>{if(e.target.id==='admin-fixture-select'){adminFixtureIndex=Number(e.target.value);renderAdminFixtures();}});
 $('admin-score-panel').addEventListener('click',async e=>{
-  if(activeSeason!==3)return;
+  if(activeSeason!==2&&activeSeason!==3)return;
   const roundButton=e.target.closest('[data-admin-round]');
-  if(roundButton){adminRound=Number(roundButton.dataset.adminRound);adminFixtureIndex=0;renderAdminFixtures();return;}
+  if(roundButton){e.preventDefault();e.stopPropagation();adminRound=Number(roundButton.dataset.adminRound);adminFixtureIndex=0;renderAdminFixtures();return;}
   const dayButton=e.target.closest('[data-admin-day]');
-  if(dayButton){adminMatchday=Number(dayButton.dataset.adminDay);adminFixtureIndex=0;renderAdminFixtures();return;}
+  if(dayButton){e.preventDefault();e.stopPropagation();adminMatchday=Number(dayButton.dataset.adminDay);adminFixtureIndex=0;renderAdminFixtures();return;}
   const saveButton=e.target.closest('[data-admin-save]');
   if(!saveButton)return;
+  e.preventDefault();e.stopPropagation();
   if(!isAdmin()){ $('admin-save-status').textContent='Ditolak: akun ini bukan UID admin yang diizinkan.';return; }
   const sourceButton=saveButton;
   const id=saveButton.dataset.adminSave,round=Number(sourceButton.dataset.round),day=Number(sourceButton.dataset.day),homeName=sourceButton.dataset.home,awayName=sourceButton.dataset.away;
   const hv=$(`admin-home-${id}`).value,av=$(`admin-away-${id}`).value;
   if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){$('admin-save-status').textContent=`Masukkan dua skor bulat 0 atau lebih untuk ${homeName} vs ${awayName}.`;return;}
-  const record={matchId:id,season:2,round,matchday:day,home:homeName,away:awayName,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
+  const record={matchId:id,season:activeSeason,round,matchday:day,home:homeName,away:awayName,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
   $('admin-save-status').textContent=`Menyimpan skor akhir ${homeName} vs ${awayName}...`;
-  try{await db.ref('lalakuLeagueSeason2/matches/'+id).set(record);scores[id]=record;season2Scores[id]=record;$('admin-save-status').textContent=`Skor akhir tersimpan: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}.`;renderAll();renderAdminFixtures();if(activeSeason===2)updateSeasonHome(season2Scores);}
+  try{await db.ref('lalakuLeagueSeason'+activeSeason+'/matches/'+id).set(record);scores[id]=record;if(activeSeason===2)season2Scores[id]=record;else season3Scores[id]=record;$('admin-save-status').textContent=`Skor akhir tersimpan: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}. Data Season ${activeSeason} berhasil diperbarui.`;renderAll();renderAdminFixtures();updateSeasonHome(scores);}
   catch(err){$('admin-save-status').textContent='Gagal menyimpan: '+(err.code||err.message)+'. Periksa Firebase Rules Production.';}
 });
-$('admin-reload').addEventListener('click',async()=>{if(!isAdmin()||activeSeason!==3)return;$('admin-save-status').textContent='Memuat ulang skor...';try{const snap=await db.ref('lalakuLeagueSeason2/matches').once('value');season2Scores=snap.val()||{};scores=season2Scores;renderAll();renderAdminFixtures();$('admin-save-status').textContent='Data skor berhasil dimuat ulang.';}catch(e){$('admin-save-status').textContent='Gagal memuat: '+(e.code||e.message);}});
+$('admin-reload').addEventListener('click',async()=>{if(!isAdmin()||(activeSeason!==2&&activeSeason!==3))return;$('admin-save-status').textContent='Memuat ulang skor Season '+activeSeason+'...';try{const snap=await db.ref('lalakuLeagueSeason'+activeSeason+'/matches').once('value');if(activeSeason===2)season2Scores=snap.val()||{};else season3Scores=snap.val()||{};scores=activeSeason===2?season2Scores:season3Scores;renderAll();renderAdminFixtures();$('admin-save-status').textContent='Data skor Season '+activeSeason+' berhasil dimuat ulang.';}catch(e){$('admin-save-status').textContent='Gagal memuat: '+(e.code||e.message);}});
 function renderAll(){if(currentPage==='dashboard')renderDashboard();else if(currentPage!=='home')refreshCurrentPage();}
 document.addEventListener('click',e=>{
  const v=e.target.closest('[data-s3-public-view]');if(v){s3PublicView=v.dataset.s3PublicView;s3PublicQuery='';s3PublicTargetId='';refreshCurrentPage();return;}
