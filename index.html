@@ -1554,6 +1554,28 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
  .ll-match-center .ll-mc-fixed-frame{border-radius:11px!important}
 }
 </style>
+
+<style id="ll-match-center-fixed-live-indicator">
+.ll-match-center .ll-mc-live-fixed{
+ position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:7px;
+ width:max-content;min-width:62px;margin:9px auto 2px;padding:4px 11px;
+ border:1px solid rgba(255,72,82,.62);border-radius:999px;color:#ff626b;
+ background:rgba(72,8,18,.48);font-size:.66rem;line-height:1.2;font-weight:900;
+ letter-spacing:.18em;text-shadow:0 0 9px rgba(255,55,70,.75);
+ box-shadow:0 0 12px rgba(255,35,55,.17),inset 0 0 9px rgba(255,35,55,.10);
+ pointer-events:none;
+}
+.ll-match-center .ll-mc-live-dot{
+ width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#ff3548;
+ box-shadow:0 0 5px #ff3548,0 0 11px rgba(255,53,72,.9);
+ animation:llMcLivePulse 1.15s ease-in-out infinite;
+}
+@keyframes llMcLivePulse{
+ 0%,100%{opacity:1;box-shadow:0 0 5px #ff3548,0 0 11px rgba(255,53,72,.9)}
+ 50%{opacity:.38;box-shadow:0 0 2px #ff3548,0 0 4px rgba(255,53,72,.45)}
+}
+@media(prefers-reduced-motion:reduce){.ll-match-center .ll-mc-live-dot{animation:none}}
+</style>
 </head>
 <body>
 
@@ -1761,10 +1783,10 @@ function renderMatchCenter(){
   const stateClass=isLive?'live':isPlayed?'played':'upcoming';
   const score=isPlayed||isLive&&Number.isFinite(Number(record.homeScore))&&Number.isFinite(Number(record.awayScore))?Number(record.homeScore)+' – '+Number(record.awayScore):'VS';
   const phase=(f.round===1?'PUTARAN PERTAMA':'PUTARAN KEDUA')+' · PEKAN '+f.matchday+' · LAGA '+(f.index+1);
-  return '<article class="ll-mc-gallery-card ll-mc-match-slide" data-mc-slide="'+index+'" data-phase="'+esc(phase)+'"><div class="ll-mc-feature-top"><span class="ll-mc-kicker">MATCH CENTER · LAGA '+(index+1)+' / '+selected.length+'</span><span class="ll-mc-state '+stateClass+'">'+state+'</span></div><div class="ll-mc-teams"><div class="ll-mc-team">'+photo(f.home)+'<strong>'+esc(f.home)+'</strong><small>KANDANG</small></div><div class="ll-mc-score">'+score+'</div><div class="ll-mc-team">'+photo(f.away)+'<strong>'+esc(f.away)+'</strong><small>TANDANG</small></div></div></article>';
+  return '<article class="ll-mc-gallery-card ll-mc-match-slide" data-mc-slide="'+index+'" data-phase="'+esc(phase)+'"><div class="ll-mc-feature-top"><span class="ll-mc-state '+stateClass+'">'+state+'</span></div><div class="ll-mc-teams"><div class="ll-mc-team">'+photo(f.home)+'<strong>'+esc(f.home)+'</strong><small>KANDANG</small></div><div class="ll-mc-score">'+score+'</div><div class="ll-mc-team">'+photo(f.away)+'<strong>'+esc(f.away)+'</strong><small>TANDANG</small></div></div></article>';
  }).join('');
  const firstCard=selected.length>1?cards.slice(0,cards.indexOf('</article>')+10).replace('data-mc-slide="0"','data-mc-slide="loop-clone"').replace('LAGA 1 / '+selected.length,'LAGA 1 / '+selected.length):'';
- panel.innerHTML='<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">LALAKU LEAGUE · MATCH CENTER</span><strong>Jadwal & Pertandingan</strong></div><small>Geser untuk melihat laga lainnya</small></div><div class="ll-mc-fixed-frame"><div class="ll-mc-gallery-track" role="region" aria-label="Carousel pertandingan. Geser untuk melihat laga berikutnya" tabindex="0">'+cards+firstCard+'</div></div><div class="ll-mc-phase-indicator" aria-live="polite"></div><div class="ll-mc-carousel-caption">Berubah otomatis setiap 6 detik · geser manual untuk memilih laga</div>';
+ panel.innerHTML='<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">LALAKU LEAGUE · MATCH CENTER</span><strong>Jadwal & Pertandingan</strong></div><small>Geser untuk melihat laga lainnya</small></div><div class="ll-mc-fixed-frame"><div class="ll-mc-live-fixed" aria-label="Match Center LIVE"><span class="ll-mc-live-dot"></span><span>LIVE</span></div><div class="ll-mc-gallery-track" role="region" aria-label="Carousel pertandingan. Geser untuk melihat laga berikutnya" tabindex="0">'+cards+firstCard+'</div></div><div class="ll-mc-phase-indicator" aria-live="polite"></div><div class="ll-mc-carousel-caption">Berubah otomatis setiap 6 detik · geser manual untuk memilih laga</div>';
  const track=panel.querySelector('.ll-mc-gallery-track');
  const phaseIndicator=panel.querySelector('.ll-mc-phase-indicator');
  const updatePhase=()=>{
