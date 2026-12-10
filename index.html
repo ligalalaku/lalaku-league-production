@@ -2464,7 +2464,7 @@ $('admin-season3-panel').addEventListener('click',async e=>{
   e.preventDefault();
   if(!isAdmin()||!auth.currentUser){$('s3-save-status').textContent='Akses ditolak: login dengan akun administrator resmi terlebih dahulu.';return;}
   const id=save.dataset.s3Save,round=Number(save.dataset.s3Round||s3Round),week=Number(save.dataset.s3Week||s3Week);
-  const matchIndex=Number((id.match(/_match(\\d+)$/)||[])[1])-1;
+  const matchIndex=Number((id.match(/_match(\d+)$/)||[])[1])-1;
   const f=season3FixtureFor(round,week,matchIndex),row=$('s3-row-'+id);
   const homeInput=row?.querySelector('[data-s3-home="'+id+'"]'),awayInput=row?.querySelector('[data-s3-away="'+id+'"]');
   if(!f||!homeInput||!awayInput){$('s3-save-status').textContent='Pertandingan tidak ditemukan. Pilih ulang pekan pertandingan lalu coba lagi.';return;}
