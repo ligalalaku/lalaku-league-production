@@ -1576,6 +1576,27 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 @media(prefers-reduced-motion:reduce){.ll-match-center .ll-mc-live-dot{animation:none}}
 </style>
+
+<style id="ll-match-center-phase-inside-frame">
+.ll-match-center .ll-mc-phase-indicator{
+ position:relative!important;
+ z-index:2!important;
+ width:100%!important;
+ min-height:27px!important;
+ box-sizing:border-box!important;
+ margin:0!important;
+ padding:5px 8px 9px!important;
+ text-align:center!important;
+ color:#f0d58a!important;
+ font-size:.65rem!important;
+ font-weight:800!important;
+ letter-spacing:.09em!important;
+ text-transform:uppercase!important;
+ background:rgba(3,12,25,.24)!important;
+ border-top:1px solid rgba(190,157,91,.38)!important;
+}
+.ll-match-center .ll-mc-carousel-caption{display:none!important}
+</style>
 </head>
 <body>
 
@@ -1643,8 +1664,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
         <section class="ll-upcoming ll-match-center">
           <div class="ll-section-heading"><div><span class="ll-eyebrow">LALAKU LEAGUE · MATCH CENTER</span><h2>Match Center</h2><p>Pertandingan terdekat dan perkembangan kompetisi.</p></div><span class="ll-status-pill" id="ll-match-status">PERSIAPAN</span></div>
           <div class="ll-empty-match ll-match-empty-reference"><div class="ll-calendar-icon">▦</div><div><strong id="ll-match-empty-title">Belum ada pertandingan diterbitkan</strong><p id="ll-match-empty-description">Season 3 belum dimulai. Pertandingan pertama akan ditampilkan di sini lengkap dengan pemain, jadwal, dan batas waktu kesiapan setelah diterbitkan admin.</p></div></div>
-          <div class="ll-readiness-flow"><div><b>01</b><span><strong>Admin menerbitkan laga</strong><small>Pemain dan jadwal diumumkan</small></span></div><i>→</i><div><b>02</b><span><strong>Waktu kesiapan 2 hari</strong><small>Kedua pemain mengonfirmasi kesiapan</small></span></div><i>→</i><div><b>03</b><span><strong>Laga berikutnya</strong><small>Jadwal lawan selanjutnya diterbitkan</small></span></div></div>
-          <button class="ll-primary-btn ll-match-cta" type="button" data-page="matches">Lihat Jadwal Pertandingan <span>→</span></button>
+
         </section>
       </div>
       <section class="ll-season-section ll-legends-section">
@@ -1786,7 +1806,7 @@ function renderMatchCenter(){
   return '<article class="ll-mc-gallery-card ll-mc-match-slide" data-mc-slide="'+index+'" data-phase="'+esc(phase)+'"><div class="ll-mc-feature-top"><span class="ll-mc-state '+stateClass+'">'+state+'</span></div><div class="ll-mc-teams"><div class="ll-mc-team">'+photo(f.home)+'<strong>'+esc(f.home)+'</strong><small>KANDANG</small></div><div class="ll-mc-score">'+score+'</div><div class="ll-mc-team">'+photo(f.away)+'<strong>'+esc(f.away)+'</strong><small>TANDANG</small></div></div></article>';
  }).join('');
  const firstCard=selected.length>1?cards.slice(0,cards.indexOf('</article>')+10).replace('data-mc-slide="0"','data-mc-slide="loop-clone"').replace('LAGA 1 / '+selected.length,'LAGA 1 / '+selected.length):'';
- panel.innerHTML='<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">LALAKU LEAGUE · MATCH CENTER</span><strong>Jadwal & Pertandingan</strong></div><small>Geser untuk melihat laga lainnya</small></div><div class="ll-mc-fixed-frame"><div class="ll-mc-live-fixed" aria-label="Match Center LIVE"><span class="ll-mc-live-dot"></span><span>LIVE</span></div><div class="ll-mc-gallery-track" role="region" aria-label="Carousel pertandingan. Geser untuk melihat laga berikutnya" tabindex="0">'+cards+firstCard+'</div></div><div class="ll-mc-phase-indicator" aria-live="polite"></div><div class="ll-mc-carousel-caption">Berubah otomatis setiap 6 detik · geser manual untuk memilih laga</div>';
+ panel.innerHTML='<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">LALAKU LEAGUE · MATCH CENTER</span><strong>Jadwal & Pertandingan</strong></div><small>Geser untuk melihat laga lainnya</small></div><div class="ll-mc-fixed-frame"><div class="ll-mc-live-fixed" aria-label="Match Center LIVE"><span class="ll-mc-live-dot"></span><span>LIVE</span></div><div class="ll-mc-gallery-track" role="region" aria-label="Carousel pertandingan. Geser untuk melihat laga berikutnya" tabindex="0">'+cards+firstCard+'</div><div class="ll-mc-phase-indicator" aria-live="polite"></div></div>';
  const track=panel.querySelector('.ll-mc-gallery-track');
  const phaseIndicator=panel.querySelector('.ll-mc-phase-indicator');
  const updatePhase=()=>{
