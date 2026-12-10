@@ -112,22 +112,6 @@
 @media(min-width:768px){#winner-intro .winner-intro-content{width:min(560px,calc(100vw - 64px))!important}}
 
 
-/* Production maintenance lock with Firebase admin-only entry */
-#lalaku-maintenance-lock{position:fixed;inset:0;z-index:2147483647;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;align-content:center;justify-items:center;gap:12px;overflow:auto;padding:18px;background:radial-gradient(ellipse at 50% 0%,#123b60 0%,#06101d 62%,#02060c 100%);overscroll-behavior:contain}
-#lalaku-maintenance-lock img{display:block;width:min(100%,1100px);height:auto;max-height:calc(100dvh - 36px);object-fit:contain;border-radius:18px;box-shadow:0 18px 70px #000b}
-#lalaku-maintenance-lock:after{content:"";position:fixed;inset:0;pointer-events:none;border:2px solid #e7bb50;opacity:.22}
-body.lalaku-maintenance-active{overflow:hidden!important}
-#lalaku-admin-access{position:fixed;right:18px;bottom:82px;z-index:2147483647;border:2px solid #ffe49a;border-radius:999px;padding:13px 22px;min-height:48px;background:linear-gradient(135deg,#f5d778,#bd8427);color:#101827;font-size:13px;font-weight:950;letter-spacing:.1em;opacity:1;box-shadow:0 5px 22px #000b,0 0 16px #e8bd5577}
-#lalaku-admin-access:active{transform:scale(.97)}
-.lalaku-admin-form{display:none;width:min(92vw,390px);padding:20px;border:1px solid #d6ad55;border-radius:18px;background:linear-gradient(145deg,#102943,#050d19);box-shadow:0 18px 60px #000c}
-.lalaku-admin-form.show{display:grid;gap:11px}
-.lalaku-admin-title{color:#ffe49a;font-weight:900;letter-spacing:.1em;text-align:center}
-.lalaku-admin-form input{width:100%;min-height:46px;border:1px solid #526985;border-radius:10px;padding:10px 12px;background:#071426;color:#fff;font:inherit}
-.lalaku-admin-form button{min-height:43px;border:1px solid #d8ad4b;border-radius:10px;background:linear-gradient(135deg,#f5d778,#bd8427);color:#111827;font-weight:900}
-.lalaku-admin-form button#lalaku-maintenance-cancel{background:#14263a;color:#e7edf6;border-color:#526985}
-#lalaku-maintenance-status{min-height:18px;margin:0;color:#ffe49a;font-size:12px;text-align:center}
-
-
 /* Lalaku League refreshed visual system */
 :root{--bg:#0b0e13;--panel:#171c24;--gold:#d7b66a;--gold2:#f0d99c;--line:#343d49;--muted:#b7c0cc;--white:#f4f3ef;--ink:#11151b}
 body{background:#0b0e13;color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.005em}
@@ -1721,20 +1705,6 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 </head>
 <body>
 
-<div id="lalaku-maintenance-lock" role="dialog" aria-modal="true" aria-label="Website sedang dalam pemeliharaan">
-  <img src="./maintenance-screen.svg" alt="Website Lalaku League sedang dalam pemeliharaan. Kami akan kembali online segera.">
-  <button id="lalaku-admin-access" type="button" aria-label="Akses admin">AKSES ADMIN</button>
-  <form id="lalaku-admin-form" class="lalaku-admin-form" autocomplete="on">
-    <div class="lalaku-admin-title">AKSES ADMIN PRODUCTION</div>
-    <input id="lalaku-maintenance-email" type="email" autocomplete="username" placeholder="Email admin" required>
-    <input id="lalaku-maintenance-password" type="password" autocomplete="current-password" placeholder="Kata sandi admin" required>
-    <button id="lalaku-maintenance-submit" type="submit">MASUK KE WEBSITE</button>
-    <button id="lalaku-maintenance-cancel" type="button">BATAL</button>
-    <p id="lalaku-maintenance-status" role="status" aria-live="polite"></p>
-  </form>
-</div>
-
-
 <div class="site-bg"></div>
 <div class="wrap">
   <header class="header ll-header ll-reference-header">
@@ -1854,8 +1824,6 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 const firebaseConfig={apiKey:"AIzaSyCDsdGEAJfMZXT940Xvc2ZbE5XgDNXiRFw",authDomain:"lalaku-league-production.firebaseapp.com",databaseURL:"https://lalaku-league-production-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"lalaku-league-production",storageBucket:"lalaku-league-production.firebasestorage.app",messagingSenderId:"968593060294",appId:"1:968593060294:web:4195d22e629f763b2fc2c7"};
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth(),db=firebase.database();
-// Expose Firebase Auth explicitly for the separate Maintenance Mode script.
-window.lalakuFirebaseAuth=auth;
 const ADMIN_UID='z5ZL8K5Fb4bEfwzzHDMcHU7fkYF3';
 const season2Players=["Bang YAR","Ketua Sekte Gn. Santi","D. A. Mrp","Yudha","Tito","Waone","Radiansyah","Zebua","Manik","Okri","Nino","Fiqri"];
 const season3Players=["BangYAR","GENG_OSLO","Zular FC","BOGEL","Sooyaaa","Main Hoon Na","Babaneon","Tito fc","TryGoalMachine","Labi - Labi Darat","Jampidsus","One heart","Dah TUA SA","Spartan","Wayang Tot"];
@@ -1909,8 +1877,25 @@ function renderMatchCenter(){
   return;
  }
  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const matchCenterPhotos={
+  'BangYAR':'assets/match-center/foto-center-bangyar.webp',
+  'GENG_OSLO':'assets/match-center/foto-center-gengolso.webp',
+  'Zular FC':'assets/match-center/foto-center-zular.webp',
+  'BOGEL':'assets/match-center/foto-center-bogel.webp',
+  'Sooyaaa':'assets/match-center/foto-center-sooyaa.webp',
+  'Main Hoon Na':'assets/match-center/foto-center-mainhoon.webp',
+  'Babaneon':'assets/match-center/foto-center-babaneon.webp',
+  'Tito fc':'assets/match-center/foto-center-tito.webp',
+  'TryGoalMachine':'assets/match-center/foto-center-trygol.webp',
+  'Labi - Labi Darat':'assets/match-center/foto-center-labilabi.webp',
+  'Jampidsus':'assets/match-center/foto-center-jampidsus.webp',
+  'One heart':'assets/match-center/foto-center-oneheart.webp',
+  'Dah TUA SA':'assets/match-center/foto-center-dahtuasa.webp',
+  'Spartan':'assets/match-center/foto-center-spartan.webp',
+  'Wayang Tot':'assets/match-center/foto-center-wayangtot.webp'
+ };
  const photo=name=>{
-  const src=playerImageFile(name);
+  const src=matchCenterPhotos[name]||'';
   const portrait=src
    ? '<img src="'+esc(src)+'" alt="Foto '+esc(name)+'" loading="lazy" onerror="this.remove()">'
    : '<span class="ll-mc-team-mark">'+esc(name.slice(0,2).toUpperCase())+'</span>';
@@ -2433,97 +2418,6 @@ showDashboard();
 window.setInterval(()=>{if(document.hidden)return;const track=document.querySelector('.ll-mc-gallery-track');if(!track)return;const cards=track.querySelectorAll('.ll-mc-gallery-card');if(cards.length<2)return;const next=Math.round(track.scrollLeft/(cards[0].offsetWidth+10))+1;track.scrollTo({left:cards[next%cards.length].offsetLeft-track.offsetLeft,behavior:'smooth'});},6000);
 </script>
 
-
-
-<script>
-/* PRODUCTION MAINTENANCE MODE: visitors stay locked; only the existing authorized Production UID can enter. */
-(function(){
-  const MAINTENANCE_MODE=false;
-  if(!MAINTENANCE_MODE){
-    const inactiveLock=document.getElementById('lalaku-maintenance-lock');
-    if(inactiveLock)inactiveLock.style.display='none';
-    document.body.classList.remove('lalaku-maintenance-active');
-    document.documentElement.style.overflow='';
-    return;
-  }
-  const lock=document.getElementById('lalaku-maintenance-lock');
-  const form=document.getElementById('lalaku-admin-form');
-  const access=document.getElementById('lalaku-admin-access');
-  const status=document.getElementById('lalaku-maintenance-status');
-  const submit=document.getElementById('lalaku-maintenance-submit');
-  const hideLock=()=>{lock.style.display='none';document.body.classList.remove('lalaku-maintenance-active');document.documentElement.style.overflow='';};
-  const showLock=()=>{lock.style.display='grid';document.body.classList.add('lalaku-maintenance-active');document.documentElement.style.overflow='hidden';};
-  document.body.classList.add('lalaku-maintenance-active');
-  document.documentElement.style.overflow='hidden';
-  access.addEventListener('click',()=>{form.classList.toggle('show');status.textContent='';if(form.classList.contains('show'))document.getElementById('lalaku-maintenance-email').focus();});
-  document.getElementById('lalaku-maintenance-cancel').addEventListener('click',()=>{form.classList.remove('show');form.reset();status.textContent='';});
-  form.addEventListener('submit',async event=>{
-    event.preventDefault();
-    const email=document.getElementById('lalaku-maintenance-email').value.trim();
-    const password=document.getElementById('lalaku-maintenance-password').value;
-    if(!email||!password){status.textContent='Masukkan email dan kata sandi admin.';return;}
-    const maintenanceAuth=window.lalakuFirebaseAuth;
-    if(!maintenanceAuth){status.textContent='Firebase Authentication belum siap. Muat ulang halaman.';return;}
-    if(!navigator.onLine){status.textContent='Perangkat sedang offline. Periksa koneksi internet lalu coba lagi.';return;}
-    submit.disabled=true;status.textContent='Menghubungkan ke Firebase Production...';
-    let timeoutId=null;
-    try{
-      const timeout=new Promise((_,reject)=>{
-        timeoutId=window.setTimeout(()=>{
-          const error=new Error('Firebase tidak merespons dalam 15 detik. Periksa koneksi internet dan Authorized Domains Firebase.');
-          error.code='auth/request-timeout';
-          reject(error);
-        },15000);
-      });
-      const credential=await Promise.race([
-        maintenanceAuth.signInWithEmailAndPassword(email,password),
-        timeout
-      ]);
-      if(credential.user&&credential.user.uid===ADMIN_UID){
-        status.textContent='Admin Production terverifikasi. Membuka website...';
-        hideLock();
-      }else{
-        await maintenanceAuth.signOut();
-        status.textContent='Akun berhasil masuk, tetapi bukan UID admin Production yang diizinkan.';
-      }
-    }catch(error){
-      const code=error&&error.code?error.code:'auth/unknown-error';
-      const messages={
-        'auth/invalid-email':'Format email tidak valid.',
-        'auth/user-disabled':'Akun admin dinonaktifkan di Firebase.',
-        'auth/user-not-found':'Akun tidak ditemukan di Firebase Production.',
-        'auth/wrong-password':'Kata sandi tidak sesuai.',
-        'auth/invalid-credential':'Email atau kata sandi tidak sesuai.',
-        'auth/too-many-requests':'Terlalu banyak percobaan. Tunggu sebentar sebelum mencoba lagi.',
-        'auth/network-request-failed':'Koneksi ke Firebase gagal. Periksa internet atau coba jaringan lain.',
-        'auth/unauthorized-domain':'Domain website belum diizinkan di Firebase Authentication.',
-        'auth/request-timeout':'Firebase tidak merespons dalam 15 detik. Periksa koneksi internet dan Authorized Domains Firebase.'
-      };
-      const message=messages[code]||(error&&error.message?error.message:'Terjadi kesalahan saat menghubungi Firebase.');
-      console.error('[LALAKU PRODUCTION LOGIN]',code,message);
-      status.textContent='Login belum berhasil ('+code+'). '+message;
-    }finally{
-      if(timeoutId!==null)window.clearTimeout(timeoutId);
-      submit.disabled=false;
-      document.getElementById('lalaku-maintenance-password').value='';
-    }
-  });
-  const maintenanceAuth=window.lalakuFirebaseAuth;
-  if(!maintenanceAuth){status.textContent='Firebase Authentication belum siap. Muat ulang halaman.';return;}
-  maintenanceAuth.onAuthStateChanged(user=>{
-    if(user&&user.uid===ADMIN_UID){
-      status.textContent='Sesi admin Production terverifikasi.';
-      hideLock();
-    }else{
-      showLock();
-    }
-  },error=>{
-    console.error('[LALAKU MAINTENANCE AUTH STATE]',error);
-    status.textContent='Status sesi Firebase gagal diperiksa. Coba muat ulang halaman.';
-    showLock();
-  });
-})();
-</script>
 
 
 <style id="ll-standings-layout-refine">
