@@ -2475,7 +2475,19 @@ $('admin-score-panel').addEventListener('click',async e=>{
   catch(err){$('admin-save-status').textContent='Gagal menyimpan: '+(err.code||err.message)+'. Periksa Firebase Rules Production.';}
 });
 $('admin-reload').addEventListener('click',async()=>{if(!isAdmin()||(activeSeason!==2&&activeSeason!==3))return;$('admin-save-status').textContent='Memuat ulang skor Season '+activeSeason+'...';try{const snap=await db.ref('lalakuLeagueSeason'+activeSeason+'/matches').once('value');if(activeSeason===2)season2Scores=snap.val()||{};else season3Scores=snap.val()||{};scores=activeSeason===2?season2Scores:season3Scores;renderAll();renderAdminFixtures();$('admin-save-status').textContent='Data skor Season '+activeSeason+' berhasil dimuat ulang.';}catch(e){$('admin-save-status').textContent='Gagal memuat: '+(e.code||e.message);}});
-function renderAll(){if(currentPage==='dashboard')renderDashboard();else if(currentPage!=='home')refreshCurrentPage();}
+function renderAll(){
+ // Jangan arahkan halaman admin ke openPage('admin'): admin adalah area tersendiri,
+ // bukan halaman publik. Sebelumnya refreshCurrentPage() menampilkan "Halaman tidak ditemukan"
+ // setiap kali Firebase memancarkan perubahan setelah skor disimpan.
+ if(currentPage==='admin'){
+  if(!isAdmin())return;
+  if(activeSeason===3)renderSeason3QuickInput();
+  else if(activeSeason===2)renderAdminFixtures();
+  return;
+ }
+ if(currentPage==='dashboard')renderDashboard();
+ else if(currentPage!=='home')refreshCurrentPage();
+}
 document.addEventListener('click',e=>{
  const v=e.target.closest('[data-s3-public-view]');if(v){s3PublicView=v.dataset.s3PublicView;s3PublicQuery='';s3PublicTargetId='';refreshCurrentPage();return;}
  const pick=e.target.closest('[data-s3-pick-fixture]');if(pick){s3PublicRound=Number(pick.dataset.s3Round);s3PublicWeek=Number(pick.dataset.s3Week);s3PublicView='all';s3PublicTargetId=pick.dataset.s3PickFixture;s3PublicQuery='';refreshCurrentPage();requestAnimationFrame(()=>{const target=document.getElementById('s3-fixture-'+s3PublicTargetId);if(target){target.scrollIntoView({behavior:'smooth',block:'center'});}});return;}
