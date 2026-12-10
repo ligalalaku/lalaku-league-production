@@ -2012,7 +2012,7 @@ window.setInterval(()=>{if(document.hidden)return;const track=document.querySele
 <script>
 /* PRODUCTION MAINTENANCE MODE: visitors stay locked; only the existing authorized Production UID can enter. */
 (function(){
-  const MAINTENANCE_MODE=false;
+  const MAINTENANCE_MODE=true;
   if(!MAINTENANCE_MODE){
     const inactiveLock=document.getElementById('lalaku-maintenance-lock');
     if(inactiveLock)inactiveLock.style.display='none';
