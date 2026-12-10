@@ -1308,6 +1308,41 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 </style>
 
+
+<style id="ll-profile-align-parent-fix">
+/* Perbaikan pada pembungkus sebenarnya: #detail mewarisi padding page-panel. */
+#detail:has(.ll-profile-page){
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+#detail:has(.ll-profile-page)>.ll-profile-page{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+.ll-profile-overview,
+.ll-profile-history-panel{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+}
+@media(max-width:760px){
+  #detail:has(.ll-profile-page)>.ll-profile-page{
+    padding:8px!important;
+    margin:0!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
