@@ -2388,7 +2388,7 @@ function renderSeason3QuickInput(){
  $('s3-week-progress').textContent=savedCount+' / '+games.length+' selesai';
  $('s3-quick-fixtures').innerHTML='<table class="ll-s3-score-table"><thead><tr><th>No</th><th>Pertandingan</th><th>Skor</th><th>Status / Aksi</th></tr></thead><tbody>'+games.map(([homeName,awayName],i)=>{
    const f=season3FixtureFor(s3Round,s3Week,i),record=season3Scores[f.id],saved=isValidSeason3SavedScore(record,f),hs=saved?record.homeScore:'',as=saved?record.awayScore:'';
-   return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(saved?'saved':'')+'">'+(saved?'SELESAI':'BELUM DIMAINKAN')+'</span><button type="button" class="btn ll-s3-save-one" data-s3-save="'+f.id+'" data-s3-round="'+s3Round+'" data-s3-week="'+s3Week+'">'+(saved?'Perbarui Skor':'Simpan')+'</button></td></tr>';
+   return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(saved?'saved':'')+'">'+(saved?'SELESAI':'BELUM DIMAINKAN')+'</span><button type="button" class="btn ll-s3-save-one" data-s3-save="'+f.id+'" data-s3-fixture-round="'+s3Round+'" data-s3-fixture-week="'+s3Week+'">'+(saved?'Perbarui Skor':'Simpan')+'</button></td></tr>';
  }).join('')+'</tbody></table>';
 }
 function updateAdminSeasonPanels(){
@@ -2463,7 +2463,7 @@ $('admin-season3-panel').addEventListener('click',async e=>{
   const save=e.target.closest('[data-s3-save]');if(!save)return;
   e.preventDefault();
   if(!isAdmin()||!auth.currentUser){$('s3-save-status').textContent='Akses ditolak: login dengan akun administrator resmi terlebih dahulu.';return;}
-  const id=save.dataset.s3Save,round=Number(save.dataset.s3Round||s3Round),week=Number(save.dataset.s3Week||s3Week);
+  const id=save.dataset.s3Save,round=Number(save.dataset.s3FixtureRound||s3Round),week=Number(save.dataset.s3FixtureWeek||s3Week);
   const matchIndex=Number((id.match(/_match(\d+)$/)||[])[1])-1;
   const f=season3FixtureFor(round,week,matchIndex),row=$('s3-row-'+id);
   const homeInput=row?.querySelector('[data-s3-home="'+id+'"]'),awayInput=row?.querySelector('[data-s3-away="'+id+'"]');
