@@ -2443,7 +2443,7 @@ $('admin-season3-panel').addEventListener('click',async e=>{
  const save=e.target.closest('[data-s3-save]');
  if(!save)return;
  e.preventDefault();if(!isAdmin()){$('s3-save-status').textContent='Ditolak: akun ini bukan UID admin.';return;}
- const id=save.dataset.s3Save,f=season3FixtureFor(s3Round,s3Week,(season3Round=s3Round, (s3Round===1?season3FirstRound:season3SecondRound)[s3Week-1].findIndex(pair=>season3MatchId(s3Round,s3Week,(s3Round===1?season3FirstRound:season3SecondRound)[s3Week-1].indexOf(pair))===id)));
+ const id=save.dataset.s3Save,matchIndex=Number((id.match(/_match(\\d+)$/)||[])[1])-1,f=season3FixtureFor(s3Round,s3Week,matchIndex);
  const row=$('s3-row-'+id),homeInput=row?.querySelector('[data-s3-home="'+id+'"]'),awayInput=row?.querySelector('[data-s3-away="'+id+'"]');
  if(!f||!homeInput||!awayInput){$('s3-save-status').textContent='Pertandingan tidak ditemukan. Muat ulang data.';return;}
  const hv=homeInput.value.trim(),av=awayInput.value.trim();
