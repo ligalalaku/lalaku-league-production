@@ -1702,6 +1702,44 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 </style>
 
+
+<style id="ll-match-center-clean-portrait">
+/* Match Center: portrait tanpa bingkai, sedikit lebih besar; elemen lain tetap. */
+.ll-match-center .ll-mc-match-slide .ll-mc-team-portrait{
+  width:clamp(104px,10vw,124px)!important;
+  height:clamp(116px,11vw,138px)!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:9px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.ll-match-center .ll-mc-match-slide .ll-mc-team-portrait img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+  object-fit:cover!important;
+  object-position:center top!important;
+}
+@media(max-width:760px){
+  .ll-match-center .ll-mc-match-slide .ll-mc-team-portrait{
+    width:clamp(90px,26vw,112px)!important;
+    height:clamp(102px,29vw,126px)!important;
+  }
+}
+@media(max-width:370px){
+  .ll-match-center .ll-mc-match-slide .ll-mc-team-portrait{
+    width:86px!important;
+    height:96px!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
