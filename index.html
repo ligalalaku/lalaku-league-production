@@ -901,6 +901,67 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 </style>
 
+
+<style id="ll-season3-form-height-final">
+/* Season 3: panel 5 pertandingan terakhir dibuat setinggi panel GM/GK/SG,
+   bukan memanjang ke bawah. Berlaku hanya pada profil Season 3. */
+.ll-profile-bottom-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:8px!important;
+}
+.ll-profile-bottom-grid>.ll-profile-stats-secondary,
+.ll-profile-bottom-grid>.ll-profile-form{
+  height:100%!important;
+  min-height:0!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+}
+.ll-profile-bottom-grid .ll-profile-form{
+  display:grid!important;
+  grid-template-rows:auto 1fr!important;
+  align-content:stretch!important;
+  justify-items:stretch!important;
+  align-items:center!important;
+  gap:6px!important;
+  padding:8px 9px!important;
+  overflow:hidden!important;
+}
+.ll-profile-bottom-grid .ll-profile-form>div:first-child{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.ll-profile-bottom-grid .ll-profile-form b{font-size:clamp(.54rem,1.3vw,.7rem)!important;line-height:1.2!important}
+.ll-profile-bottom-grid .ll-profile-form small{margin:0!important;font-size:.55rem!important;white-space:nowrap!important}
+.ll-profile-bottom-grid .ll-profile-form-chips{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:center!important;
+  justify-items:stretch!important;
+  gap:4px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+.ll-profile-bottom-grid .ll-profile-form-chips .form-chip{
+  width:100%!important;
+  height:clamp(20px,3vw,27px)!important;
+  min-width:0!important;
+  flex:none!important;
+  border-radius:6px!important;
+}
+@media(max-width:520px){
+  .ll-profile-bottom-grid{grid-template-columns:minmax(0,1fr)!important}
+  .ll-profile-bottom-grid .ll-profile-form{min-height:64px!important}
+  .ll-profile-bottom-grid .ll-profile-form b{font-size:.65rem!important}
+}
+</style>
+
 </head>
 <body>
 
