@@ -1852,13 +1852,73 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 </style>
 
 <style id="ll-nav-text-menu-indicator">
-/* Navigasi utama: label teks tanpa ikon, dengan penanda visual bahwa setiap item adalah menu. */
-#ll-primary-nav .ll-nav-link{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:38px;letter-spacing:.045em;cursor:pointer;transition:color .2s ease,background .2s ease,border-color .2s ease}
-#ll-primary-nav .ll-nav-link::after{content:"";position:absolute;left:22%;right:22%;bottom:5px;height:2px;border-radius:2px;background:#d9b967;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
-#ll-primary-nav .ll-nav-link:hover::after,#ll-primary-nav .ll-nav-link.active::after{transform:scaleX(1)}
-#ll-primary-nav .ll-nav-link:hover{color:#f5d98e;border-color:#8f784c}
-#ll-primary-nav .ll-nav-link.active{border-color:#8f784c}
-@media(max-width:760px){#ll-primary-nav .ll-nav-link{width:100%;min-width:0;padding:10px 5px 12px!important;font-size:.72rem!important}}
+/* Sebarkan menu secara merata dari ujung kiri ke kanan; pisahkan tiap label dengan garis gold tipis. */
+#ll-primary-nav{
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:space-between!important;
+  gap:0!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+#ll-primary-nav .ll-nav-link{
+  position:relative;
+  display:flex!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px;
+  padding:9px 7px!important;
+  border:0!important;
+  border-radius:7px!important;
+  letter-spacing:.035em;
+  text-align:center;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:color .2s ease,background .2s ease;
+}
+#ll-primary-nav .ll-nav-link + .ll-nav-link::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:25%;
+  bottom:25%;
+  width:1px;
+  background:linear-gradient(180deg,transparent,#9b824c 25%,#d7bd78 50%,#9b824c 75%,transparent);
+  opacity:.85;
+}
+#ll-primary-nav .ll-nav-link::after{
+  content:"";
+  position:absolute;
+  left:25%;
+  right:25%;
+  bottom:4px;
+  height:2px;
+  border-radius:2px;
+  background:#e0c477;
+  transform:scaleX(0);
+  transform-origin:center;
+  transition:transform .2s ease;
+}
+#ll-primary-nav .ll-nav-link:hover::after,
+#ll-primary-nav .ll-nav-link.active::after{transform:scaleX(1)}
+#ll-primary-nav .ll-nav-link:hover{color:#f5d98e;background:#ffffff0a}
+#ll-primary-nav .ll-nav-link.active{color:#f5d98e;background:linear-gradient(180deg,#b18b3b24,#b18b3b0a)}
+#ll-primary-nav .ll-admin-link{flex:0 0 auto!important;margin-left:9px!important;white-space:nowrap}
+@media(max-width:760px){
+  #ll-primary-nav{display:flex!important;gap:0!important;padding:7px!important}
+  #ll-primary-nav .ll-nav-link{
+    flex:1 1 0!important;
+    width:auto!important;
+    min-width:0!important;
+    padding:10px 2px 12px!important;
+    font-size:clamp(.55rem,2.05vw,.7rem)!important;
+    letter-spacing:0!important;
+  }
+  #ll-primary-nav .ll-nav-link + .ll-nav-link::before{top:28%;bottom:28%}
+  #ll-primary-nav .ll-admin-link{margin-left:5px!important;padding:8px 6px!important;font-size:.58rem!important}
+}
 </style>
 </head>
 <body>
