@@ -1633,7 +1633,13 @@ window.setInterval(()=>{if(document.hidden)return;const track=document.querySele
 /* PRODUCTION MAINTENANCE MODE: visitors stay locked; only the existing authorized Production UID can enter. */
 (function(){
   const MAINTENANCE_MODE=false;
-  if(!MAINTENANCE_MODE)return;
+  if(!MAINTENANCE_MODE){
+    const inactiveLock=document.getElementById('lalaku-maintenance-lock');
+    if(inactiveLock)inactiveLock.style.display='none';
+    document.body.classList.remove('lalaku-maintenance-active');
+    document.documentElement.style.overflow='';
+    return;
+  }
   const lock=document.getElementById('lalaku-maintenance-lock');
   const form=document.getElementById('lalaku-admin-form');
   const access=document.getElementById('lalaku-admin-access');
