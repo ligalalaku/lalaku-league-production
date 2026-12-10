@@ -1045,6 +1045,21 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 .ll-profile-season3 .ll-profile-meta b{font-size:.59rem!important}
 }
 </style>
+<style id="ll-profile-alignment-header-cleanup">
+/* Profil pemain: ratakan isi kolom kanan dari atas foto sampai batas bawah foto. */
+.ll-profile-overview{align-items:stretch!important}
+.ll-profile-poster{align-self:stretch!important;display:flex!important;align-items:stretch!important}
+.ll-profile-poster-img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important}
+.ll-profile-main{height:100%!important;min-height:100%!important;justify-content:space-between!important;gap:12px!important}
+/* Hilangkan bingkai luar header season; logo, tombol season, dan notifikasi tetap utuh. */
+.ll-reference-header{border:0!important;border-radius:0!important;box-shadow:none!important}
+@media(max-width:900px){
+  .ll-profile-main{height:100%!important;min-height:100%!important;justify-content:space-between!important;gap:9px!important}
+}
+@media(max-width:520px){
+  .ll-profile-main{gap:8px!important}
+}
+</style>
 </head>
 <body>
 
