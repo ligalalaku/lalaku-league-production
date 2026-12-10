@@ -1669,6 +1669,14 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 </style>
 
+
+<style id="ll-season-lock-style">
+/* Season 1 dan 2 diarsipkan; hanya Season 3 yang dapat dipilih. */
+.ll-header-actions .ll-season-tab.ll-season-locked,.ll-header-actions .ll-season-tab.ll-season-locked:disabled{position:relative!important;opacity:.58!important;filter:saturate(.48) brightness(.78)!important;cursor:not-allowed!important;pointer-events:none!important;box-shadow:inset 0 1px #ffffff18,0 2px 6px #0006!important;outline:0!important}
+.ll-header-actions .ll-season-tab.ll-season-locked .ll-season-lock-icon{display:block!important;font-size:.82rem!important;line-height:1!important;filter:grayscale(.2)}
+.ll-header-actions .ll-season-tab.ll-season-locked small{color:#c4cbd4!important;opacity:.95!important;font-size:.52rem!important}
+.ll-header-actions .ll-season-tab[data-season="3"]{cursor:pointer!important}
+</style>
 </head>
 <body>
 
@@ -1695,9 +1703,9 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
     </div>
     <div class="ll-header-actions">
       <div class="ll-season-switcher" role="tablist" aria-label="Pilih musim Lalaku League">
-        <button type="button" class="ll-season-tab" data-season="1" role="tab" aria-selected="false">SEASON 1 <small>ARSIP</small></button>
-        <button type="button" class="ll-season-tab" data-season="2" role="tab" aria-selected="false">SEASON 2 <small>SELESAI</small></button>
-        <button type="button" class="ll-season-tab active" data-season="3" role="tab" aria-selected="true">SEASON 3 <small>TERBARU</small></button>
+        <button type="button" class="ll-season-tab ll-season-locked" data-season="1" role="tab" aria-selected="false" aria-disabled="true" disabled title="Season 1 terkunci"><span class="ll-season-lock-icon" aria-hidden="true">🔒</span><span>SEASON 1</span><small>TERKUNCI</small></button>
+        <button type="button" class="ll-season-tab ll-season-locked" data-season="2" role="tab" aria-selected="false" aria-disabled="true" disabled title="Season 2 terkunci"><span class="ll-season-lock-icon" aria-hidden="true">🔒</span><span>SEASON 2</span><small>TERKUNCI</small></button>
+        <button type="button" class="ll-season-tab active" data-season="3" role="tab" aria-selected="true"><span>SEASON 3</span><small>AKTIF</small></button>
       </div>
       <div class="notification-wrap ll-header-notification">
         <button class="icon-button" id="notificationButton" aria-label="Notifikasi" title="Notifikasi" aria-expanded="false" aria-controls="notificationPanel">
@@ -1815,7 +1823,7 @@ const season2FirstRound=generateRoundRobin(season2Players),season2SecondRound=se
 const season3FirstRound=generateRoundRobin(season3Players),season3SecondRound=season3FirstRound.map(day=>day.map(([h,a])=>[a,h]));
 let activeSeason=3,players=season3Players,firstRound=season3FirstRound,secondRound=season3SecondRound;
 let season2Scores={},season3Scores={},scores=season3Scores;
-function activateSeasonData(season){activeSeason=Number(season);if(activeSeason===2){players=season2Players;firstRound=season2FirstRound;secondRound=season2SecondRound;scores=season2Scores;}else if(activeSeason===3){players=season3Players;firstRound=season3FirstRound;secondRound=season3SecondRound;scores=season3Scores;}else{players=season2Players;firstRound=season2FirstRound;secondRound=season2SecondRound;scores={};}selectedRound=1;selectedMatchday=1;}
+function activateSeasonData(season){if(Number(season)!==3)return;activeSeason=3;players=season3Players;firstRound=season3FirstRound;secondRound=season3SecondRound;scores=season3Scores;selectedRound=1;selectedMatchday=1;}
 function matchId(round,day,index){const prefix=activeSeason===3?'s3_':'';return `${prefix}leg${round}_md${String(day).padStart(2,'0')}_match${String(index+1).padStart(2,'0')}`;}
 function fixtureFor(round,day,index){const pair=(round===1?firstRound:secondRound)[day-1]?.[index];return pair?{id:matchId(round,day,index),round,matchday:day,index,home:pair[0],away:pair[1]}:null;}
 function validateSchedule(){const issues=[],weeks=players.length%2?players.length:players.length-1,gamesPerWeek=Math.floor(players.length/2),pairs=players.length*(players.length-1)/2;for(const [ri,round] of [[1,firstRound],[2,secondRound]]){if(round.length!==weeks)issues.push(`Putaran ${ri}: seharusnya ${weeks} pekan`);const seen=new Set();round.forEach((games,wi)=>{if(games.length!==gamesPerWeek)issues.push(`Putaran ${ri} pekan ${wi+1}: jumlah laga tidak sesuai`);const weekly=new Set();games.forEach(([a,b])=>{if(!players.includes(a)||!players.includes(b)||a===b)issues.push('Fixture tidak valid');if(weekly.has(a)||weekly.has(b))issues.push(`Pemain bermain dua kali pada pekan ${wi+1}`);weekly.add(a);weekly.add(b);const key=[a,b].sort().join('|');if(seen.has(key))issues.push(`Pasangan berulang: ${key}`);seen.add(key);});});if(seen.size!==pairs)issues.push(`Putaran ${ri}: pasangan unik bukan ${pairs}`);}return issues;}
@@ -1963,7 +1971,8 @@ function updateSeasonHome(archiveScores=null){
  renderMatchCenter();
 }
 function switchSeason(season){
- activateSeasonData(season);updateSeasonTabs();
+ if(Number(season)!==3){updateSeasonTabs();return;}
+ activateSeasonData(3);updateSeasonTabs();
  currentPage='home';currentProfile=null;home.classList.remove('hidden');detail.classList.add('hidden');detail.classList.remove('standings-page');
  setActiveCard('home');syncPrimaryNavActive('home');updateSeasonHome();
  window.scrollTo({top:0,behavior:'smooth'});
@@ -2164,7 +2173,7 @@ function renderSeason3QuickInput(){
 }
 function updateAdminSeasonPanels(){
  const admin=isAdmin();
- $('admin-score-panel').classList.toggle('hidden',!admin||activeSeason!==2);
+ $('admin-score-panel').classList.add('hidden');
  $('admin-season3-panel').classList.toggle('hidden',!admin||activeSeason!==3);
  if(admin&&activeSeason===3)renderSeason3QuickInput();
 }
@@ -2261,6 +2270,7 @@ $('admin-season3-panel').addEventListener('click',async e=>{
 
 $('admin-score-panel').addEventListener('change',e=>{if(e.target.id==='admin-fixture-select'){adminFixtureIndex=Number(e.target.value);renderAdminFixtures();}});
 $('admin-score-panel').addEventListener('click',async e=>{
+  if(activeSeason!==3)return;
   const roundButton=e.target.closest('[data-admin-round]');
   if(roundButton){adminRound=Number(roundButton.dataset.adminRound);adminFixtureIndex=0;renderAdminFixtures();return;}
   const dayButton=e.target.closest('[data-admin-day]');
@@ -2280,7 +2290,7 @@ $('admin-score-panel').addEventListener('click',async e=>{
   try{await db.ref('lalakuLeagueSeason2/matches/'+id).set(record);scores[id]=record;season2Scores[id]=record;$('admin-save-status').textContent=status==='live'?`LIVE aktif: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}. Ubah skor lalu tekan Akhiri LIVE saat selesai.`:`Skor akhir tersimpan: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}.`;renderAll();renderAdminFixtures();if(activeSeason===2)updateSeasonHome(season2Scores);}
   catch(err){$('admin-save-status').textContent='Gagal menyimpan: '+(err.code||err.message)+'. Periksa Firebase Rules Production.';}
 });
-$('admin-reload').addEventListener('click',async()=>{if(!isAdmin())return;$('admin-save-status').textContent='Memuat ulang skor...';try{const snap=await db.ref('lalakuLeagueSeason2/matches').once('value');season2Scores=snap.val()||{};scores=season2Scores;renderAll();renderAdminFixtures();$('admin-save-status').textContent='Data skor berhasil dimuat ulang.';}catch(e){$('admin-save-status').textContent='Gagal memuat: '+(e.code||e.message);}});
+$('admin-reload').addEventListener('click',async()=>{if(!isAdmin()||activeSeason!==3)return;$('admin-save-status').textContent='Memuat ulang skor...';try{const snap=await db.ref('lalakuLeagueSeason2/matches').once('value');season2Scores=snap.val()||{};scores=season2Scores;renderAll();renderAdminFixtures();$('admin-save-status').textContent='Data skor berhasil dimuat ulang.';}catch(e){$('admin-save-status').textContent='Gagal memuat: '+(e.code||e.message);}});
 function renderAll(){if(currentPage==='dashboard')renderDashboard();else if(currentPage!=='home')refreshCurrentPage();}
 document.addEventListener('click',e=>{
  const v=e.target.closest('[data-s3-public-view]');if(v){s3PublicView=v.dataset.s3PublicView;s3PublicQuery='';s3PublicTargetId='';refreshCurrentPage();return;}
