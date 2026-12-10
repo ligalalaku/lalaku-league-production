@@ -1288,6 +1288,26 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 </style>
 
+
+<style id="ll-profile-width-align-header">
+/* Lebarkan bingkai profil agar sejajar dengan lebar navigasi/header pada layar ponsel. */
+@media(max-width:760px){
+  .ll-profile-page{
+    box-sizing:border-box!important;
+    width:calc(100% + 40px)!important;
+    max-width:none!important;
+    margin-left:-20px!important;
+    margin-right:-20px!important;
+  }
+  .ll-profile-overview,
+  .ll-profile-history-panel{
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
