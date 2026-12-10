@@ -2400,8 +2400,8 @@ function updateAdminSeasonPanels(){
 
 function renderAdminFixtures(){
   const weekCount=activeSeason===3?15:11;
-  const games=(adminRound===1?firstRound:secondRound)[adminMatchday-1]||[];
   if(adminMatchday>weekCount)adminMatchday=1;
+  const games=(adminRound===1?firstRound:secondRound)[adminMatchday-1]||[];
   if(adminFixtureIndex>=games.length)adminFixtureIndex=0;
   $('admin-matchday-title').textContent=`${activeSeason===3?'Season 3 · ':''}${adminRound===1?'Putaran Pertama':'Putaran Kedua'} · Pekan ${adminMatchday}`;
   $('admin-matchday-tabs').innerHTML=Array.from({length:weekCount},(_,i)=>`<button type="button" class="matchday-tab ${adminMatchday===i+1?'active':''}" data-admin-day="${i+1}">Pekan ${i+1}</button>`).join('');
