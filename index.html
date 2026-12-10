@@ -1029,6 +1029,22 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 .ll-match-center .ll-mc-gallery-card{min-width:0}
 @media(max-width:600px){.ll-match-center .ll-mc-team-portrait{width:clamp(62px,19vw,82px);height:clamp(68px,21vw,90px)}.ll-match-center .ll-mc-teams{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}}
 </style>
+
+<style id="ll-season3-profile-alignment-final">
+/* Season 3: tiga kolom status dibuat sama lebar dan rata; label official diturunkan mendekati nama pemain. */
+.ll-profile-season3 .ll-profile-meta{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important}
+.ll-profile-season3 .ll-profile-meta>div{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-width:0!important;min-height:52px!important;padding:8px 6px!important;box-sizing:border-box!important}
+.ll-profile-season3 .ll-profile-meta>div>span:last-child{min-width:0!important;text-align:left!important}
+.ll-profile-season3 .ll-profile-meta small,.ll-profile-season3 .ll-profile-meta b{white-space:nowrap!important;line-height:1.2!important}
+.ll-profile-season3 .ll-profile-topline-inline{position:relative!important;top:5px!important;margin:0 0 1px!important}
+.ll-profile-season3 .ll-profile-title-row h2{margin-top:0!important}
+@media(max-width:520px){
+.ll-profile-season3 .ll-profile-meta>div{gap:4px!important;padding:7px 3px!important}
+.ll-profile-season3 .ll-profile-meta-icon{font-size:.95rem!important}
+.ll-profile-season3 .ll-profile-meta small{font-size:.52rem!important}
+.ll-profile-season3 .ll-profile-meta b{font-size:.59rem!important}
+}
+</style>
 </head>
 <body>
 
@@ -1401,7 +1417,7 @@ function renderPlayerProfile(name){
  }).join(''):'';
  return '<div class="ll-profile-page">'+
   '<button class="btn secondary ll-profile-back" data-page="players">← Kembali ke Pemain</button>'+
-  '<section class="ll-profile-overview">'+
+  '<section class="ll-profile-overview '+(activeSeason===3?'ll-profile-season3':'')+'">'+
    '<div class="ll-profile-poster">'+(photo?'<img class="ll-profile-poster-img" src="'+photo+'" alt="Kartu pemain '+name+'">':'<div class="profile-photo-placeholder">'+avatar+'</div>')+'</div>'+
    '<div class="ll-profile-main">'+
     '<div class="ll-profile-title-row"><div><div class="ll-profile-topline ll-profile-topline-inline">OFFICIAL PLAYER · LALAKU SEASON '+activeSeason+'</div><h2>'+name+'</h2><div class="ll-profile-country"><span class="ll-profile-flag"></span><span>ID PLAYER : '+playerId+'</span></div></div><div class="ll-profile-rank"><span class="ll-profile-crown">♛</span><small>RANK</small><strong>'+(rank==='—'?'—':'#'+rank)+'</strong></div></div>'+
