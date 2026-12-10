@@ -1027,14 +1027,13 @@ $('admin-login').addEventListener('click',async()=>{
   const email=$('admin-email').value.trim(),password=$('admin-password').value;
   if(!email||!password){$('admin-auth-status').textContent='Masukkan email dan kata sandi akun Firebase Production.';return;}
   const button=$('admin-login');button.disabled=true;$('admin-auth-status').textContent='Sedang memverifikasi akun admin...';
-  try{const maintenanceAuth=window.lalakuFirebaseAuth;if(!maintenanceAuth)throw new Error('Firebase Authentication belum siap.');
-      const credential=await maintenanceAuth.signInWithEmailAndPassword(email,password);if(credential.user&&credential.user.uid===ADMIN_UID){$('admin-auth-status').textContent='Admin terverifikasi (UID sesuai). Firebase Production aktif.';}else{$('admin-auth-status').textContent='Login berhasil, tetapi UID bukan admin yang diizinkan. Hak input skor dinonaktifkan.';}}
+  try{const credential=await auth.signInWithEmailAndPassword(email,password);if(credential.user&&credential.user.uid===ADMIN_UID){$('admin-auth-status').textContent='Admin terverifikasi (UID sesuai). Firebase Production aktif.';}else{$('admin-auth-status').textContent='Login berhasil, tetapi UID bukan admin yang diizinkan. Hak input skor dinonaktifkan.';}}
   catch(err){$('admin-auth-status').textContent='Login gagal: '+(err.code||err.message)+'. Periksa akun Firebase Production.';}
   finally{button.disabled=false;}
 });
 $('admin-logout').addEventListener('click',async()=>{
   const button=$('admin-logout');button.disabled=true;$('admin-auth-status').textContent='Sedang keluar dari akun...';
-  try{await maintenanceAuth.signOut();$('admin-auth-status').textContent='Berhasil keluar. Mode pengunjung aktif.';$('admin-password').value='';}
+  try{await auth.signOut();$('admin-auth-status').textContent='Berhasil keluar. Mode pengunjung aktif.';$('admin-password').value='';}
   catch(err){$('admin-auth-status').textContent='Gagal keluar: '+(err.code||err.message);}
   finally{button.disabled=false;}
 });
@@ -1411,12 +1410,13 @@ window.setInterval(()=>{if(document.hidden)return;const track=document.querySele
     if(!email||!password)return;
     submit.disabled=true;status.textContent='Memverifikasi akun admin Production...';
     try{
-      const credential=await auth.signInWithEmailAndPassword(email,password);
+      const maintenanceAuth=window.lalakuFirebaseAuth;if(!maintenanceAuth)throw new Error('Firebase Authentication belum siap.');
+      const credential=await maintenanceAuth.signInWithEmailAndPassword(email,password);
       if(credential.user&&credential.user.uid===ADMIN_UID){
         status.textContent='Admin Production terverifikasi. Membuka website...';
         hideLock();
       }else{
-        await auth.signOut();
+        await maintenanceAuth.signOut();
         status.textContent='Akun ini bukan UID admin Production yang diizinkan.';
       }
     }catch(error){status.textContent='Login gagal. Periksa email dan kata sandi akun Production.';}
