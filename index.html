@@ -1404,8 +1404,7 @@ function renderPlayerProfile(name){
   '<section class="ll-profile-overview">'+
    '<div class="ll-profile-poster">'+(photo?'<img class="ll-profile-poster-img" src="'+photo+'" alt="Kartu pemain '+name+'">':'<div class="profile-photo-placeholder">'+avatar+'</div>')+'</div>'+
    '<div class="ll-profile-main">'+
-    '<div class="ll-profile-topline">OFFICIAL PLAYER · LALAKU SEASON '+activeSeason+'</div>'+
-    '<div class="ll-profile-title-row"><div><h2>'+name+'</h2><div class="ll-profile-country"><span class="ll-profile-flag"></span><span>ID PLAYER : '+playerId+'</span></div></div><div class="ll-profile-rank"><span class="ll-profile-crown">♛</span><small>RANK</small><strong>'+(rank==='—'?'—':'#'+rank)+'</strong></div></div>'+
+    '<div class="ll-profile-title-row"><div><div class="ll-profile-topline ll-profile-topline-inline">OFFICIAL PLAYER · LALAKU SEASON '+activeSeason+'</div><h2>'+name+'</h2><div class="ll-profile-country"><span class="ll-profile-flag"></span><span>ID PLAYER : '+playerId+'</span></div></div><div class="ll-profile-rank"><span class="ll-profile-crown">♛</span><small>RANK</small><strong>'+(rank==='—'?'—':'#'+rank)+'</strong></div></div>'+
     '<div class="ll-profile-meta"><div><span class="ll-profile-meta-icon">🎮</span><span><small>Status</small><b class="ll-profile-active">Pemain Aktif</b></span></div><div><span class="ll-profile-meta-icon">▦</span><span><small>Bergabung</small><b>Season '+activeSeason+'</b></span></div><div><span class="ll-profile-meta-icon">🏆</span><span><small>Peran</small><b>Player</b></span></div></div>'+
     '<div class="ll-profile-stats-primary"><div class="ll-profile-points"><small>★ POIN</small><strong>'+(r.pts||0)+'</strong></div><div class="ll-profile-records"><div><small>MAIN</small><strong>'+(r.main||0)+'</strong></div><div><small><i class="ll-dot win"></i> MENANG</small><strong>'+wins+'</strong></div><div><small><i class="ll-dot draw"></i> SERI</small><strong>'+draws+'</strong></div><div><small><i class="ll-dot loss"></i> KALAH</small><strong>'+losses+'</strong></div></div></div>'+
     '<div class="ll-profile-bottom-grid"><div class="ll-profile-stats-secondary"><div><small>⚽ GM</small><strong>'+gm+'</strong></div><div><small>🥅 GK</small><strong>'+gk+'</strong></div><div><small>⚖ SG</small><strong>'+sg+'</strong></div></div><div class="ll-profile-form"><div><b>FORM 5 LAGA TERAKHIR</b><small>Urutan terbaru</small></div><div class="ll-profile-form-chips">'+formHtml+'</div></div></div>'+
@@ -2135,6 +2134,21 @@ html,body{max-width:100%;overflow-x:hidden}
 .season3-player-card .player-shield{display:block!important;top:12px!important;left:12px!important;z-index:6!important;border:1px solid #e2bd5b!important;border-radius:7px!important;padding:3px 6px!important;color:#ffe49a!important;font-size:.55rem!important;font-weight:900!important;letter-spacing:.08em!important;background:#07101dcc!important;}
 .season3-player-card .player-card-name{display:none!important}
 .season3-player-card:focus-visible{outline:2px solid #fff0a3!important;outline-offset:3px!important}
+</style>
+
+
+<style id="ll-season3-profile-alignment-final">
+.ll-profile-bottom-grid>.ll-profile-stats-secondary{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;justify-items:stretch!important;gap:0!important;min-height:64px!important;padding:8px 4px!important;box-sizing:border-box!important}
+.ll-profile-bottom-grid>.ll-profile-stats-secondary>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:100%!important;text-align:center!important;padding:3px 2px!important;box-sizing:border-box!important}
+.ll-profile-bottom-grid>.ll-profile-stats-secondary>div+div{border-left:1px solid #b18b4380!important}
+.ll-profile-bottom-grid>.ll-profile-stats-secondary small{line-height:1.2!important;font-size:clamp(.55rem,1.2vw,.68rem)!important;white-space:nowrap!important}
+.ll-profile-bottom-grid>.ll-profile-stats-secondary strong{margin-top:5px!important;line-height:1!important;font-size:clamp(1.1rem,2vw,1.45rem)!important}
+.ll-profile-title-row{align-items:flex-start!important}
+.ll-profile-title-row>div:first-child{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important}
+.ll-profile-topline-inline{order:0!important;margin:0 0 2px!important;padding:0!important;line-height:1.15!important;font-size:clamp(8px,1vw,10px)!important;letter-spacing:.11em!important}
+.ll-profile-title-row h2{order:1!important;line-height:1.05!important}
+.ll-profile-country{order:2!important;margin-top:6px!important}
+@media(max-width:520px){.ll-profile-bottom-grid>.ll-profile-stats-secondary{min-height:60px!important;padding:7px 3px!important}.ll-profile-bottom-grid>.ll-profile-stats-secondary small{font-size:.56rem!important}.ll-profile-bottom-grid>.ll-profile-stats-secondary strong{font-size:1.12rem!important}.ll-profile-topline-inline{font-size:7px!important;letter-spacing:.08em!important;margin-bottom:3px!important}}
 </style>
 
 </body></html>
