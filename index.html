@@ -1850,6 +1850,16 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
   }
 }
 </style>
+
+<style id="ll-nav-text-menu-indicator">
+/* Navigasi utama: label teks tanpa ikon, dengan penanda visual bahwa setiap item adalah menu. */
+#ll-primary-nav .ll-nav-link{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:38px;letter-spacing:.045em;cursor:pointer;transition:color .2s ease,background .2s ease,border-color .2s ease}
+#ll-primary-nav .ll-nav-link::after{content:"";position:absolute;left:22%;right:22%;bottom:5px;height:2px;border-radius:2px;background:#d9b967;transform:scaleX(0);transform-origin:center;transition:transform .2s ease}
+#ll-primary-nav .ll-nav-link:hover::after,#ll-primary-nav .ll-nav-link.active::after{transform:scaleX(1)}
+#ll-primary-nav .ll-nav-link:hover{color:#f5d98e;border-color:#8f784c}
+#ll-primary-nav .ll-nav-link.active{border-color:#8f784c}
+@media(max-width:760px){#ll-primary-nav .ll-nav-link{width:100%;min-width:0;padding:10px 5px 12px!important;font-size:.72rem!important}}
+</style>
 </head>
 <body>
 
@@ -1877,11 +1887,11 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 <main id="page-content">
     <section id="home" class="ll-home ll-reference-home">
       <nav class="ll-nav" id="ll-primary-nav" aria-label="Navigasi utama">
-        <button class="ll-nav-link active" data-page="home">⌂ <span>Beranda</span></button>
-        <button class="ll-nav-link" data-page="matches">⚽ <span>Pertandingan</span></button>
-        <button class="ll-nav-link" data-page="standings">🏆 <span>Klasemen</span></button>
-        <button class="ll-nav-link" data-page="players">♟ <span>Pemain</span></button>
-        <button class="ll-nav-link" data-page="info">ⓘ <span>Informasi</span></button>
+        <button class="ll-nav-link active" data-page="home"><span>Beranda</span></button>
+        <button class="ll-nav-link" data-page="matches"><span>Pertandingan</span></button>
+        <button class="ll-nav-link" data-page="standings"><span>Klasemen</span></button>
+        <button class="ll-nav-link" data-page="players"><span>Pemain</span></button>
+        <button class="ll-nav-link" data-page="info"><span>Informasi</span></button>
         <button class="ll-admin-link" id="ll-admin-jump" type="button">♙ <span>Admin Login</span></button>
       </nav>
       <section class="ll-hero ll-reference-hero" aria-label="Lalaku League Season 3"></section>
