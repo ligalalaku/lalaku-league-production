@@ -2383,11 +2383,12 @@ function renderSeason3QuickInput(){
  const games=(s3Round===1?season3FirstRound:season3SecondRound)[s3Week-1]||[];
  $('s3-week-select').value=String(s3Week);
  document.querySelectorAll('[data-s3-round]').forEach(b=>b.classList.toggle('active',Number(b.dataset.s3Round)===s3Round));
- const savedCount=games.filter((_,i)=>!!s3FixtureScore(s3Round,s3Week,i)).length;
+ const isSavedRecord=(record,f)=>!!record&&record.status==='played'&&record.matchId===f.id&&record.home===f.home&&record.away===f.away&&Number.isInteger(record.homeScore)&&record.homeScore>=0&&Number.isInteger(record.awayScore)&&record.awayScore>=0;
+ const savedCount=games.filter((_,i)=>{const f=season3FixtureFor(s3Round,s3Week,i);return isSavedRecord(season3Scores[f.id],f);}).length;
  $('s3-week-progress').textContent=savedCount+' / 7 tersimpan';
  $('s3-quick-fixtures').innerHTML='<table class="ll-s3-score-table"><thead><tr><th>No</th><th>Pertandingan</th><th>Skor</th><th>Status</th></tr></thead><tbody>'+games.map(([homeName,awayName],i)=>{
-   const f=season3FixtureFor(s3Round,s3Week,i),record=season3Scores[f.id],hs=record?record.homeScore:'',as=record?record.awayScore:'';
-   return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(record?'saved':'')+'">'+(record?'Tersimpan':'Belum diisi')+'</span></td></tr>';
+   const f=season3FixtureFor(s3Round,s3Week,i),record=season3Scores[f.id],saved=isSavedRecord(record,f),hs=saved?record.homeScore:'',as=saved?record.awayScore:'';
+   return '<tr class="ll-s3-match-row" id="s3-row-'+f.id+'" data-s3-row="'+f.id+'"><td class="ll-s3-no">'+(i+1)+'</td><td><div class="ll-s3-match"><span class="ll-s3-team">'+homeName+'</span><span class="ll-s3-vs">VS</span><span class="ll-s3-team">'+awayName+'</span></div></td><td><input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+homeName+'" data-s3-home="'+f.id+'" value="'+hs+'" placeholder="0"> <b>:</b> <input class="ll-s3-score-input" type="number" min="0" step="1" inputmode="numeric" aria-label="Skor '+awayName+'" data-s3-away="'+f.id+'" value="'+as+'" placeholder="0"></td><td><span class="ll-s3-row-status '+(saved?'saved':'')+'">'+(saved?'Tersimpan':'Belum dimainkan')+'</span></td></tr>';
  }).join('')+'</tbody></table>';
 }
 function updateAdminSeasonPanels(){
@@ -2447,14 +2448,14 @@ $('admin-season3-panel').addEventListener('change',e=>{
 $('admin-season3-panel').addEventListener('click',async e=>{
  const rb=e.target.closest('[data-s3-round]');
  if(rb){s3Round=Number(rb.dataset.s3Round);renderSeason3QuickInput();return;}
- if(e.target.closest('#s3-reload')){
+ if(e.target.closest('#s3-reload')){e.preventDefault();e.stopPropagation();
   if(!isAdmin())return;
   $('s3-save-status').textContent='Memuat data Season 3...';
   try{const snap=await db.ref('lalakuLeagueSeason3/matches').once('value');season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;renderSeason3QuickInput();$('s3-save-status').textContent='Data Season 3 berhasil dimuat.';}
   catch(err){$('s3-save-status').textContent='Gagal memuat Season 3: '+(err.code||err.message)+'. Periksa Firebase Rules.';}
   return;
  }
- if(e.target.closest('#s3-save-all')){
+ if(e.target.closest('#s3-save-all')){e.preventDefault();e.stopPropagation();
   if(!isAdmin()){$('s3-save-status').textContent='Ditolak: akun ini bukan UID admin.';return;}
   const games=(s3Round===1?season3FirstRound:season3SecondRound)[s3Week-1]||[],updates={};let invalid=[];
   games.forEach(([homeName,awayName],i)=>{
