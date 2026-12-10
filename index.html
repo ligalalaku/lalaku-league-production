@@ -1593,7 +1593,7 @@ showDashboard();
         await auth.signOut();
         status.textContent='Akun ini bukan UID admin Production yang diizinkan.';
       }
-    }catch(error){status.textContent='Login gagal. Periksa email dan kata sandi akun Production.';}
+    }catch(error){const code=error&&error.code?error.code:'auth/unknown-error';const message=error&&error.message?error.message:'Tidak ada detail dari Firebase.';console.error('[LALAKU PRODUCTION LOGIN]',code,message);status.textContent='Login gagal ('+code+'). '+message;}
     finally{submit.disabled=false;document.getElementById('lalaku-maintenance-password').value='';}
   });
   auth.onAuthStateChanged(user=>{
