@@ -3223,13 +3223,19 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 
 <style id="ll-profile-match-center-back-photo-lower">
-/* BangYAR screenshot is the vertical reference: the lower edge of the reverse-side portrait sits approximately 2.5% of the inner frame height above its lower gold line. Apply that same small downward correction to every Season 3 Match Center reverse photo only. Keep the frame, front image, flip transform and fireworks layers unchanged. */
+/* Bogel is the visual reference. Keep the image element and gold frame fixed; bottom-align the contained image pixels inside the reverse face so transparent/letterboxed space sits above the portrait, not below it. Apply only to Season 3 Match Center reverse photos. */
 .ll-profile-overview.ll-profile-season3 .ll-profile-poster > .ll-profile-flip .ll-profile-flip-back > img.ll-profile-poster-img{
-  position:relative!important;
-  top:2.5%!important;
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  top:0!important;
   left:0!important;
-  transform:translateY(2.5%)!important;
-  transform-origin:center center!important;
+  transform:none!important;
+  transform-origin:center bottom!important;
 }
 </style>
 
