@@ -1423,6 +1423,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 </style>
 
 <style id="ll-hide-home-season-info-card">.ll-feature-grid .ll-season-info{display:none!important}</style>
+<style id="ll-mc-seamless-loop-fix">.ll-mc-gallery-track.ll-mc-loop-reset{scroll-behavior:auto!important;scroll-snap-type:none!important}</style>
 </head>
 <body>
 
@@ -1632,17 +1633,39 @@ function renderMatchCenter(){
   const phase=(f.round===1?'PUTARAN PERTAMA':'PUTARAN KEDUA')+' · PEKAN '+f.matchday+' · LAGA '+(f.index+1);
   return '<article class="ll-mc-gallery-card ll-mc-match-slide" data-mc-slide="'+index+'"><div class="ll-mc-feature-top"><span class="ll-mc-kicker">MATCH CENTER · LAGA '+(index+1)+' / '+selected.length+'</span><span class="ll-mc-state '+stateClass+'">'+state+'</span></div><div class="ll-mc-teams"><div class="ll-mc-team">'+photo(f.home)+'<strong>'+esc(f.home)+'</strong><small>KANDANG</small></div><div class="ll-mc-score">'+score+'</div><div class="ll-mc-team">'+photo(f.away)+'<strong>'+esc(f.away)+'</strong><small>TANDANG</small></div></div><div class="ll-mc-meta">'+phase+'</div></article>';
  }).join('');
- panel.innerHTML='<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">LALAKU LEAGUE · MATCH CENTER</span><strong>Jadwal & Pertandingan</strong></div><small>Geser untuk melihat laga lainnya</small></div><div class="ll-mc-gallery-track" role="region" aria-label="Carousel pertandingan. Geser untuk melihat laga berikutnya" tabindex="0">'+cards+'</div><div class="ll-mc-carousel-caption">Berubah otomatis setiap 6 detik · geser manual untuk memilih laga</div>';
+ const firstCard=selected.length>1?cards.slice(0,cards.indexOf('</article>')+10).replace('data-mc-slide="0"','data-mc-slide="loop-clone"').replace('LAGA 1 / '+selected.length,'LAGA 1 / '+selected.length):'';
+ panel.innerHTML='<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">LALAKU LEAGUE · MATCH CENTER</span><strong>Jadwal & Pertandingan</strong></div><small>Geser untuk melihat laga lainnya</small></div><div class="ll-mc-gallery-track" role="region" aria-label="Carousel pertandingan. Geser untuk melihat laga berikutnya" tabindex="0">'+cards+firstCard+'</div><div class="ll-mc-carousel-caption">Berubah otomatis setiap 6 detik · geser manual untuk memilih laga</div>';
  const track=panel.querySelector('.ll-mc-gallery-track');
  if(track&&selected.length>1){
+  let loopResetTimer=null;
+  const resetFromClone=()=>{
+   const clone=track.querySelector('[data-mc-slide="loop-clone"]');
+   if(!clone)return;
+   track.classList.add('ll-mc-loop-reset');
+   track.scrollLeft=0;
+   requestAnimationFrame(()=>track.classList.remove('ll-mc-loop-reset'));
+  };
+  track.addEventListener('scroll',()=>{
+   const clone=track.querySelector('[data-mc-slide="loop-clone"]');
+   if(!clone)return;
+   if(Math.abs(clone.offsetLeft-track.offsetLeft-track.scrollLeft)<Math.abs(track.clientWidth*.25)){
+    clearTimeout(loopResetTimer);
+    loopResetTimer=setTimeout(resetFromClone,180);
+   }
+  },{passive:true});
   window.__llMatchCarouselTimer=setInterval(()=>{
    if(!track.isConnected||!['home','dashboard'].includes(currentPage)){clearInterval(window.__llMatchCarouselTimer);window.__llMatchCarouselTimer=null;return;}
-   const cards=Array.from(track.querySelectorAll('[data-mc-slide]'));
+   const slides=Array.from(track.querySelectorAll('[data-mc-slide]'));
+   const originals=slides.filter(card=>card.dataset.mcSlide!=='loop-clone');
    let current=0;
-   cards.forEach((card,index)=>{if(Math.abs(card.offsetLeft-track.offsetLeft-track.scrollLeft)<Math.abs(cards[current].offsetLeft-track.offsetLeft-track.scrollLeft))current=index;});
-   const next=(current+1)%selected.length;
-   const nextCard=track.querySelector('[data-mc-slide="'+next+'"]');
-   if(nextCard)track.scrollTo({left:nextCard.offsetLeft-track.offsetLeft,behavior:'smooth'});
+   originals.forEach((card,index)=>{if(Math.abs(card.offsetLeft-track.offsetLeft-track.scrollLeft)<Math.abs(originals[current].offsetLeft-track.offsetLeft-track.scrollLeft))current=index;});
+   if(current===selected.length-1){
+    const clone=track.querySelector('[data-mc-slide="loop-clone"]');
+    if(clone)track.scrollTo({left:clone.offsetLeft-track.offsetLeft,behavior:'smooth'});
+   }else{
+    const nextCard=originals[current+1];
+    if(nextCard)track.scrollTo({left:nextCard.offsetLeft-track.offsetLeft,behavior:'smooth'});
+   }
   },6000);
  }
 }
