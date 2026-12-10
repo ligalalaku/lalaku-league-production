@@ -3296,10 +3296,12 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 
 <style id="ll-profile-match-center-back-photo-lower">
-/* Season 3: use the BangYAR inner-frame clearance as the common reference for every reverse Match Center photo. Move only the image; keep the gold frame, front image, flip and fireworks unchanged. */
-.ll-profile-season3 .ll-profile-poster .ll-profile-flip-back img.ll-profile-poster-img{
-  display:block!important;
-  transform:translateY(4.5%)!important;
+/* Season 3 reverse Match Center photos: apply the same downward offset measured from BangYAR's inner-frame clearance to every player's reverse-side image. The image is positioned within its existing face; frame, front side, flip and fireworks are untouched. */
+.ll-profile-season3 .ll-profile-poster > .ll-profile-flip .ll-profile-flip-back img.ll-profile-poster-img{
+  position:relative!important;
+  top:4.5%!important;
+  translate:none!important;
+  transform:none!important;
   transform-origin:center center!important;
 }
 </style>
