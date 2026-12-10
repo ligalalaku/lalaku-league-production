@@ -1122,6 +1122,48 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 /* Pertahankan bingkai emas, logo, tombol Season, dan tombol menu apa adanya. */
 </style>
 
+
+<style id="ll-player-profile-close-button">
+.ll-profile-page>.ll-profile-back{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  width:max-content!important;
+  min-width:104px!important;
+  min-height:38px!important;
+  margin:0 0 14px auto!important;
+  padding:7px 15px!important;
+  border:1px solid #c8a45a!important;
+  border-radius:999px!important;
+  background:linear-gradient(135deg,#10243acc,#071426dd)!important;
+  color:#f4dfaa!important;
+  box-shadow:inset 0 1px #ffffff20,0 3px 12px #0005!important;
+  font-size:.72rem!important;
+  font-weight:900!important;
+  letter-spacing:.16em!important;
+  line-height:1!important;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease!important;
+}
+.ll-profile-page>.ll-profile-back span:first-child{
+  display:grid!important;
+  place-items:center!important;
+  width:19px!important;
+  height:19px!important;
+  border:1px solid #d9bd7a!important;
+  border-radius:50%!important;
+  font-size:1.05rem!important;
+  font-weight:500!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+}
+.ll-profile-page>.ll-profile-back:hover{
+  background:linear-gradient(135deg,#3a2d17,#132b46)!important;
+  border-color:#f4d27c!important;
+  transform:translateY(-1px);
+}
+</style>
+
 </head>
 <body>
 
@@ -1493,7 +1535,7 @@ function renderPlayerProfile(name){
   return '<tr><td>'+(i+1)+'</td><td>'+date+'</td><td><b>'+name+'</b><span class="ll-profile-vs"> vs </span>'+op+'</td><td class="ll-profile-score">'+own+' – '+opp+'</td><td><span class="ll-profile-result ll-profile-result-'+result.toLowerCase()+'">'+label+'</span></td></tr>';
  }).join(''):'';
  return '<div class="ll-profile-page">'+
-  '<button class="btn secondary ll-profile-back" data-page="players">← Kembali ke Pemain</button>'+
+  '<button class="btn secondary ll-profile-back" data-page="players" aria-label="Close player profile"><span aria-hidden="true">×</span><span>CLOSE</span></button>'+
   '<section class="ll-profile-overview '+(activeSeason===3?'ll-profile-season3':'')+'">'+
    '<div class="ll-profile-poster">'+(photo?'<img class="ll-profile-poster-img" src="'+photo+'" alt="Kartu pemain '+name+'">':'<div class="profile-photo-placeholder">'+avatar+'</div>')+'</div>'+
    '<div class="ll-profile-main">'+
