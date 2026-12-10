@@ -2140,7 +2140,8 @@ function renderPlayerProfile(name){
 }
 function playerRecentForm(name){return playedRecords().filter(s=>s.home===name||s.away===name).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)||b.round-a.round||b.matchday-a.matchday||b.index-a.index).slice(0,5).map(s=>{const home=s.home===name,own=home?s.homeScore:s.awayScore,opp=home?s.awayScore:s.homeScore;return own>opp?'M':own<opp?'K':'S';});}
 function formChip(result){const cls=result==='M'?'form-win':result==='K'?'form-loss':'form-draw';const label=result==='M'?'Menang':result==='K'?'Kalah':'Seri';return `<span class="form-chip ${cls}" title="${label}" aria-label="${label}">${result}</span>`;}
-function renderPlayers(){return `<p class="muted">Pilih kartu pemain untuk melihat profil, statistik, dan riwayat pertandingan.</p><div class="player-grid">${players.map(p=>{const photo=playerImageFile(p),avatar=p.split(/\\s+/).map(x=>x[0]).join('').slice(0,3);return `<button class="player-card ${activeSeason===3?'season3-player-card':''}" data-player="${p}"><span class="player-card-art">${photo?`<img class="player-photo" src="${photo}" alt="Foto ${p}" loading="lazy">`:`<span class="player-photo-placeholder">${avatar}</span>`}<span class="player-shield">LALAKU · S${activeSeason}</span></span><span class="player-card-name"><strong>${p}</strong><small>e_FOOTBALL · SEASON ${activeSeason}</small></span></button>`;}).join('')}</div>`; }
+let playerListExpanded=false;
+function renderPlayers(){const visiblePlayers=playerListExpanded?players:players.slice(0,9);const hasMore=players.length>9;return `<p class="muted">Pilih kartu pemain untuk melihat profil, statistik, dan riwayat pertandingan.</p><div class="player-grid">${visiblePlayers.map(p=>{const photo=playerImageFile(p),avatar=p.split(/\\s+/).map(x=>x[0]).join('').slice(0,3);return `<button class="player-card ${activeSeason===3?'season3-player-card':''}" data-player="${p}"><span class="player-card-art">${photo?`<img class="player-photo" src="${photo}" alt="Foto ${p}" loading="lazy">`:`<span class="player-photo-placeholder">${avatar}</span>`}<span class="player-shield">LALAKU · S${activeSeason}</span></span><span class="player-card-name"><strong>${p}</strong><small>e_FOOTBALL · SEASON ${activeSeason}</small></span></button>`;}).join('')}</div>${hasMore?`<div class="player-view-all-wrap"><button type="button" class="player-view-all" data-player-view-all aria-expanded="${playerListExpanded}"><span>${playerListExpanded?'SHOW LESS':'VIEW ALL PLAYERS'}</span><span class="player-view-all-icon">${playerListExpanded?'↑':'⌄'}</span></button><small class="player-view-all-note">${playerListExpanded?'Daftar pemain ditampilkan lengkap':'Menampilkan 9 dari '+players.length+' pemain'}</small></div>`:''}`; }
 function setActiveCard(page){document.querySelectorAll('.menu-card').forEach(card=>{const active=card.dataset.page===page||page==='schedule'&&card.dataset.page==='matches';card.classList.toggle('active',active);if(active)card.setAttribute('aria-current','page');else card.removeAttribute('aria-current');});}
 function showDashboard(){const adminArea=$('admin-area');if(adminArea)adminArea.classList.add('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);currentPage='home';currentProfile=null;setActiveCard('home');syncPrimaryNavActive('home');home.classList.remove('hidden');detail.classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});}
 function renderInfoPage(){
@@ -2349,6 +2350,7 @@ document.addEventListener('click',e=>{
     if(currentPage==='profile'&&target==='players'){history.back();return;}
     lalakuNavigatePage(target);return;
   }
+  const viewAll=e.target.closest('[data-player-view-all]');if(viewAll){playerListExpanded=!playerListExpanded;refreshCurrentPage();return;}
   const player=e.target.closest('[data-player]');if(player){lalakuNavigatePlayer(player.dataset.player);return;}
 });
 document.addEventListener('change',e=>{
@@ -2992,5 +2994,11 @@ html,body{max-width:100%;overflow-x:hidden}
   .ll-profile-season3 .ll-profile-meta small{font-size:.48rem!important}
   .ll-profile-season3 .ll-profile-meta b{font-size:.54rem!important}
 }
+</style>
+<style id="ll-player-view-all-style">
+.player-view-all-wrap{display:flex;flex-direction:column;align-items:center;gap:7px;margin:22px auto 8px;padding:14px 12px 10px;max-width:440px;border:1px solid #8e713b66;border-radius:14px;background:linear-gradient(135deg,#0c1c30eF,#071321f5);box-shadow:0 8px 22px #0005}
+.player-view-all{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:46px;padding:10px 18px;border:1px solid #f0d27b;border-radius:10px;background:linear-gradient(110deg,#f5dc8d,#c99736);color:#101827;font-size:.82rem;font-weight:950;letter-spacing:.12em;box-shadow:0 0 15px #e5bd5b35;cursor:pointer}
+.player-view-all-icon{display:grid;place-items:center;width:23px;height:23px;border:1px solid #7c5a20;border-radius:50%;font-size:1rem;line-height:1}
+.player-view-all-note{color:#aebed1;font-size:.7rem;letter-spacing:.04em;text-align:center}
 </style>
 </body></html>
