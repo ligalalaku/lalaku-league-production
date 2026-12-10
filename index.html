@@ -936,10 +936,21 @@ function renderMatchCenter(){
  const latest=completed.map(f=>({fixture:f,record:scores[f.id]})).sort((a,b)=>(b.record.updatedAt||0)-(a.record.updatedAt||0))[0];
  const fmt=f=>(f.round===1?'PUTARAN PERTAMA':'PUTARAN KEDUA')+' · PEKAN '+f.matchday;
  const playerPhoto={
-  'Bang YAR':'player-bang-yar.webp','D. A. Mrp':'player-d-a-mrp.webp','Fiqri':'player-fiqri.webp',
-  'Ketua Sekte Gn. Santi':'player-ketua-sekte-gn-santi.webp','Manik':'player-manik.webp','Nino':'player-nino.webp',
-  'Okri':'player-okri.webp','Radiansyah':'player-radiansyah.webp','Tito':'player-tito.webp','Waone':'player-waone.webp',
-  'Yudha':'player-yudha.webp','Zebua':'player-zebua.webp'
+  'BangYAR':'assets/match-center/foto-center-bangyar.webp',
+  'GENG_OSLO':'assets/match-center/foto-center-gengolso.webp',
+  'Zular FC':'assets/match-center/foto-center-zular.webp',
+  'BOGEL':'assets/match-center/foto-center-bogel.webp',
+  'Sooyaaa':'assets/match-center/foto-center-sooyaa.webp',
+  'Main Hoon Na':'assets/match-center/foto-center-mainhoon.webp',
+  'Babaneon':'assets/match-center/foto-center-babaneon.webp',
+  'Tito fc':'assets/match-center/foto-center-tito.webp',
+  'TryGoalMachine':'assets/match-center/foto-center-trygol.webp',
+  'Labi - Labi Darat':'assets/match-center/foto-center-labilabi.webp',
+  'Jampidsus':'assets/match-center/foto-center-jampidsus.webp',
+  'One heart':'assets/match-center/foto-center-oneheart.webp',
+  'Dah TUA SA':'assets/match-center/foto-center-dahtuasa.webp',
+  'Spartan':'assets/match-center/foto-center-spartan.webp',
+  'Wayang Tot':'assets/match-center/foto-center-wayangtot.webp'
  };
  const teamVisual=name=>{
   const src=playerPhoto[name];
@@ -957,10 +968,24 @@ function renderMatchCenter(){
  }
  let latestHtml=latest?'<div class="ll-mc-latest"><span>HASIL TERAKHIR</span><strong>'+latest.fixture.home+' <b>'+latest.record.homeScore+' – '+latest.record.awayScore+'</b> '+latest.fixture.away+'</strong><small>'+fmt(latest.fixture)+'</small></div>':'';
  const photos=[
-  ['Bang YAR','player-bang-yar.webp'],['D. A. Mrp','player-d-a-mrp.webp'],['Fiqri','player-fiqri.webp'],['Ketua Sekte Gn. Santi','player-ketua-sekte-gn-santi.webp'],['Manik','player-manik.webp'],['Nino','player-nino.webp'],['Okri','player-okri.webp'],['Radiansyah','player-radiansyah.webp'],['Tito','player-tito.webp'],['Waone','player-waone.webp'],['Yudha','player-yudha.webp'],['Zebua','player-zebua.webp']
+  ['BangYAR','assets/match-center/foto-center-bangyar.webp'],
+  ['GENG_OSLO','assets/match-center/foto-center-gengolso.webp'],
+  ['Zular FC','assets/match-center/foto-center-zular.webp'],
+  ['BOGEL','assets/match-center/foto-center-bogel.webp'],
+  ['Sooyaaa','assets/match-center/foto-center-sooyaa.webp'],
+  ['Main Hoon Na','assets/match-center/foto-center-mainhoon.webp'],
+  ['Babaneon','assets/match-center/foto-center-babaneon.webp'],
+  ['Tito fc','assets/match-center/foto-center-tito.webp'],
+  ['TryGoalMachine','assets/match-center/foto-center-trygol.webp'],
+  ['Labi - Labi Darat','assets/match-center/foto-center-labilabi.webp'],
+  ['Jampidsus','assets/match-center/foto-center-jampidsus.webp'],
+  ['One heart','assets/match-center/foto-center-oneheart.webp'],
+  ['Dah TUA SA','assets/match-center/foto-center-dahtuasa.webp'],
+  ['Spartan','assets/match-center/foto-center-spartan.webp'],
+  ['Wayang Tot','assets/match-center/foto-center-wayangtot.webp']
  ];
  const gallery=photos.map((p,i)=>'<article class="ll-mc-gallery-card"><img src="'+p[1]+'" alt="Foto pemain '+p[0]+'" loading="lazy" onerror="this.style.display=\'none\'"><strong>'+p[0]+'</strong></article>').join('');
- panel.innerHTML=main+latestHtml+'<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">PLAYER GALLERY</span><strong>Galeri Foto Pemain</strong></div><small>'+(activeSeason===3?'Foto contoh sementara · Season 3':'Koleksi pemain Season 2')+'</small></div><div class="ll-mc-gallery-track" aria-label="Galeri foto pemain, geser untuk melihat foto lainnya">'+gallery+'</div>';
+ panel.innerHTML=main+latestHtml+'<div class="ll-mc-gallery-head"><div><span class="ll-mc-kicker">PLAYER GALLERY</span><strong>Galeri Foto Pemain</strong></div><small>'+(activeSeason===3?'15 FOTO RESMI · SEASON 3':'Koleksi pemain Season 2')+'</small></div><div class="ll-mc-gallery-track" aria-label="Galeri foto pemain, geser untuk melihat foto lainnya">'+gallery+'</div>';
  const flow=document.querySelector('.ll-match-center .ll-readiness-flow');if(flow)flow.style.display=current?'':'none';
 }
 function updateSeasonHome(archiveScores=null){
