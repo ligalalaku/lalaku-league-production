@@ -1677,6 +1677,29 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 .ll-header-actions .ll-season-tab.ll-season-locked small{color:#c4cbd4!important;opacity:.95!important;font-size:.52rem!important}
 .ll-header-actions .ll-season-tab[data-season="3"]{cursor:pointer!important}
 </style>
+
+<style id="ll-season3-active-label-gold-and-full-season-carousel">
+/* Label AKTIF Season 3 memakai gold metalik agar konsisten dengan bingkai. */
+.ll-season-tab.active small{
+  color:#ffe6a0!important;
+  text-shadow:0 0 7px rgba(255,218,125,.42),0 1px 2px rgba(0,0,0,.35)!important;
+}
+/* Seluruh 210 laga dimuat; tiap slide tetap memenuhi lebar frame Match Center. */
+.ll-match-center .ll-mc-gallery-track{
+  scroll-snap-type:x mandatory!important;
+  scroll-behavior:smooth!important;
+}
+.ll-match-center .ll-mc-gallery-card.ll-mc-match-slide{
+  flex:0 0 100%!important;
+  width:100%!important;
+  min-width:100%!important;
+  box-sizing:border-box!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .ll-match-center .ll-mc-gallery-track{scroll-behavior:auto!important}
+}
+</style>
+
 </head>
 <body>
 
@@ -1860,8 +1883,8 @@ function renderMatchCenter(){
  const live=fixtures.filter(f=>{const r=scores[f.id];return r&&['live','ongoing','in_progress'].includes(String(r.status||'').toLowerCase());});
  const completed=fixtures.filter(f=>{const r=scores[f.id];return r&&r.status==='played'&&validScore(r)&&r.home===f.home&&r.away===f.away;});
  const upcoming=fixtures.filter(f=>{const r=scores[f.id];return !(r&&r.status==='played'&&validScore(r))&&!(r&&['live','ongoing','in_progress'].includes(String(r.status||'').toLowerCase()));});
- let selected=[...live,...upcoming].slice(0,7);
- if(!selected.length)selected=completed.map(f=>({...f,_record:scores[f.id]})).sort((a,b)=>(b._record.updatedAt||0)-(a._record.updatedAt||0)).slice(0,7);
+ /* Tampilkan seluruh jadwal Season 3: Putaran 1 dan Putaran 2, urut sesuai pekan/laga. */
+ let selected=fixtures.map(f=>({...f,_record:scores[f.id]||{}}));
  if(statusPill)statusPill.textContent=live.length?'LIVE':upcoming.length?'JADWAL AKTIF':'SELESAI';
  if(!selected.length){
   panel.innerHTML='<div class="ll-mc-empty"><strong>Belum ada pertandingan untuk ditampilkan</strong><p>Informasi laga akan muncul di sini setelah jadwal kompetisi tersedia.</p></div>';
