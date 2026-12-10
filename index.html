@@ -2167,4 +2167,66 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:520px){.ll-profile-bottom-grid>.ll-profile-stats-secondary{min-height:60px!important;padding:7px 3px!important}.ll-profile-bottom-grid>.ll-profile-stats-secondary small{font-size:.56rem!important}.ll-profile-bottom-grid>.ll-profile-stats-secondary strong{font-size:1.12rem!important}.ll-profile-topline-inline{font-size:7px!important;letter-spacing:.08em!important;margin-bottom:3px!important}}
 </style>
 
+
+<style id="ll-season3-meta-equal-columns">
+/* Season 3: tiga kolom Status, Bergabung, Peran dibuat identik lebarnya
+   dan sejajar dalam lebar area informasi di samping kartu foto pemain. */
+.ll-profile-season3 .ll-profile-meta{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:100%!important;
+  max-width:100%!important;
+  align-items:stretch!important;
+  box-sizing:border-box!important;
+}
+.ll-profile-season3 .ll-profile-meta>div{
+  width:100%!important;
+  min-width:0!important;
+  min-height:54px!important;
+  margin:0!important;
+  padding:8px 5px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:6px!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+}
+.ll-profile-season3 .ll-profile-meta>div+div{
+  border-left:1px solid #52627a!important;
+}
+.ll-profile-season3 .ll-profile-meta>div>span:first-child{
+  flex:0 0 20px!important;
+  width:20px!important;
+  text-align:center!important;
+}
+.ll-profile-season3 .ll-profile-meta>div>span:last-child{
+  flex:0 1 auto!important;
+  min-width:0!important;
+  text-align:left!important;
+}
+.ll-profile-season3 .ll-profile-meta small,
+.ll-profile-season3 .ll-profile-meta b{
+  display:block!important;
+  margin:0!important;
+  white-space:nowrap!important;
+  line-height:1.25!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+@media(max-width:520px){
+  .ll-profile-season3 .ll-profile-meta>div{
+    min-height:48px!important;
+    gap:3px!important;
+    padding:6px 2px!important;
+  }
+  .ll-profile-season3 .ll-profile-meta>div>span:first-child{
+    flex-basis:16px!important;width:16px!important;
+    font-size:.85rem!important;
+  }
+  .ll-profile-season3 .ll-profile-meta small{font-size:.48rem!important}
+  .ll-profile-season3 .ll-profile-meta b{font-size:.54rem!important}
+}
+</style>
 </body></html>
