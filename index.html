@@ -2104,7 +2104,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 
 <section id="ll-maintenance-admin-panel" class="page-panel hidden" style="max-width:1100px;margin:12px auto" aria-label="Pengaturan maintenance"><div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><span class="ll-eyebrow">KONTROL WEBSITE</span><h2 style="margin:4px 0">Maintenance Mode</h2><p id="ll-maintenance-admin-status" class="muted" style="margin:0">Memuat status maintenance...</p></div><button id="ll-maintenance-toggle" type="button">Memuat...</button></div></section>
 <section id="admin-season3-panel" class="page-panel hidden" style="max-width:1100px;margin:12px auto 28px">
-  <div class="ll-s3-admin-heading"><div><span class="ll-eyebrow">SEASON 3 · ADMINISTRATOR</span><h2>Input Skor Pertandingan</h2><p class="muted">Pilih pekan dan masukkan skor pada pertandingan yang ingin diselesaikan. Setiap pertandingan disimpan secara terpisah.</p></div><span class="ll-status-pill">SEASON 3</span></div>
+  <div class="ll-s3-admin-heading"><div><span class="ll-eyebrow">SEASON 3 · ADMINISTRATOR</span><h2>Input Skor Pertandingan</h2><p class="muted">Pilih pekan dan masukkan skor pertandingan. Jika skor dikoreksi, skor baru langsung menggantikan skor tersimpan pada pertandingan yang sama—tanpa membuat pertandingan atau riwayat perubahan baru. Klasemen dan statistik otomatis dihitung ulang.</p></div><span class="ll-status-pill">SEASON 3</span></div>
   <div class="round-tabs" role="tablist" aria-label="Putaran Season 3">
     <button class="round-tab active" type="button" data-s3-round="1">PUTARAN PERTAMA<small>15 pekan · 105 laga</small></button>
     <button class="round-tab" type="button" data-s3-round="2">PUTARAN KEDUA<small>15 pekan · 105 laga</small></button>
@@ -2117,7 +2117,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 </section>
 <section id="admin-score-panel" class="page-panel hidden" style="max-width:980px;margin:12px auto 28px">
   <h2>Input Skor Admin · Firebase Production</h2>
-  <p class="muted">Akses dibatasi berdasarkan UID Firebase admin. Masukkan skor langsung pada setiap pertandingan. Penyimpanan dilakukan per pertandingan agar catatan laga lain tidak tertimpa.</p>
+  <p class="muted">Akses dibatasi berdasarkan UID Firebase admin. Setiap pertandingan disimpan tersendiri. Jika skor dikoreksi, skor baru langsung menggantikan skor sebelumnya pada pertandingan yang sama—tanpa membuat pertandingan atau riwayat perubahan baru. Klasemen dan statistik otomatis dihitung ulang.</p>
   <div class="round-tabs" role="tablist" aria-label="Pilih putaran">
     <button class="round-tab active" type="button" data-admin-round="1">PUTARAN PERTAMA<small>Leg 1 · 66 pertandingan</small></button>
     <button class="round-tab" type="button" data-admin-round="2">PUTARAN KEDUA<small>Leg 2 · 66 pertandingan</small></button>
