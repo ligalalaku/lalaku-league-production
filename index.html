@@ -2055,6 +2055,15 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 .ll-champion-mosaic-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#f8df8c66,transparent 45%,#d3a33a22);opacity:.55}
 @media(prefers-reduced-motion:reduce){.ll-champion-mosaic-tile.ll-mosaic-reveal{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* Efek 3D Cube khusus perpindahan foto kedua ke foto ketiga. */
+.ll-champion-cube-layer{position:absolute;inset:0;z-index:9;overflow:hidden;perspective:1100px;pointer-events:none}
+.ll-champion-cube-face{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform}
+.ll-champion-cube-out{transform-origin:left center;animation:llChampionCubeOut .95s cubic-bezier(.22,.68,.18,1) both}
+.ll-champion-cube-in{transform-origin:right center;transform:rotateY(90deg);animation:llChampionCubeIn .95s cubic-bezier(.22,.68,.18,1) both}
+@keyframes llChampionCubeOut{0%{transform:rotateY(0);filter:brightness(1)}100%{transform:rotateY(-90deg);filter:brightness(.68)}}
+@keyframes llChampionCubeIn{0%{transform:rotateY(90deg);filter:brightness(.65)}100%{transform:rotateY(0);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.ll-champion-cube-out,.ll-champion-cube-in{animation:none!important;transform:none!important}}
 </style></head>
 <body>
 
@@ -3501,6 +3510,29 @@ html,body{max-width:100%;overflow-x:hidden}
    const target=slides[next];
    if(!target||target.style.display==='none')return;
    busy=true;
+   /* Hanya foto 2 -> foto 3 memakai 3D Cube; mosaik lama tetap aktif
+      untuk perpindahan foto 1 -> 2 dan foto 3 -> 1. */
+   if(active===1&&next===2){
+     const layer=document.createElement('div');
+     layer.className='ll-champion-cube-layer';
+     layer.setAttribute('aria-hidden','true');
+     const outgoing=document.createElement('div');
+     outgoing.className='ll-champion-cube-face ll-champion-cube-out';
+     outgoing.style.backgroundImage='url("'+(slides[active].currentSrc||slides[active].src).replace(/"/g,'%22')+'")';
+     const incoming=document.createElement('div');
+     incoming.className='ll-champion-cube-face ll-champion-cube-in';
+     incoming.style.backgroundImage='url("'+source.replace(/"/g,'%22')+'")';
+     layer.append(outgoing,incoming);
+     box.appendChild(layer);
+     window.setTimeout(()=>{
+       slides[active].classList.remove('is-active');
+       target.classList.add('is-active');
+       layer.remove();
+       active=next;
+       busy=false;
+     },980);
+     return;
+   }
    const layer=document.createElement('div');
    layer.className='ll-champion-mosaic-layer';
    layer.setAttribute('aria-hidden','true');
