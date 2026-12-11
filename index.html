@@ -1873,33 +1873,12 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 </style>
 
 <style id="ll-champion-square-carousel">
-/* Galeri juara: bingkai persegi, tiga foto berganti setiap enam detik. */
-.ll-reference-hero{display:grid!important;place-items:center!important;position:relative!important}
-.ll-champion-square{
- position:relative!important;z-index:2;width:clamp(170px,25vw,285px)!important;
- aspect-ratio:1/1!important;overflow:hidden!important;border:2px solid #d8b45d!important;
- border-radius:16px!important;background:#061426!important;box-shadow:0 10px 32px #000b,0 0 20px #d7ad4d55!important;
-}
-.ll-champion-slide{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- display:block!important;object-fit:cover!important;object-position:center!important;
- opacity:0!important;transform:scale(.86) rotate(-3deg)!important;
- animation:llChampionSquareShow 18s infinite!important;
-}
-.ll-champion-one{animation-delay:0s!important}
-.ll-champion-two{animation-delay:6s!important}
-.ll-champion-three{animation-delay:12s!important}
-@keyframes llChampionSquareShow{
- 0%{opacity:0;transform:scale(.86) rotate(-3deg)}
- 4%,29%{opacity:1;transform:scale(1) rotate(0)}
- 33.333%,100%{opacity:0;transform:scale(1.08) rotate(3deg)}
-}
-@media(max-width:760px){
- .ll-champion-square{width:clamp(145px,46vw,205px)!important;border-radius:13px!important}
-}
-@media(prefers-reduced-motion:reduce){
- .ll-champion-slide{animation:none!important}
- .ll-champion-one{opacity:1!important;transform:none!important}
-}
+.ll-reference-hero{position:relative!important;display:grid!important;place-items:center!important}
+.ll-champion-square{position:relative!important;z-index:3;width:clamp(112px,19vw,205px)!important;aspect-ratio:1/1!important;overflow:hidden!important;border:2px solid #d8b45d!important;border-radius:13px!important;background:#061426!important;box-shadow:0 8px 24px #000b,0 0 16px #d7ad4d55!important}
+.ll-champion-slide{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center!important;opacity:0!important;visibility:hidden!important;transform:scale(1.035)!important;transition:opacity .85s ease,transform 1.2s ease,visibility .85s!important}
+.ll-champion-slide.is-active{opacity:1!important;visibility:visible!important;transform:scale(1)!important}
+@media(max-width:760px){.ll-champion-square{width:clamp(108px,25vw,145px)!important;border-radius:11px!important}}
+@media(prefers-reduced-motion:reduce){.ll-champion-slide{transition:none!important}}
 </style>
 </head>
 <body>
@@ -3310,4 +3289,24 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 
 
+<script id="ll-champion-carousel-runtime">
+(function(){
+ const box=document.querySelector('.ll-champion-square');
+ if(!box||box.dataset.carouselReady==='1')return;
+ const slides=Array.from(box.querySelectorAll('.ll-champion-slide'));
+ if(!slides.length)return;
+ box.dataset.carouselReady='1';
+ let active=0;
+ slides.forEach((img,i)=>{
+   img.addEventListener('error',()=>{img.style.display='none';});
+   img.addEventListener('load',()=>{if(i===active)img.classList.add('is-active');});
+ });
+ slides.forEach((img,i)=>{if(i===0)img.classList.add('is-active');});
+ window.setInterval(()=>{
+   slides[active].classList.remove('is-active');
+   active=(active+1)%slides.length;
+   slides[active].classList.add('is-active');
+ },6000);
+})();
+</script>
 </body></html>
