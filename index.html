@@ -2174,7 +2174,7 @@ function switchSeason(season){
 
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
 $('ll-admin-jump').addEventListener('click',async()=>{
-  llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');
+  if(llNav)llNav.classList.remove('open');if(llToggle)llToggle.setAttribute('aria-expanded','false');
   if(isAdmin()){currentPage='admin';syncPrimaryNavActive('admin');home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});return;}
   const button=$('ll-admin-jump');button.disabled=true;
   try{
