@@ -3621,4 +3621,72 @@ html,body{max-width:100%;overflow-x:hidden}
  }
 }
 </style>
+
+<style id="ll-android-portal-layout-polish">
+@media(max-width:760px){
+  /* Banner portal: tampilkan seluruh artwork, jangan crop sisi kiri/kanan. */
+  #home .ll-reference-hero{
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:2069/760!important;
+    margin:0 0 12px!important;
+    padding:0!important;
+    overflow:hidden!important;
+    box-sizing:border-box!important;
+    background:#061426!important;
+  }
+  #home .ll-reference-hero .ll-champion-square{
+    position:absolute!important;inset:0!important;
+    width:100%!important;height:100%!important;
+  }
+  #home .ll-reference-hero .ll-champion-slide{
+    position:absolute!important;inset:0!important;
+    display:block!important;width:100%!important;height:100%!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+    transform:none!important;
+    background:#061426!important;
+  }
+
+  /* Statistik: dua kolom seimbang dan teks tidak terpotong. */
+  #home .ll-reference-stats{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+    width:100%!important;
+    margin:10px 0 18px!important;
+  }
+  #home .ll-reference-stats>div{
+    min-width:0!important;min-height:76px!important;
+    padding:11px 10px!important;box-sizing:border-box!important;
+    display:flex!important;align-items:center!important;gap:9px!important;
+  }
+  #home .ll-reference-stats>div>span:last-child{min-width:0!important}
+  #home .ll-reference-stats b{
+    display:block!important;font-size:1.08rem!important;line-height:1.2!important;
+  }
+  #home .ll-reference-stats small{
+    display:block!important;font-size:.72rem!important;line-height:1.25!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;
+  }
+
+  /* Match Center: rapikan jarak dan judul pada layar sempit. */
+  #home .ll-feature-grid{display:block!important;margin-top:12px!important}
+  #home .ll-match-center{min-width:0!important;width:100%!important;margin:0!important}
+  #home .ll-match-center .ll-section-heading{
+    display:flex!important;align-items:flex-start!important;
+    justify-content:space-between!important;gap:8px!important;
+    margin:0 0 12px!important;
+  }
+  #home .ll-match-center .ll-section-heading h2{
+    font-size:1.25rem!important;line-height:1.2!important;margin:4px 0!important;
+  }
+  #home .ll-match-center .ll-section-heading p{
+    font-size:.82rem!important;line-height:1.4!important;margin:3px 0 0!important;
+  }
+}
+</style>
 </body></html>
