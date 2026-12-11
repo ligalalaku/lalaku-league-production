@@ -3477,4 +3477,36 @@ html,body{max-width:100%;overflow-x:hidden}
  },6000);
 })();
 </script>
+
+<style id="ll-mobile-player-photo-frame-fix">
+/* Android: beri bingkai foto profil tinggi intrinsik agar foto yang memakai
+   sisi flip absolute tidak membuat wadah kolaps menjadi garis kosong. */
+@media(max-width:760px){
+  .ll-profile-overview .ll-profile-poster{
+    display:block!important;
+    width:min(68%,250px)!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:3 / 4!important;
+    align-self:center!important;
+    flex:none!important;
+    box-sizing:border-box!important;
+  }
+  .ll-profile-overview .ll-profile-flip,
+  .ll-profile-overview .ll-profile-flip-inner{
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+  }
+  .ll-profile-overview .ll-profile-flip-face{
+    width:100%!important;
+    height:100%!important;
+  }
+  .ll-profile-overview .ll-profile-flip-face .ll-profile-poster-img{
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+  }
+}
+</style>
 </body></html>
