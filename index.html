@@ -2173,7 +2173,19 @@ function switchSeason(season){
 
 
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
-$('ll-admin-jump').addEventListener('click',()=>{currentPage='admin';syncPrimaryNavActive('admin');home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');window.scrollTo({top:0,behavior:'smooth'});});
+$('ll-admin-jump').addEventListener('click',async()=>{
+  llNav.classList.remove('open');llToggle.setAttribute('aria-expanded','false');
+  if(isAdmin()){currentPage='admin';syncPrimaryNavActive('admin');home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});return;}
+  const button=$('ll-admin-jump');button.disabled=true;
+  try{
+    const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+    const credential=await auth.signInWithPopup(provider);
+    if(!credential.user||credential.user.uid!==ADMIN_UID){await auth.signOut();window.alert('Akses ditolak. Akun Google ini tidak terdaftar sebagai administrator Lalaku League.');return;}
+    currentPage='admin';syncPrimaryNavActive('admin');home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');
+    $('admin-auth-status').textContent='Admin terverifikasi (UID sesuai). Firebase Production aktif.';window.scrollTo({top:0,behavior:'smooth'});
+  }catch(err){const message=err.code==='auth/popup-blocked'?'Izinkan pop-up browser, lalu coba kembali.':(err.code||err.message);window.alert('Login administrator gagal: '+message);}
+  finally{button.disabled=false;}
+});
 $('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');currentPage='home';syncPrimaryNavActive('home');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);renderMaintenanceGate();window.scrollTo({top:0,behavior:'smooth'});});
 
 function isAdmin(user=auth.currentUser){return !!user&&user.uid===ADMIN_UID;}
