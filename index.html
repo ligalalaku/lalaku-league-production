@@ -3530,7 +3530,7 @@ html,body{max-width:100%;overflow-x:hidden}
   const slides=Array.from(box.querySelectorAll('.ll-champion-slide'));
   if(slides.length<2)return;
   box.dataset.carouselReady='1';
-  let active=Math.max(0,slides.findIndex(img=>img.classList.contains('is-active'))),busy=false;
+  const marked=slides.findIndex(img=>img.classList.contains('is-active'));let active=marked>=0?marked:2,busy=false;if(active>=slides.length)active=slides.length-1;
   slides.forEach((img,i)=>{img.addEventListener('error',()=>{img.style.display='none';});img.addEventListener('load',()=>{if(i===active)img.classList.add('is-active');});img.classList.toggle('is-active',i===active);});
   function changeSlide(){
    if(busy||document.hidden||!box.isConnected)return;
