@@ -3309,7 +3309,7 @@ html,body{max-width:100%;overflow-x:hidden}
 
 
 <style id="ll-desktop-portal-photo-fit">
-/* Desktop: ringkas header/navigasi dan beri ruang penuh untuk foto portal juara. */
+/* Desktop: pertahankan rasio artwork, bukan tinggi tetap yang memotong foto. */
 @media(min-width:761px){
   .ll-header{
     padding-top:2px!important;
@@ -3317,10 +3317,7 @@ html,body{max-width:100%;overflow-x:hidden}
     margin-bottom:4px!important;
     min-height:0!important;
   }
-  .ll-season-switcher{
-    margin-top:0!important;
-    margin-bottom:5px!important;
-  }
+  .ll-season-switcher{margin-top:0!important;margin-bottom:5px!important}
   #ll-primary-nav{
     padding:5px 9px!important;
     gap:4px!important;
@@ -3334,14 +3331,28 @@ html,body{max-width:100%;overflow-x:hidden}
     line-height:1.15!important;
   }
   .ll-reference-hero{
-    height:clamp(390px,36vw,470px)!important;
-    min-height:390px!important;
-    margin-top:0!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    aspect-ratio:16/9!important;
+    margin:0!important;
+    overflow:hidden!important;
   }
-  .ll-champion-square{inset:0!important}
+  .ll-champion-square{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+  }
   .ll-champion-slide{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
     object-fit:contain!important;
-    object-position:center center!important;
+    object-position:center!important;
+    transform:none!important;
     background:#061426!important;
   }
 }
