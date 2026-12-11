@@ -2092,6 +2092,14 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
 #home .ll-match-center .ll-mc-gallery-head{display:none!important}
 </style>
 
+<style id="ll-admin-button-premium">
+.ll-admin-link{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;padding:8px 11px!important;border:1px solid #d6b65f!important;border-radius:11px!important;background:linear-gradient(135deg,#172943,#081323 58%,#33240d)!important;color:#ffe7a0!important;box-shadow:inset 0 0 0 1px #ffffff12,0 0 12px #d5a83b22!important;letter-spacing:.055em}
+.ll-admin-emblem{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:linear-gradient(145deg,#ffe69a,#b77b18);color:#172238;font-size:17px;line-height:1;box-shadow:0 1px 5px #0008}
+.ll-admin-label{font-weight:900;font-size:.75rem}.ll-admin-login-text{font-size:.65rem;font-weight:750;color:#f4d78b}
+.ll-admin-link:hover{filter:brightness(1.16);transform:translateY(-1px)}
+@media(max-width:760px){.ll-admin-link{gap:4px;padding:6px 7px!important}.ll-admin-emblem{width:18px;height:18px;font-size:14px}.ll-admin-label{font-size:.67rem}.ll-admin-login-text{font-size:.58rem}}
+</style>
+
 </head>
 <body>
 
@@ -2126,7 +2134,7 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
         <button class="ll-nav-link" data-page="standings"><span>Klasemen</span></button>
         <button class="ll-nav-link" data-page="players"><span>Pemain</span></button>
         <button class="ll-nav-link" data-page="info"><span>Informasi</span></button>
-        <button class="ll-admin-link" id="ll-admin-jump" type="button">♙ <span>Admin Login</span></button>
+        <button class="ll-admin-link" id="ll-admin-jump" type="button" aria-label="Masuk ke panel administrator"><span class="ll-admin-emblem" aria-hidden="true">♛</span><span class="ll-admin-label">ADMIN</span><span class="ll-admin-login-text">LOGIN</span></button>
       </nav>
       <section class="ll-hero ll-reference-hero" aria-label="Galeri Juara Lalaku League Season 1 sampai Season 3">
   <div class="ll-champion-square" aria-label="Foto juara berganti setiap tujuh detik">
