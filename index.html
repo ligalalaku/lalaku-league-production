@@ -3307,6 +3307,46 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 
 
+
+<style id="ll-desktop-portal-photo-fit">
+/* Desktop: ringkas header/navigasi dan beri ruang penuh untuk foto portal juara. */
+@media(min-width:761px){
+  .ll-header{
+    padding-top:2px!important;
+    padding-bottom:2px!important;
+    margin-bottom:4px!important;
+    min-height:0!important;
+  }
+  .ll-season-switcher{
+    margin-top:0!important;
+    margin-bottom:5px!important;
+  }
+  #ll-primary-nav{
+    padding:5px 9px!important;
+    gap:4px!important;
+    margin:0 0 8px!important;
+    min-height:0!important;
+  }
+  #ll-primary-nav .ll-nav-link,
+  #ll-primary-nav .ll-admin-link{
+    min-height:38px!important;
+    padding:7px 12px!important;
+    line-height:1.15!important;
+  }
+  .ll-reference-hero{
+    height:clamp(390px,36vw,470px)!important;
+    min-height:390px!important;
+    margin-top:0!important;
+  }
+  .ll-champion-square{inset:0!important}
+  .ll-champion-slide{
+    object-fit:contain!important;
+    object-position:center center!important;
+    background:#061426!important;
+  }
+}
+</style>
+
 <script id="ll-champion-carousel-runtime">
 (function(){
  const box=document.querySelector('.ll-champion-square');
