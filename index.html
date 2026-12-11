@@ -1958,6 +1958,70 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 }
 </style>
 
+
+<style id="ll-match-center-android-portrait-refine">
+/* Android Match Center: foto pemain tampil utuh, proporsi kartu lebih lega. */
+@media(max-width:760px){
+ .ll-match-center .ll-mc-match-slide .ll-mc-teams{
+   display:grid!important;
+   grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+   align-items:end!important;
+   gap:clamp(4px,2vw,10px)!important;
+   margin:15px 0 12px!important;
+ }
+ .ll-match-center .ll-mc-match-slide .ll-mc-team{
+   display:flex!important;
+   flex-direction:column!important;
+   align-items:center!important;
+   justify-content:flex-end!important;
+   min-width:0!important;
+   text-align:center!important;
+ }
+ .ll-match-center .ll-mc-match-slide .ll-mc-team-portrait{
+   width:clamp(88px,26vw,116px)!important;
+   height:clamp(108px,32vw,138px)!important;
+   border-radius:12px 12px 17px 17px!important;
+   overflow:visible!important;
+ }
+ .ll-match-center .ll-mc-match-slide .ll-mc-team-portrait img{
+   width:100%!important;
+   height:100%!important;
+   object-fit:contain!important;
+   object-position:center bottom!important;
+   border-radius:0!important;
+ }
+ .ll-match-center .ll-mc-match-slide .ll-mc-team strong{
+   max-width:100%!important;
+   font-size:clamp(.68rem,2.8vw,.82rem)!important;
+   line-height:1.2!important;
+   overflow-wrap:anywhere!important;
+   white-space:normal!important;
+   margin-top:5px!important;
+ }
+ .ll-match-center .ll-mc-match-slide .ll-mc-team small{
+   font-size:.5rem!important;
+   margin-top:3px!important;
+ }
+ .ll-match-center .ll-mc-match-slide .ll-mc-score{
+   align-self:center!important;
+   font-size:clamp(1rem,4vw,1.3rem)!important;
+   padding:0 2px!important;
+ }
+ .ll-match-center .ll-mc-phase-indicator{
+   min-height:28px!important;
+   padding:7px 5px!important;
+   font-size:clamp(.52rem,2.1vw,.65rem)!important;
+   line-height:1.3!important;
+ }
+}
+@media(max-width:380px){
+ .ll-match-center .ll-mc-match-slide .ll-mc-team-portrait{
+   width:clamp(78px,24vw,94px)!important;
+   height:clamp(98px,30vw,116px)!important;
+ }
+}
+</style>
+
 </head>
 <body>
 
