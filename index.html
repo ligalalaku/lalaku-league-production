@@ -3829,4 +3829,91 @@ html,body{max-width:100%;overflow-x:hidden}
   }
 }
 </style>
+
+<style id="ll-notification-premium-redesign">
+/* Panel notifikasi: rapi, ringkas, dan nyaman dibaca di layar kecil maupun desktop */
+.notification-wrap{z-index:1400!important}
+#notificationPanel.notification-panel{
+ box-sizing:border-box!important;width:min(390px,calc(100vw - 24px))!important;
+ max-width:calc(100vw - 24px)!important;max-height:min(68vh,560px)!important;
+ overflow:hidden!important;padding:0!important;border:1px solid #c9a451!important;
+ border-radius:18px!important;
+ background:linear-gradient(150deg,#10243d 0%,#09182b 58%,#06111f 100%)!important;
+ box-shadow:0 22px 55px #000d,0 0 0 1px #f4d27a20,inset 0 1px #fff2!important;
+ color:#f4f6fb!important;backdrop-filter:blur(18px);
+}
+#notificationPanel .notification-head{
+ position:relative;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;
+ margin:0!important;padding:16px 16px 13px!important;
+ border-bottom:1px solid #d0aa5544!important;
+ background:linear-gradient(100deg,#152c48,#0d1d32)!important;
+}
+#notificationPanel .notification-head:before{
+ content:"";width:4px;height:27px;border-radius:8px;
+ background:linear-gradient(#fff0a8,#c38b27);box-shadow:0 0 12px #e9bd5b88;
+}
+#notificationPanel .notification-head strong{
+ flex:1;color:#ffe6a0!important;font-size:1rem!important;
+ letter-spacing:.02em;text-shadow:0 1px 8px #e6b94b22;
+}
+#notificationPanel .notification-head button{
+ border:1px solid #b99752!important;border-radius:9px!important;
+ padding:7px 10px!important;background:#152b45!important;
+ color:#f5e5bb!important;font-size:.7rem!important;font-weight:750!important;
+ white-space:nowrap;
+}
+#notificationPanel #notificationList{
+ max-height:calc(min(68vh,560px) - 112px);overflow-y:auto;
+ padding:5px 12px 8px;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#94733c #0a192b;
+}
+#notificationPanel .notification-item{
+ position:relative;margin:7px 0!important;padding:12px 12px 12px 43px!important;
+ border:1px solid #38516d!important;border-radius:12px!important;
+ background:linear-gradient(110deg,#142b45,#0c1d31)!important;
+ box-shadow:inset 0 1px #ffffff0a!important;
+}
+#notificationPanel .notification-item:before{
+ content:"⚽";position:absolute;left:12px;top:13px;
+ width:22px;height:22px;display:grid;place-items:center;
+ border:1px solid #c9a451;border-radius:8px;
+ background:#172d47;color:#ffe18a;font-size:12px;
+}
+#notificationPanel .notification-item b{
+ color:#fff!important;font-size:.84rem!important;line-height:1.45!important;
+ overflow-wrap:anywhere;
+}
+#notificationPanel .notification-item small{
+ color:#b5c5d8!important;font-size:.7rem!important;line-height:1.5!important;
+ margin-top:5px!important;
+}
+#notificationPanel .notification-empty{
+ margin:12px 2px;padding:18px 12px!important;
+ border:1px dashed #617b98!important;border-radius:12px!important;
+ background:#0d2035;color:#c5d2e2!important;line-height:1.5;
+}
+#notificationPanel .notification-foot{
+ margin:0!important;padding:10px 15px 12px!important;
+ border-top:1px solid #d0aa5533!important;
+ background:#081629;color:#91a5bc!important;
+ font-size:.66rem!important;line-height:1.45;
+}
+@media(max-width:760px){
+ #notificationPanel.notification-panel{
+  top:calc(100% + 10px)!important;
+  width:min(370px,calc(100vw - 24px))!important;
+  max-height:64vh!important;border-radius:16px!important;
+ }
+ .notification-wrap.panel-left #notificationPanel{left:auto!important;right:0!important}
+ #notificationPanel #notificationList{max-height:calc(64vh - 112px)}
+ #notificationPanel .notification-head{padding:14px 13px 12px!important}
+ #notificationPanel .notification-item{padding:11px 10px 11px 40px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #notificationPanel .notification-item{animation:llNoticeEnter .22s ease-out both}
+ @keyframes llNoticeEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
+
 </body></html>
