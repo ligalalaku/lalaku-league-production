@@ -3522,4 +3522,53 @@ html,body{max-width:100%;overflow-x:hidden}
  }
 }
 </style>
+
+<style id="ll-android-profile-photo-render-fix">
+@media(max-width:760px){
+ .ll-profile-overview .ll-profile-poster{
+   position:relative!important;display:block!important;
+   width:min(68%,250px)!important;height:auto!important;
+   aspect-ratio:3/4!important;min-height:0!important;
+   overflow:hidden!important;
+ }
+ .ll-profile-overview .ll-profile-flip{
+   position:absolute!important;inset:0!important;
+   display:block!important;width:100%!important;height:100%!important;
+   min-height:0!important;overflow:hidden!important;
+   perspective:none!important;transform:none!important;
+ }
+ .ll-profile-overview .ll-profile-flip-inner{
+   position:absolute!important;inset:0!important;
+   width:100%!important;height:100%!important;min-height:0!important;
+   transform:none!important;transform-style:flat!important;
+   -webkit-transform-style:flat!important;
+ }
+ .ll-profile-overview .ll-profile-flip-face{
+   position:absolute!important;inset:0!important;
+   display:flex!important;align-items:center!important;justify-content:center!important;
+   width:100%!important;height:100%!important;
+   transform:none!important;backface-visibility:visible!important;
+   -webkit-backface-visibility:visible!important;
+   opacity:0!important;visibility:hidden!important;
+ }
+ .ll-profile-overview .ll-profile-flip-front{
+   z-index:2!important;opacity:1!important;visibility:visible!important;
+ }
+ .ll-profile-overview .ll-profile-flip-back{
+   z-index:1!important;opacity:0!important;visibility:hidden!important;
+ }
+ .ll-profile-overview .ll-profile-flip.is-flipped .ll-profile-flip-front{
+   opacity:0!important;visibility:hidden!important;
+ }
+ .ll-profile-overview .ll-profile-flip.is-flipped .ll-profile-flip-back{
+   z-index:3!important;opacity:1!important;visibility:visible!important;
+ }
+ .ll-profile-overview .ll-profile-flip-face img.ll-profile-poster-img{
+   display:block!important;position:relative!important;
+   width:100%!important;height:100%!important;
+   max-width:100%!important;max-height:100%!important;
+   object-fit:contain!important;visibility:visible!important;opacity:1!important;
+ }
+}
+</style>
 </body></html>
