@@ -2079,6 +2079,11 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 @media(max-width:760px){.ll-inner-portal-hero{margin:0 0 13px!important;border-radius:12px!important}}
 </style>
 
+<style id="ll-inner-portal-visibility-guard">
+/* Portal tambahan hanya boleh terlihat saat halaman Klasemen/Pertandingan aktif. */
+body:not(.ll-inner-page) .ll-inner-portal-hero{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.ll-inner-page .ll-inner-portal-hero{display:block!important}
+</style>
 </head>
 <body>
 
