@@ -1871,6 +1871,36 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 /* Persistent maintenance gate: visible immediately to prevent a page flash. */
 #ll-maintenance-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:linear-gradient(180deg,#030914d9,#020711f5),url("stadium-background.webp") center/cover no-repeat;color:#f7f8fb;text-align:center}#ll-maintenance-gate[hidden]{display:none!important}.ll-maintenance-card{width:min(560px,100%);padding:clamp(24px,5vw,42px);border:1px solid #c5a34e;border-radius:22px;background:linear-gradient(145deg,#0b1b31ed,#050d1bee);box-shadow:0 18px 60px #000a,0 0 28px #d3ad4c22}.ll-maintenance-logo{width:76px;height:76px;object-fit:contain;margin:0 auto 12px;filter:drop-shadow(0 0 12px #d6b34c55)}.ll-maintenance-kicker{color:#d9bd72;font-size:.68rem;font-weight:800;letter-spacing:.24em}.ll-maintenance-card h1{margin:8px 0;color:#f4d77f;font-size:clamp(1.7rem,6vw,2.5rem);letter-spacing:.08em;line-height:1.12}.ll-maintenance-card p{max-width:420px;margin:12px auto 22px;color:#c3cfdf;font-size:.94rem}.ll-maintenance-divider{height:1px;margin:22px 0;background:linear-gradient(90deg,transparent,#a98b43,transparent)}#ll-maintenance-admin-login{width:100%;min-height:48px;border:1px solid #f0d27b;border-radius:11px;background:linear-gradient(110deg,#f5dc8d,#c99736);color:#101827;font-weight:900;letter-spacing:.08em}.ll-maintenance-foot{display:block;margin-top:14px;color:#8998ad;font-size:.68rem;letter-spacing:.12em}#ll-maintenance-admin-panel{border-color:#b99a50;background:linear-gradient(135deg,#10223a,#081321)}#ll-maintenance-toggle{min-height:44px;padding:10px 18px;border:1px solid #e6c66c;border-radius:10px;background:linear-gradient(110deg,#f5dc8d,#c99736);color:#101827;font-weight:850}#ll-maintenance-toggle:disabled{opacity:.6;cursor:wait}
 </style>
+
+<style id="ll-champion-square-carousel">
+/* Galeri juara: bingkai persegi, tiga foto berganti setiap enam detik. */
+.ll-reference-hero{display:grid!important;place-items:center!important;position:relative!important}
+.ll-champion-square{
+ position:relative!important;z-index:2;width:clamp(170px,25vw,285px)!important;
+ aspect-ratio:1/1!important;overflow:hidden!important;border:2px solid #d8b45d!important;
+ border-radius:16px!important;background:#061426!important;box-shadow:0 10px 32px #000b,0 0 20px #d7ad4d55!important;
+}
+.ll-champion-slide{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ display:block!important;object-fit:cover!important;object-position:center!important;
+ opacity:0!important;transform:scale(.86) rotate(-3deg)!important;
+ animation:llChampionSquareShow 18s infinite!important;
+}
+.ll-champion-one{animation-delay:0s!important}
+.ll-champion-two{animation-delay:6s!important}
+.ll-champion-three{animation-delay:12s!important}
+@keyframes llChampionSquareShow{
+ 0%{opacity:0;transform:scale(.86) rotate(-3deg)}
+ 4%,29%{opacity:1;transform:scale(1) rotate(0)}
+ 33.333%,100%{opacity:0;transform:scale(1.08) rotate(3deg)}
+}
+@media(max-width:760px){
+ .ll-champion-square{width:clamp(145px,46vw,205px)!important;border-radius:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ll-champion-slide{animation:none!important}
+ .ll-champion-one{opacity:1!important;transform:none!important}
+}
+</style>
 </head>
 <body>
 
@@ -1907,7 +1937,13 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
         <button class="ll-nav-link" data-page="info"><span>Informasi</span></button>
         <button class="ll-admin-link" id="ll-admin-jump" type="button">♙ <span>Admin Login</span></button>
       </nav>
-      <section class="ll-hero ll-reference-hero" aria-label="Lalaku League Season 3"></section>
+      <section class="ll-hero ll-reference-hero" aria-label="Galeri Juara Lalaku League Season 1 sampai Season 3">
+  <div class="ll-champion-square" aria-label="Foto juara berganti setiap enam detik">
+    <img class="ll-champion-slide ll-champion-one" src="juara-musim1.webp" alt="Juara Musim 1">
+    <img class="ll-champion-slide ll-champion-two" src="juara-musim2.webp" alt="Juara Musim 2">
+    <img class="ll-champion-slide ll-champion-three" src="foto-utama-portal.webp" alt="Juara Musim 3">
+  </div>
+</section>
       <section class="ll-stat-strip ll-reference-stats" aria-label="Ringkasan kompetisi">
         <div><span class="ll-stat-icon">♟</span><span><b id="ll-stat-players">12</b><small>Pemain Peserta</small></span></div>
         <div><span class="ll-stat-icon">⚽</span><span><b id="ll-stat-total-matches">132</b><small>Pertandingan Selesai</small></span></div>
