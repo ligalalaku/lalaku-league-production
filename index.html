@@ -3573,6 +3573,7 @@ html,body{max-width:100%;overflow-x:hidden}
 </style>
 
 <style id="ll-android-profile-photo-final-layout">
+/* Android Season 3: fixed portrait frame + genuine 3D Y-axis flip. */
 @media(max-width:760px){
  body .ll-profile-overview.ll-profile-season3 .ll-profile-poster{
   display:block!important;position:relative!important;
@@ -3581,29 +3582,37 @@ html,body{max-width:100%;overflow-x:hidden}
   padding:5px!important;overflow:hidden!important;box-sizing:border-box!important;
  }
  body .ll-profile-overview.ll-profile-season3 .ll-profile-poster>.ll-profile-flip{
-  display:block!important;position:relative!important;inset:auto!important;
-  width:100%!important;height:100%!important;min-height:0!important;
-  padding:0!important;overflow:hidden!important;transform:none!important;perspective:none!important;
+  display:block!important;position:absolute!important;inset:5px!important;
+  width:auto!important;height:auto!important;min-height:0!important;
+  padding:0!important;overflow:visible!important;
+  perspective:1100px!important;-webkit-perspective:1100px!important;
+  transform:none!important;
  }
  body .ll-profile-overview.ll-profile-season3 .ll-profile-flip-inner{
-  display:block!important;position:relative!important;inset:auto!important;
+  display:block!important;position:absolute!important;inset:0!important;
   width:100%!important;height:100%!important;min-height:0!important;
-  transform:none!important;transform-style:flat!important;-webkit-transform-style:flat!important;
+  transform:rotateY(0deg)!important;
+  transform-style:preserve-3d!important;-webkit-transform-style:preserve-3d!important;
+  transition:transform .78s cubic-bezier(.2,.72,.22,1)!important;
+  -webkit-transition:-webkit-transform .78s cubic-bezier(.2,.72,.22,1)!important;
+ }
+ body .ll-profile-overview.ll-profile-season3 .ll-profile-flip.is-flipped .ll-profile-flip-inner{
+  transform:rotateY(180deg)!important;-webkit-transform:rotateY(180deg)!important;
  }
  body .ll-profile-overview.ll-profile-season3 .ll-profile-flip-face{
-  display:none!important;position:absolute!important;inset:0!important;
-  width:100%!important;height:100%!important;transform:none!important;
+  display:flex!important;position:absolute!important;inset:0!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  overflow:hidden!important;border-radius:10px!important;
   opacity:1!important;visibility:visible!important;
-  backface-visibility:visible!important;-webkit-backface-visibility:visible!important;
+  backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;
  }
  body .ll-profile-overview.ll-profile-season3 .ll-profile-flip-front{
-  display:flex!important;position:relative!important;inset:auto!important;
-  width:100%!important;height:100%!important;min-height:100%!important;
+  transform:rotateY(0deg)!important;-webkit-transform:rotateY(0deg)!important;z-index:2!important;
  }
- body .ll-profile-overview.ll-profile-season3 .ll-profile-flip-back{display:none!important}
- body .ll-profile-overview.ll-profile-season3 .ll-profile-flip.is-flipped .ll-profile-flip-front{display:none!important}
- body .ll-profile-overview.ll-profile-season3 .ll-profile-flip.is-flipped .ll-profile-flip-back{
-  display:flex!important;position:absolute!important;inset:0!important;
+ body .ll-profile-overview.ll-profile-season3 .ll-profile-flip-back{
+  display:flex!important;transform:rotateY(180deg)!important;
+  -webkit-transform:rotateY(180deg)!important;z-index:1!important;
  }
  body .ll-profile-overview.ll-profile-season3 .ll-profile-flip-face img.ll-profile-poster-img{
   display:block!important;position:relative!important;inset:auto!important;
