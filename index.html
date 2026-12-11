@@ -1766,35 +1766,34 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
 
 
 <style id="ll-portal-hero-image">
-/* Hero beranda Season 3: gunakan artwork portal yang diunggah ke root repository. */
+/* Rasio asli seluruh artwork portal juara: 2069 x 760 px. */
 .ll-reference-hero{
   display:block!important;
   position:relative!important;
   width:100%!important;
-  min-height:clamp(205px,32vw,370px)!important;
   height:auto!important;
-  aspect-ratio:auto!important;
+  min-height:0!important;
+  aspect-ratio:2069/760!important;
   margin:0!important;
   padding:0!important;
   overflow:hidden!important;
   border:1px solid #b88d3d!important;
   border-radius:16px!important;
-  background-image:url("foto-utama-portal.webp")!important;
-  background-position:center center!important;
-  background-size:cover!important;
-  background-repeat:no-repeat!important;
+  background:#061426!important;
+  background-image:none!important;
   box-shadow:0 10px 30px #0009!important;
 }
 .ll-reference-hero::before,
 .ll-reference-hero::after{display:none!important;content:none!important}
 .ll-reference-hero .ll-hero-copy,
 .ll-reference-hero .ll-hero-art{display:none!important}
+.ll-champion-square{position:absolute!important;inset:0!important}
+.ll-champion-slide{
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;
+}
 @media(max-width:760px){
-  .ll-reference-hero{
-    min-height:clamp(190px,36vw,260px)!important;
-    border-radius:13px!important;
-    background-position:center center!important;
-  }
+  .ll-reference-hero{border-radius:13px!important}
 }
 </style>
 
@@ -3309,52 +3308,18 @@ html,body{max-width:100%;overflow-x:hidden}
 
 
 <style id="ll-desktop-portal-photo-fit">
-/* Desktop: pertahankan rasio artwork, bukan tinggi tetap yang memotong foto. */
+/* Semua layar mengikuti rasio asli foto juara, bukan rasio 16:9. */
 @media(min-width:761px){
-  .ll-header{
-    padding-top:2px!important;
-    padding-bottom:2px!important;
-    margin-bottom:4px!important;
-    min-height:0!important;
-  }
+  .ll-header{padding-top:2px!important;padding-bottom:2px!important;margin-bottom:4px!important;min-height:0!important}
   .ll-season-switcher{margin-top:0!important;margin-bottom:5px!important}
-  #ll-primary-nav{
-    padding:5px 9px!important;
-    gap:4px!important;
-    margin:0 0 8px!important;
-    min-height:0!important;
-  }
-  #ll-primary-nav .ll-nav-link,
-  #ll-primary-nav .ll-admin-link{
-    min-height:38px!important;
-    padding:7px 12px!important;
-    line-height:1.15!important;
-  }
+  #ll-primary-nav{padding:5px 9px!important;gap:4px!important;margin:0 0 8px!important;min-height:0!important}
+  #ll-primary-nav .ll-nav-link,#ll-primary-nav .ll-admin-link{min-height:38px!important;padding:7px 12px!important;line-height:1.15!important}
   .ll-reference-hero{
-    display:block!important;
-    width:100%!important;
-    height:auto!important;
-    min-height:0!important;
-    aspect-ratio:16/9!important;
-    margin:0!important;
-    overflow:hidden!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:2069/760!important;overflow:hidden!important;
   }
-  .ll-champion-square{
-    position:absolute!important;
-    inset:0!important;
-    width:100%!important;
-    height:100%!important;
-  }
-  .ll-champion-slide{
-    position:absolute!important;
-    inset:0!important;
-    width:100%!important;
-    height:100%!important;
-    object-fit:contain!important;
-    object-position:center!important;
-    transform:none!important;
-    background:#061426!important;
-  }
+  .ll-champion-square{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+  .ll-champion-slide{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:none!important}
 }
 </style>
 
