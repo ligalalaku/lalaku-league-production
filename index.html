@@ -2118,7 +2118,7 @@ html,body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
       <section class="ll-stat-strip ll-reference-stats" aria-label="Ringkasan kompetisi">
         <div><span class="ll-stat-icon">♟</span><span><b id="ll-stat-players">12</b><small>Pemain Peserta</small></span></div>
         <div><span class="ll-stat-icon">⚽</span><span><b id="ll-stat-total-matches">132</b><small>Pertandingan Selesai</small></span></div>
-        <div><span class="ll-stat-icon">▦</span><span><b>0</b><small>Pertandingan Hari Ini</small></span></div>
+        <div><span class="ll-stat-icon">▦</span><span><b id="ll-stat-today-matches">0</b><small>Pertandingan Hari Ini</small></span></div>
         <div><span class="ll-stat-icon">🏆</span><span><b id="ll-stat-season-label">—</b><small id="ll-stat-season-status">BELUM ADA PEMUNCAK</small></span></div>
       </section>
       <div class="ll-feature-grid">
@@ -2359,6 +2359,20 @@ function updateSeasonHome(archiveScores=null){
   const currentRecords=playedRecords(),currentLeader=currentRecords.length?computeStandings()[0]:null;
   set('ll-stat-season-label',currentLeader?currentLeader.p:'—');
   set('ll-stat-season-status',currentLeader?'PEMUNCAK SEMENTARA · '+currentLeader.pts+' POIN':'BELUM ADA PEMUNCAK');
+ }
+ // Hitung pertandingan yang hasilnya disimpan hari ini berdasarkan waktu lokal perangkat.
+ // Fixture belum memiliki tanggal kick-off; updatedAt adalah cap waktu resmi penyimpanan skor.
+ if(activeSeason===1){
+  set('ll-stat-today-matches','—');
+ }else{
+  const sourceToday=activeSeason===2?(archiveScores||season2Scores||{}):(archiveScores||season3Scores||{});
+  const now=new Date(),todayKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  const todayCount=Object.values(sourceToday).filter(x=>{
+   if(!x||x.status!=='played'||!Number.isFinite(Number(x.homeScore))||!Number.isFinite(Number(x.awayScore))||!Number.isFinite(Number(x.updatedAt)))return false;
+   const d=new Date(Number(x.updatedAt));
+   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')===todayKey;
+  }).length;
+  set('ll-stat-today-matches',String(todayCount));
  }
  const ribbon=$('ll-season-hero-label');if(ribbon)ribbon.textContent=label.toUpperCase();
  renderMatchCenter();
