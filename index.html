@@ -4831,29 +4831,28 @@ document.addEventListener('focusin',e=>{
 @media(max-width:520px){.ll-profile-pending-panel{padding:10px}.ll-profile-pending-card{grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px}.ll-profile-pending-number{width:29px;height:30px;font-size:.68rem}.ll-profile-pending-side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;gap:6px}.ll-profile-pending-opponent{font-size:.72rem}.ll-profile-pending-status{font-size:.49rem}.ll-profile-pending-meta{font-size:.54rem}}
 </style>
 <style id="ll-official-player-navy-stadium-bg">
-/* Latar premium khusus area identitas Official Player; struktur dan statistik tidak diubah. */
+/* Hilangkan lapisan latar ganda; gunakan satu background dari panel profil induk. */
 .ll-profile-main{
- position:relative!important;isolation:isolate!important;overflow:hidden!important;
- border:1px solid rgba(91,165,224,.42)!important;border-radius:14px!important;
- background:
-  radial-gradient(ellipse at 82% 8%,rgba(22,119,201,.28),transparent 42%),
-  radial-gradient(ellipse at 8% 92%,rgba(12,75,137,.32),transparent 48%),
-  linear-gradient(145deg,rgba(5,20,40,.97),rgba(4,14,30,.96) 55%,rgba(8,31,57,.97))!important;
- box-shadow:inset 0 0 35px rgba(23,111,190,.13),0 8px 22px rgba(0,0,0,.22)!important;
+ position:relative!important;isolation:auto!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;
 }
-.ll-profile-main:before{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.42;
- background:
-  repeating-linear-gradient(132deg,transparent 0 34px,rgba(75,153,218,.07) 35px,transparent 37px 68px),
-  radial-gradient(ellipse at 50% 0%,rgba(77,165,240,.16),transparent 58%);
-}
-.ll-profile-main:after{
- content:"";position:absolute;left:0;right:0;top:0;height:2px;z-index:0;pointer-events:none;
- background:linear-gradient(90deg,transparent,rgba(62,174,255,.85),rgba(225,184,91,.72),transparent);
- opacity:.8;
-}
+.ll-profile-main:before,.ll-profile-main:after{content:none!important;display:none!important}
 .ll-profile-main>*{position:relative;z-index:1}
-@media(max-width:760px){.ll-profile-main{border-radius:12px!important}}
+/* Garis pemisah dan bingkai statistik dibuat tegas, konsisten, dan kontras. */
+.ll-profile-title-row{border-bottom:0!important}
+.ll-profile-meta{border:1.5px solid #d2ad5a!important;background:rgba(5,19,36,.94)!important}
+.ll-profile-meta>div+div,.ll-profile-records>div+div,.ll-profile-stats-secondary>div+div{
+ border-left:1.5px solid #b9954d!important;
+}
+.ll-profile-points,.ll-profile-records,.ll-profile-stats-secondary,.ll-profile-form{
+ border:1.5px solid #c7a04d!important;
+}
+.ll-profile-points{border-color:#38baff!important}
+.ll-profile-table-wrap{border:1.5px solid #b9954d!important}
+.ll-profile-table th{border-bottom:1.5px solid #d2ad5a!important}
+.ll-profile-table td{border-bottom:1px solid rgba(185,149,77,.72)!important}
+.ll-profile-section-heading{border-bottom:1.5px solid #d2ad5a!important}
 </style>
 <style id="ll-player-card-uploaded-background">
 /* Gunakan artwork bg-kartu-pemain.webp sebagai latar kartu pemain Season 3. */
