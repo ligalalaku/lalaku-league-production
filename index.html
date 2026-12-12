@@ -4510,4 +4510,38 @@ html,body{max-width:100%;overflow-x:hidden}
   }
 }
 </style>
+<style id="ll-admin-match-search-behavior-v8">
+/* Exact same mobile input sizing used by the working Season 3 Match search. */
+@media(max-width:680px){
+ #admin-season3-panel input[type="search"],
+ #admin-season3-panel input[type="text"],
+ #admin-season3-panel input[type="number"],
+ #admin-season3-panel select,
+ #admin-score-panel input[type="search"],
+ #admin-score-panel input[type="text"],
+ #admin-score-panel input[type="number"],
+ #admin-score-panel select{
+  display:block;box-sizing:border-box;max-width:100%;min-width:0;
+  font-size:16px!important;line-height:1.35!important;
+  -webkit-text-size-adjust:100%;touch-action:pan-y;
+ }
+ #admin-season3-panel input:focus,
+ #admin-season3-panel select:focus,
+ #admin-score-panel input:focus,
+ #admin-score-panel select:focus{
+  font-size:16px!important;transform:none!important;zoom:1!important;
+  scroll-margin-inline:0;
+ }
+}
+</style>
+<script id="ll-admin-match-search-behavior-v8-js">
+/* Mirror the working Match search focus handler for Admin search and score fields. */
+document.addEventListener('focusin',e=>{
+ const el=e.target;
+ if(el&&el.matches&&el.matches('#admin-season3-panel input,#admin-season3-panel select,#admin-season3-panel textarea,#admin-score-panel input,#admin-score-panel select,#admin-score-panel textarea')){
+  const y=window.scrollY;
+  requestAnimationFrame(()=>window.scrollTo({left:0,top:y,behavior:'instant'}));
+ }
+},true);
+</script>
 </body></html>
