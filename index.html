@@ -4218,4 +4218,25 @@ html,body{max-width:100%;overflow-x:hidden}
 #ll-score-update-toast{z-index:2147483000!important;position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important}
 #ll-score-update-toast.show{display:flex!important;visibility:visible!important;opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
 </style>
+<style id="ll-mobile-no-focus-zoom-v1">
+/* Mobile browser: prevent focus auto-zoom while keeping the original page scale. */
+@media screen and (max-width: 900px){
+ html,body{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+ select,textarea,[contenteditable="true"]{
+  font-size:16px!important;
+  line-height:1.35!important;
+  max-font-size:16px;
+  touch-action:manipulation!important;
+  -webkit-appearance:none;
+  appearance:none;
+ }
+ input[type="number"],input[type="search"],input[type="text"],input[type="email"],input[type="password"],input[type="tel"],input[type="date"],select,textarea{
+  font-size:16px!important;
+ }
+ button,a,[role="button"],.btn,.ll-nav-link,.ll-admin-link{
+  touch-action:manipulation!important;
+ }
+}
+</style>
 </body></html>
