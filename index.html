@@ -4615,6 +4615,63 @@ document.addEventListener('focusin',e=>{
     box-sizing: border-box !important;
   }
 }
+
+</style>
+
+<style id="ll-admin-public-match-input-parity-v11">
+/* Samakan ukuran dan perilaku fokus input Admin dengan pencarian menu Pertandingan.
+   Ukuran kotak tidak berubah saat fokus; fungsi input dan event tetap berjalan. */
+@media screen and (max-width: 900px) {
+  #s3-player-search,
+  #s3-player-search:focus,
+  #admin-season3-panel .ll-s3-score-input,
+  #admin-season3-panel .ll-s3-score-input:focus,
+  .ll-s3-quick-fixtures input[type="number"],
+  .ll-s3-quick-fixtures input[type="number"]:focus,
+  #admin-fixtures-list input[type="number"],
+  #admin-fixtures-list input[type="number"]:focus {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    font-family: inherit !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    font-weight: inherit !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    transform: none !important;
+    zoom: 1 !important;
+    scale: none !important;
+    animation: none !important;
+    transition: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #s3-player-search,
+  #s3-player-search:focus {
+    display: block !important;
+    width: 100% !important;
+    min-height: 46px !important;
+    padding: 11px 14px !important;
+  }
+  #admin-season3-panel .ll-s3-score-input,
+  #admin-season3-panel .ll-s3-score-input:focus,
+  .ll-s3-quick-fixtures input[type="number"],
+  .ll-s3-quick-fixtures input[type="number"]:focus {
+    width: 39px !important;
+    min-width: 39px !important;
+    max-width: 39px !important;
+    min-height: 40px !important;
+    padding: 5px 2px !important;
+    font-weight: 850 !important;
+  }
+  #s3-player-search:focus,
+  #admin-season3-panel .ll-s3-score-input:focus,
+  .ll-s3-quick-fixtures input[type="number"]:focus,
+  #admin-fixtures-list input[type="number"]:focus {
+    outline-offset: 1px !important;
+  }
+}
 </style>
 
 </body></html>
