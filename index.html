@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#07101e">
 <title>Lalaku League — Official Competition Portal</title>
 <style>
@@ -4281,6 +4281,61 @@ html,body{max-width:100%;overflow-x:hidden}
  background:#dc2626!important;
  background-image:linear-gradient(145deg,#fb5252 0%,#dc2626 58%,#991b1b 100%)!important;
  box-shadow:0 0 10px #ef444435!important;
+}
+</style>
+<style id="ll-standings-solid-form-and-admin-focus-lock-v2">
+/* Klasemen: match the player-profile form indicators (solid fills, no letters or outlines). */
+#detail.standings-page .standings-form-chip.form-win,
+#detail.standings-page .standings-form-chip.form-draw,
+#detail.standings-page .standings-form-chip.form-loss{
+ border:0!important;
+ outline:0!important;
+ color:transparent!important;
+ font-size:0!important;
+ line-height:0!important;
+ text-shadow:none!important;
+ box-shadow:none!important;
+}
+#detail.standings-page .standings-form-chip.form-win{
+ background:#16a34a!important;
+ background-image:linear-gradient(145deg,#22c55e 0%,#119447 58%,#08763a 100%)!important;
+}
+#detail.standings-page .standings-form-chip.form-draw{
+ background:#eab308!important;
+ background-image:linear-gradient(145deg,#fde047 0%,#eab308 58%,#b77905 100%)!important;
+}
+#detail.standings-page .standings-form-chip.form-loss{
+ background:#dc2626!important;
+ background-image:linear-gradient(145deg,#fb5252 0%,#dc2626 58%,#991b1b 100%)!important;
+}
+/* Lock mobile page scale and keep admin controls at a stable text size on focus. */
+@media screen and (max-width:900px){
+ html,body{width:100%;max-width:100%;-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+ #admin-season3-panel input,
+ #admin-season3-panel select,
+ #admin-season3-panel textarea,
+ #admin-score-panel input,
+ #admin-score-panel select,
+ #admin-score-panel textarea,
+ #admin-season3-panel #s3-player-search,
+ #admin-season3-panel .ll-s3-score-input{
+  box-sizing:border-box!important;
+  font-size:16px!important;
+  line-height:1.25!important;
+  max-width:100%!important;
+  scroll-margin-block:12px!important;
+  touch-action:pan-y manipulation!important;
+ }
+ #admin-season3-panel input:focus,
+ #admin-season3-panel select:focus,
+ #admin-season3-panel textarea:focus,
+ #admin-score-panel input:focus,
+ #admin-score-panel select:focus,
+ #admin-score-panel textarea:focus{
+  font-size:16px!important;
+  transform:none!important;
+  zoom:1!important;
+ }
 }
 </style>
 </body></html>
