@@ -4855,18 +4855,9 @@ document.addEventListener('focusin',e=>{
 .ll-profile-section-heading{border-bottom:1.5px solid #d2ad5a!important}
 </style>
 <style id="ll-player-card-uploaded-background">
-/* Gunakan artwork bg-kartu-pemain.webp sebagai latar kartu pemain Season 3. */
-.season3-player-card .player-card-art{
- background:#07182b url('bg-kartu-pemain.webp') center center/cover no-repeat!important;
-}
-.season3-player-card .player-photo{
- background:transparent!important;
- object-fit:contain!important;
- object-position:center center!important;
-}
-.season3-player-card .player-shield{
- background:linear-gradient(135deg,rgba(5,18,34,.88),rgba(11,38,62,.78))!important;
- backdrop-filter:blur(3px);
+/* Background unggahan dipakai pada keseluruhan kartu profil pemain, menggantikan background stadion lama. */
+.ll-profile-overview{
+ background:linear-gradient(135deg,rgba(3,14,29,.22),rgba(3,14,29,.12)),url('bg-kartu-pemain.webp') center center/cover no-repeat!important;
 }
 </style>
 </body></html>
