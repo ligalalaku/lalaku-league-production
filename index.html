@@ -3167,6 +3167,7 @@ html,body{max-width:100%;overflow-x:hidden}
   .s3-public-controls label:last-child{grid-column:1/-1;width:100%;min-width:0}
 }
 
+</style>
 <style id="ll-s3-clean-borderless">
 /* Season 3 — clean premium: hilangkan bingkai panel, bukan elemen interaktif */
 #detail:has(.s3-public){
@@ -4424,6 +4425,46 @@ html,body{max-width:100%;overflow-x:hidden}
  #admin-season3-panel .ll-s3-score-input{
   width:54px!important;min-width:54px!important;max-width:54px!important;
   font-size:16px!important;
+ }
+}
+</style>
+<style id="ll-admin-match-search-lock-v6">
+/* Admin input controls deliberately use the same mobile focus sizing as the working Match search. */
+@media screen and (max-width: 900px){
+ #admin-season3-panel .ll-s3-search input[type="search"],
+ #admin-season3-panel #s3-player-search,
+ #admin-season3-panel input.ll-s3-score-input,
+ #admin-season3-panel .ll-s3-score-input,
+ #admin-score-panel input,
+ #admin-score-panel select,
+ #admin-score-panel textarea{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  box-sizing:border-box!important;
+  font-size:16px!important;
+  line-height:1.35!important;
+  -webkit-text-size-adjust:100%!important;
+  text-size-adjust:100%!important;
+  transform:none!important;
+  zoom:1!important;
+ }
+ #admin-season3-panel .ll-s3-search input[type="search"]:focus,
+ #admin-season3-panel #s3-player-search:focus,
+ #admin-season3-panel .ll-s3-score-input:focus,
+ #admin-score-panel input:focus,
+ #admin-score-panel select:focus,
+ #admin-score-panel textarea:focus{
+  font-size:16px!important;
+  transform:none!important;
+  zoom:1!important;
+  outline-offset:1px!important;
+ }
+ #admin-season3-panel .ll-s3-search input[type="search"],
+ #admin-season3-panel #s3-player-search{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+ }
+ #admin-season3-panel .ll-s3-score-input{
+  width:54px!important;min-width:54px!important;max-width:54px!important;
  }
 }
 </style>
