@@ -2699,6 +2699,20 @@ function searchSeason3Player(query){
  box.innerHTML=matches.map(m=>'<button type="button" role="option" data-s3-search-round="'+m.round+'" data-s3-search-week="'+m.week+'" data-s3-search-id="'+m.id+'"><span>'+(m.home+' vs '+m.away)+'</span><small>'+(m.round===1?'Putaran 1':'Putaran 2')+' · Pekan '+m.week+'</small></button>').join('');
 }
 $('s3-player-search').addEventListener('input',e=>searchSeason3Player(e.target.value));
+function showSeason3ScoreToast(title,detail){
+ let toast=document.getElementById('ll-score-update-toast');
+ if(!toast){
+  toast=document.createElement('div');toast.id='ll-score-update-toast';toast.className='ll-score-update-toast';
+  toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');
+  toast.innerHTML='<span class="ll-score-toast-icon" aria-hidden="true">✓</span><span class="ll-score-toast-copy"><strong></strong><small></small></span>';
+  document.body.appendChild(toast);
+ }
+ toast.querySelector('strong').textContent=title;
+ toast.querySelector('small').textContent=detail;
+ toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
+ clearTimeout(window.llScoreToastTimer);
+ window.llScoreToastTimer=setTimeout(()=>toast.classList.remove('show'),3600);
+}
 $('admin-season3-panel').addEventListener('click',async e=>{
   const result=e.target.closest('[data-s3-search-id]');
   if(result){
@@ -2751,16 +2765,18 @@ $('admin-season3-panel').addEventListener('click',async e=>{
   if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){
     $('s3-save-status').textContent='Isi kedua skor dengan angka bulat 0 atau lebih, atau kosongkan KEDUANYA untuk menghapus hasil.';return;
   }
+  const wasSaved=!!season3Scores[f.id];
   const record={matchId:f.id,season:3,round:f.round,matchday:f.matchday,home:f.home,away:f.away,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
-  save.disabled=true;const originalLabel=save.textContent;save.textContent='Menyimpan...';
-  $('s3-save-status').textContent='Sedang menyimpan '+f.home+' vs '+f.away+' ke Firebase Production...';
+  save.disabled=true;const originalLabel=save.textContent;save.classList.add('is-saving');save.textContent=wasSaved?'Memperbarui...':'Menyimpan...';
+  $('s3-save-status').textContent=(wasSaved?'Memperbarui':'Menyimpan')+' skor '+f.home+' vs '+f.away+' ke Firebase Production...';
   try{
     await db.ref('lalakuLeagueSeason3/matches/'+f.id).set(record);
     season3Scores[f.id]=record;if(activeSeason===3)scores=season3Scores;
     renderSeason3QuickInput();renderAll();
-    $('s3-save-status').textContent='BERHASIL DISIMPAN — '+f.home+' '+record.homeScore+'–'+record.awayScore+' '+f.away+'. Status pertandingan: SELESAI.';
+    $('s3-save-status').textContent=(wasSaved?'SKOR BERHASIL DIPERBARUI':'BERHASIL DISIMPAN')+' — '+f.home+' '+record.homeScore+'–'+record.awayScore+' '+f.away+'. Status pertandingan: SELESAI.';
+    showSeason3ScoreToast(wasSaved?'Skor telah diperbarui!':'Skor berhasil disimpan!',f.home+' '+record.homeScore+' – '+record.awayScore+' '+f.away+' · Klasemen dan statistik telah diperbarui.');
   }catch(err){
-    if(save.isConnected){save.disabled=false;save.textContent=originalLabel;}
+    if(save.isConnected){save.disabled=false;save.classList.remove('is-saving');save.textContent=originalLabel;}
     $('s3-save-status').textContent='GAGAL MENYIMPAN — '+(err.code||err.message)+'. Skor belum dikonfirmasi tersimpan. Periksa login admin dan Firebase Database Rules Production.';
     console.error('Gagal menyimpan skor Season 3:',err);
   }
@@ -3940,4 +3956,39 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 </style>
 
+<style id="ll-season3-score-actions-polish">
+/* Season 3: tombol simpan ringkas dan toast konfirmasi setelah Firebase sukses */
+.ll-s3-save-one{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:76px!important;min-height:34px!important;padding:6px 10px!important;
+ margin:2px 0!important;border-radius:9px!important;font-size:.72rem!important;
+ line-height:1.15!important;font-weight:800!important;white-space:nowrap!important;
+ box-shadow:0 2px 7px #0004!important;transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+}
+.ll-s3-save-one:active{transform:scale(.96)!important}
+.ll-s3-save-one:disabled{opacity:.72!important;cursor:wait!important}
+.ll-s3-save-one.is-saving{filter:saturate(.75)!important}
+.ll-s3-quick-fixtures td:last-child{padding-left:7px!important;padding-right:7px!important}
+.ll-s3-row-status{display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0 5px 0 0!important;line-height:1.2!important}
+@media(max-width:760px){
+ .ll-s3-save-one{min-width:68px!important;min-height:32px!important;padding:6px 8px!important;font-size:.68rem!important}
+ .ll-s3-quick-fixtures td:last-child{white-space:normal!important}
+}
+.ll-score-update-toast{
+ position:fixed;z-index:99999;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+ display:flex;align-items:center;gap:12px;width:min(440px,calc(100vw - 28px));
+ padding:13px 16px;border:1px solid #56d98b;border-radius:15px;
+ color:#f5fff8;background:linear-gradient(135deg,#103b2b 0%,#09291f 100%);
+ box-shadow:0 12px 38px #0009,0 0 22px #37d87938;
+ opacity:0;visibility:hidden;transform:translate(-50%,18px) scale(.97);
+ pointer-events:none;
+}
+.ll-score-update-toast.show{animation:llScoreToastIn .32s cubic-bezier(.2,.8,.2,1) forwards}
+.ll-score-toast-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#5ce68d;color:#07301b;font-size:22px;font-weight:950}
+.ll-score-toast-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ll-score-toast-copy strong{font-size:.92rem;line-height:1.25;color:#c9ffd9}
+.ll-score-toast-copy small{font-size:.74rem;line-height:1.4;color:#d5e9dc;overflow-wrap:anywhere}
+@keyframes llScoreToastIn{0%{opacity:0;visibility:visible;transform:translate(-50%,18px) scale(.97)}100%{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.ll-score-update-toast.show{animation:none;opacity:1;visibility:visible;transform:translate(-50%,0)}}
+</style>
 </body></html>
