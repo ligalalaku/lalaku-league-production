@@ -4112,4 +4112,89 @@ html,body{max-width:100%;overflow-x:hidden}
   #ll-primary-nav .ll-admin-link .ll-admin-emblem svg{width:18px!important;height:18px!important}
 }
 </style>
+<style id="ll-production-centered-toast-nav-v2">
+/* Navigation separators: visually continue the same rhythm through Informasi and Admin. */
+#ll-primary-nav .ll-nav-link[data-page="info"]{position:relative!important;margin-right:5px!important;padding-right:18px!important}
+#ll-primary-nav .ll-nav-link[data-page="info"]::after{
+ content:""!important;position:absolute!important;right:-3px!important;top:24%!important;height:52%!important;
+ width:1px!important;background:linear-gradient(180deg,transparent,#9aa9bd 22%,#9aa9bd 78%,transparent)!important;
+ opacity:.72!important;pointer-events:none!important
+}
+#ll-primary-nav .ll-admin-link{
+ position:relative!important;border:0!important;outline:0!important;box-shadow:none!important;
+ background:transparent!important;color:#f5f7fb!important;margin-left:3px!important;
+ padding:9px 12px!important;border-radius:9px!important
+}
+#ll-primary-nav .ll-admin-link::before{
+ content:""!important;position:absolute!important;left:-7px!important;top:23%!important;height:54%!important;
+ width:1px!important;background:linear-gradient(180deg,transparent,#9aa9bd 22%,#9aa9bd 78%,transparent)!important;
+ opacity:.72!important;pointer-events:none!important
+}
+#ll-primary-nav .ll-admin-link .ll-admin-emblem{
+ width:21px!important;height:21px!important;flex:0 0 21px!important;
+ border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;
+ color:currentColor!important;box-shadow:none!important
+}
+#ll-primary-nav .ll-admin-link .ll-admin-emblem svg{width:18px!important;height:18px!important}
+#ll-primary-nav .ll-admin-link .ll-admin-login-text{color:inherit!important}
+#ll-primary-nav .ll-admin-link:hover{background:#ffffff12!important;color:#fff!important;transform:none!important}
+#ll-primary-nav .ll-admin-link.active,
+#ll-primary-nav .ll-admin-link:focus-visible{
+ background:linear-gradient(135deg,#ffe28a 0%,#e3a928 100%)!important;
+ color:#111a28!important;box-shadow:0 2px 10px #f2c64c44!important
+}
+#ll-primary-nav .ll-admin-link.active .ll-admin-login-text{color:#111a28!important}
+@media(max-width:760px){
+ #ll-primary-nav .ll-nav-link[data-page="info"]{padding-right:5px!important;margin-right:0!important}
+ #ll-primary-nav .ll-nav-link[data-page="info"]::after{right:-3px!important}
+ #ll-primary-nav .ll-admin-link{grid-column:auto!important;margin:0!important;padding:9px 4px!important}
+ #ll-primary-nav .ll-admin-link::before{left:-4px!important}
+}
+/* Premium compact score actions: clear hierarchy, metallic gold edge, navy depth. */
+#admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one{
+ min-width:78px!important;max-width:104px!important;min-height:31px!important;
+ padding:7px 10px!important;border:1px solid #e0c477!important;border-radius:8px!important;
+ background:linear-gradient(155deg,#f5e4b5 0%,#d7b66a 48%,#b88c3f 100%)!important;
+ color:#172238!important;font-size:.66rem!important;font-weight:900!important;
+ letter-spacing:.015em!important;line-height:1.05!important;
+ box-shadow:inset 0 1px 0 #fff9,0 3px 9px #0005!important;
+ text-shadow:0 1px 0 #ffffff55!important;
+ transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important
+}
+#admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one:hover{
+ filter:brightness(1.07)!important;box-shadow:inset 0 1px 0 #fff9,0 4px 13px #d9b65a35!important
+}
+#admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one:active{transform:translateY(1px) scale(.97)!important}
+#admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one:disabled{
+ opacity:.78!important;filter:saturate(.7)!important;cursor:wait!important
+}
+@media(max-width:760px){
+ #admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one{
+  min-width:68px!important;max-width:96px!important;min-height:29px!important;
+  padding:6px 8px!important;font-size:.62rem!important;border-radius:7px!important
+ }
+}
+/* Success confirmation is now a centered on-screen dialog-style toast. */
+.ll-score-update-toast{
+ top:50%!important;left:50%!important;bottom:auto!important;
+ width:min(420px,calc(100vw - 34px))!important;min-height:84px!important;
+ padding:17px 19px!important;gap:13px!important;border:1px solid #70e49a!important;
+ border-radius:17px!important;
+ background:linear-gradient(145deg,#123d2c 0%,#08271e 100%)!important;
+ box-shadow:0 22px 70px #000b,0 0 0 100vmax #02081770,0 0 28px #42db8240!important;
+ opacity:0!important;visibility:hidden!important;
+ transform:translate(-50%,-46%) scale(.94)!important;
+}
+.ll-score-update-toast.show{animation:llScoreToastCenter .36s cubic-bezier(.2,.85,.25,1) forwards!important}
+.ll-score-toast-icon{width:39px!important;height:39px!important;flex-basis:39px!important;font-size:23px!important}
+.ll-score-toast-copy strong{font-size:.98rem!important;letter-spacing:.005em!important}
+.ll-score-toast-copy small{font-size:.78rem!important;line-height:1.45!important}
+@keyframes llScoreToastCenter{
+ 0%{opacity:0;visibility:visible;transform:translate(-50%,-43%) scale(.94)}
+ 100%{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+ .ll-score-update-toast.show{animation:none!important;opacity:1!important;visibility:visible!important;transform:translate(-50%,-50%)!important}
+}
+</style>
 </body></html>
