@@ -2570,7 +2570,7 @@ function renderPlayerProfile(name){
  const formHtml=Array.from({length:5},(_,i)=>form[i]?formChip(form[i]):'<span class="form-chip form-empty" title="Belum ada pertandingan">—</span>').join('');
  const historyRows=history.length?history.map((m,i)=>{
   const home=m.home===name,op=home?m.away:m.home,own=home?m.homeScore:m.awayScore,opp=home?m.awayScore:m.homeScore;
-  const result=own>opp?'M':own<opp?'K':'S',label=result==='M'?'MENANG':result==='K'?'KALAH':'SERI',date=m.date||m.playedAt||'—';
+  const result=own>opp?'M':own<opp?'K':'S',label=result==='M'?'MENANG':result==='K'?'KALAH':'SERI',date=m.date||m.playedAt||(m.updatedAt?new Date(m.updatedAt).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'—');
   return '<tr><td>'+(i+1)+'</td><td>'+date+'</td><td><b>'+name+'</b><span class="ll-profile-vs"> vs </span>'+op+'</td><td class="ll-profile-score">'+own+' – '+opp+'</td><td><span class="ll-profile-result ll-profile-result-'+result.toLowerCase()+'">'+label+'</span></td></tr>';
  }).join(''):'';
  return '<div class="ll-profile-page">'+
