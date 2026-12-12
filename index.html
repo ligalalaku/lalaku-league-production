@@ -2546,6 +2546,8 @@ function renderPlayerProfile(name){
  const rankIndex=table.findIndex(x=>x.p===name),rank=rankIndex>=0?rankIndex+1:'—';
  const playerIndex=players.indexOf(name)+1,playerId=playerIndex>0?'S'+activeSeason+'-'+String(playerIndex).padStart(3,'0'):'S'+activeSeason+'-—';
  const history=playedRecords().filter(x=>x.home===name||x.away===name).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)||b.round-a.round||b.matchday-a.matchday||b.index-a.index);
+ const pendingFixtures=allFixtures().filter(f=>(f.home===name||f.away===name)&&!fixtureScore(f)).sort((a,b)=>a.round-b.round||a.matchday-b.matchday||a.index-b.index);
+ const pendingRows=pendingFixtures.map((f,i)=>{const isHome=f.home===name,op=isHome?f.away:f.home,draft=scores[f.id],hasDraft=!!draft&&draft.home===f.home&&draft.away===f.away&&Number.isInteger(draft.homeScore)&&Number.isInteger(draft.awayScore)&&draft.homeScore>=0&&draft.awayScore>=0;const status=hasDraft?'SKOR TERSIMPAN · BELUM SELESAI':'BELUM DIMAINKAN';const draftScore=hasDraft?'<b class="ll-profile-pending-score">'+(isHome?draft.homeScore:draft.awayScore)+' – '+(isHome?draft.awayScore:draft.homeScore)+'</b>':'<span class="ll-profile-pending-dash">—</span>';return '<article class="ll-profile-pending-card"><div class="ll-profile-pending-number">'+String(i+1).padStart(2,'0')+'</div><div class="ll-profile-pending-main"><div class="ll-profile-pending-meta">PUTARAN '+(f.round===1?'I':'II')+' · PEKAN '+String(f.matchday).padStart(2,'0')+' · LAGA '+(f.index+1)+'</div><div class="ll-profile-pending-opponent"><b>'+name+'</b><span>VS</span><b>'+op+'</b></div></div><div class="ll-profile-pending-side">'+draftScore+'<span class="ll-profile-pending-status '+(hasDraft?'has-draft':'')+'">'+status+'</span></div></article>';}).join('');
  const form=playerRecentForm(name),photo=playerImageFile(name),avatar=name.split(/\s+/).map(x=>x[0]).join('').slice(0,3);
  const matchCenterPhoto=activeSeason===3?({
   'BangYAR':'assets/match-center/foto-center-bangyar.webp',
@@ -2590,6 +2592,9 @@ function renderPlayerProfile(name){
   '</section>'+
   '<section class="ll-profile-history-panel"><div class="ll-profile-section-heading"><span>▤</span><h3>RIWAYAT PERTANDINGAN</h3></div>'+
    (history.length?'<div class="ll-profile-table-wrap"><table class="ll-profile-table"><thead><tr><th>NO</th><th>TANGGAL</th><th>PERTANDINGAN</th><th>SKOR</th><th>HASIL</th></tr></thead><tbody>'+historyRows+'</tbody></table></div>':'<div class="ll-profile-empty"><span>♧</span><p>Belum ada pertandingan yang tercatat.</p></div>')+
+  '</section>'+
+  '<section class="ll-profile-pending-panel"><div class="ll-profile-section-heading"><span>◷</span><div><h3>PERTANDINGAN BELUM SELESAI</h3><small class="ll-profile-pending-subtitle">Seluruh jadwal yang masih harus dimainkan</small></div><strong class="ll-profile-pending-count">'+pendingFixtures.length+'</strong></div>'+
+   (pendingFixtures.length?'<div class="ll-profile-pending-list">'+pendingRows+'</div>':'<div class="ll-profile-pending-empty"><span>✓</span><b>SEMUA PERTANDINGAN SELESAI</b><p>Tidak ada jadwal tersisa untuk pemain ini.</p></div>')+
   '</section></div>';
 }
 function playerRecentForm(name){return playedRecords().filter(s=>s.home===name||s.away===name).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)||b.round-a.round||b.matchday-a.matchday||b.index-a.index).slice(0,5).map(s=>{const home=s.home===name,own=home?s.homeScore:s.awayScore,opp=home?s.awayScore:s.homeScore;return own>opp?'M':own<opp?'K':'S';});}
@@ -4798,5 +4803,31 @@ document.addEventListener('focusin',e=>{
     text-align:center !important;
   }
 }
+</style>
+<style id="ll-player-pending-fixtures">
+.ll-profile-pending-panel{margin-top:14px;padding:14px;border:1px solid #42617e;border-radius:15px;background:linear-gradient(145deg,#081a2eF2,#061326F5);box-shadow:0 10px 24px #0006}
+.ll-profile-pending-panel .ll-profile-section-heading{border-bottom-color:#42617e}
+.ll-profile-pending-panel .ll-profile-section-heading>span{color:#82caff}
+.ll-profile-pending-panel .ll-profile-section-heading h3{font-size:clamp(.82rem,2vw,1.08rem);font-style:normal;letter-spacing:.045em}
+.ll-profile-pending-subtitle{display:block;margin-top:3px;color:#9fb3ca;font-size:.66rem;font-style:normal;letter-spacing:0}
+.ll-profile-pending-count{margin-left:auto;display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border:1px solid #d6ad55;border-radius:9px;background:#342b18;color:#ffe39a;font-size:.9rem}
+.ll-profile-pending-list{display:grid;gap:7px;margin-top:11px}
+.ll-profile-pending-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border:1px solid #29435e;border-radius:10px;background:linear-gradient(100deg,#10243a,#0a192b)}
+.ll-profile-pending-number{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:linear-gradient(145deg,#244c70,#142b45);color:#bfe4ff;font-size:.75rem;font-weight:950}
+.ll-profile-pending-main{min-width:0}
+.ll-profile-pending-meta{margin-bottom:5px;color:#9bb3ca;font-size:.58rem;font-weight:850;letter-spacing:.07em}
+.ll-profile-pending-opponent{display:flex;align-items:center;gap:8px;min-width:0;font-size:.78rem}
+.ll-profile-pending-opponent b{min-width:0;overflow-wrap:anywhere;color:#f1f5fa}
+.ll-profile-pending-opponent span{color:#e4c36f;font-size:.62rem;font-weight:950}
+.ll-profile-pending-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ll-profile-pending-score{color:#ffe18a;font-size:.88rem;white-space:nowrap}
+.ll-profile-pending-dash{color:#8294a9;font-weight:900}
+.ll-profile-pending-status{padding:4px 6px;border:1px solid #53647a;border-radius:5px;background:#1b2a3c;color:#c3d0df;font-size:.52rem;font-weight:900;text-align:center;white-space:nowrap}
+.ll-profile-pending-status.has-draft{border-color:#a47e39;background:#3b2d14;color:#ffe09a}
+.ll-profile-pending-empty{display:grid;place-items:center;gap:6px;min-height:110px;padding:16px;text-align:center;color:#a9bed1}
+.ll-profile-pending-empty span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#123c2d;color:#8df0b2;font-size:1.2rem}
+.ll-profile-pending-empty b{color:#9ce8b8;font-size:.78rem;letter-spacing:.05em}
+.ll-profile-pending-empty p{margin:0;font-size:.68rem}
+@media(max-width:520px){.ll-profile-pending-panel{padding:10px}.ll-profile-pending-card{grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px}.ll-profile-pending-number{width:29px;height:30px;font-size:.68rem}.ll-profile-pending-side{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;gap:6px}.ll-profile-pending-opponent{font-size:.72rem}.ll-profile-pending-status{font-size:.49rem}.ll-profile-pending-meta{font-size:.54rem}}
 </style>
 </body></html>
