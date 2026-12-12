@@ -4907,4 +4907,82 @@ document.addEventListener('focusin',e=>{
 }
 </style>
 
+
+<style id="ll-profile-rank-overlay-alignment-v3">
+/* Rank menjadi overlay: tidak menambah tinggi title row atau panel Official Player. */
+.ll-profile-overview{align-items:stretch!important}
+.ll-profile-main{
+  align-self:stretch!important;
+  height:auto!important;min-height:0!important;
+  justify-content:flex-start!important;
+  gap:12px!important;
+  padding-top:0!important;margin-top:0!important;
+}
+.ll-profile-title-row{
+  position:relative!important;
+  display:block!important;
+  min-height:0!important;height:auto!important;
+  padding:0 122px 0 0!important;
+  margin:0!important;
+  border:0!important;
+  align-items:flex-start!important;
+}
+.ll-profile-title-row>div:first-child{
+  display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;justify-content:flex-start!important;
+  min-width:0!important;margin:0!important;padding:0!important;
+}
+.ll-profile-title-row .ll-profile-topline-inline{
+  margin:0 0 3px!important;padding:0!important;
+  line-height:1.2!important;
+}
+.ll-profile-title-row h2{margin:0!important;line-height:1.05!important}
+.ll-profile-title-row .ll-profile-country{margin-top:6px!important}
+.ll-profile-title-row .ll-profile-rank{
+  position:absolute!important;top:-5px!important;right:0!important;
+  display:block!important;flex:none!important;
+  width:112px!important;height:116px!important;
+  min-height:0!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+.ll-profile-title-row .ll-profile-rank-frame{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;transform:scale(1.12)!important;
+  z-index:0!important;pointer-events:none!important;
+}
+.ll-profile-title-row .ll-profile-rank small{
+  position:absolute!important;top:42%!important;left:50%!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:1!important;font-size:.88rem!important;font-weight:1000!important;
+  line-height:1!important;letter-spacing:.12em!important;
+  color:#ffe18a!important;white-space:nowrap!important;
+  text-shadow:0 1px 3px #000,0 0 5px #f4c65a55!important;
+}
+.ll-profile-title-row .ll-profile-rank strong{
+  position:absolute!important;top:61%!important;left:50%!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:1!important;font-size:2rem!important;font-weight:1000!important;
+  line-height:1!important;color:#ffe18a!important;white-space:nowrap!important;
+  text-shadow:0 2px 4px #000,0 0 5px #f4c65a44!important;
+}
+@media(max-width:760px){
+ .ll-profile-main{gap:10px!important}
+ .ll-profile-title-row{padding-right:108px!important}
+ .ll-profile-title-row .ll-profile-rank{
+   top:-3px!important;width:98px!important;height:102px!important;
+ }
+ .ll-profile-title-row .ll-profile-rank small{font-size:.78rem!important}
+ .ll-profile-title-row .ll-profile-rank strong{font-size:1.75rem!important}
+}
+@media(max-width:380px){
+ .ll-profile-title-row{padding-right:92px!important}
+ .ll-profile-title-row .ll-profile-rank{width:84px!important;height:88px!important}
+ .ll-profile-title-row .ll-profile-rank small{font-size:.68rem!important}
+ .ll-profile-title-row .ll-profile-rank strong{font-size:1.52rem!important}
+}
+</style>
+
 </body></html>
