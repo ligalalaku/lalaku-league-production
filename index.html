@@ -4596,4 +4596,25 @@ document.addEventListener('focusin',e=>{
 }
 </style>
 
+<style id="ll-admin-input-exact-16px-v10">
+/* Match the public Match search input's exact 16px sizing.
+   Direct selectors intentionally avoid relying on Admin wrapper IDs. */
+@media screen and (max-width: 900px) {
+  #s3-player-search,
+  #s3-player-search:focus,
+  input.ll-s3-score-input,
+  input.ll-s3-score-input:focus,
+  #admin-fixtures-list input[type="number"],
+  #admin-fixtures-list input[type="number"]:focus {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    transform: none !important;
+    zoom: 1 !important;
+    box-sizing: border-box !important;
+  }
+}
+</style>
+
 </body></html>
