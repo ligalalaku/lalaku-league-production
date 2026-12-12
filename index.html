@@ -4359,56 +4359,21 @@ html,body{max-width:100%;overflow-x:hidden}
  }
 }
 </style>
-<script id="ll-admin-focus-scroll-anchor-v3-js">
-(function(){
- if(window.__llAdminFocusScrollAnchorV3)return;
- window.__llAdminFocusScrollAnchorV3=true;
- const selector='#admin-season3-panel #s3-player-search,#admin-season3-panel .ll-s3-score-input,#admin-season3-panel input,#admin-season3-panel select,#admin-season3-panel textarea';
- let anchor=null,raf=0,releaseTimer=0,restoring=false;
- function isTarget(el){return !!(el&&el.matches&&el.matches(selector));}
- function restore(){
-  if(!anchor||restoring)return;
-  const x=anchor.x,y=anchor.y;
-  if(Math.abs(window.scrollX-x)>1||Math.abs(window.scrollY-y)>1){
-   restoring=true;window.scrollTo({left:x,top:y,behavior:'instant'});restoring=false;
-  }
+
+<style id="ll-admin-focus-zoom-v4">
+@media screen and (max-width: 900px){
+ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+ #admin-season3-panel input,#admin-season3-panel select,#admin-season3-panel textarea,
+ #admin-score-panel input,#admin-score-panel select,#admin-score-panel textarea{
+  font-family:inherit!important;font-size:18px!important;line-height:1.35!important;
+  transform:none!important;zoom:1!important;max-width:100%!important;box-sizing:border-box!important;
  }
- function loop(){
-  if(!anchor)return;
-  restore();
-  raf=requestAnimationFrame(loop);
+ #admin-season3-panel input:focus,#admin-season3-panel select:focus,#admin-season3-panel textarea:focus,
+ #admin-score-panel input:focus,#admin-score-panel select:focus,#admin-score-panel textarea:focus{
+  font-size:18px!important;transform:none!important;zoom:1!important;
  }
- function arm(el,fromPointer){
-  if(!isTarget(el))return;
-  clearTimeout(releaseTimer);
-  if(!anchor||fromPointer)anchor={x:window.scrollX,y:window.scrollY};
-  restore();
-  if(!raf)raf=requestAnimationFrame(loop);
- }
- function stop(){
-  clearTimeout(releaseTimer);
-  releaseTimer=setTimeout(()=>{
-   anchor=null;
-   if(raf)cancelAnimationFrame(raf);
-   raf=0;
-  },180);
- }
- document.addEventListener('pointerdown',e=>{
-  const el=e.target&&e.target.closest?e.target.closest(selector):null;
-  if(el)arm(el,true);
- },true);
- document.addEventListener('touchstart',e=>{
-  const el=e.target&&e.target.closest?e.target.closest(selector):null;
-  if(el)arm(el,true);
- },{capture:true,passive:true});
- document.addEventListener('focusin',e=>{if(isTarget(e.target))arm(e.target,false);},true);
- document.addEventListener('focusout',e=>{if(isTarget(e.target))stop();},true);
- if(window.visualViewport){
-  window.visualViewport.addEventListener('resize',restore,{passive:true});
-  window.visualViewport.addEventListener('scroll',restore,{passive:true});
- }
- window.addEventListener('scroll',()=>{if(anchor)restore();},{passive:true});
- window.addEventListener('orientationchange',()=>{anchor=null;stop();},{passive:true});
-})();
-</script>
+ #admin-season3-panel #s3-player-search{width:100%!important;min-width:0!important}
+ #admin-season3-panel .ll-s3-score-input{width:54px!important;min-width:54px!important;font-size:18px!important}
+}
+</style>
 </body></html>
