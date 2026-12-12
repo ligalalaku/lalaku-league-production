@@ -2359,6 +2359,28 @@ function renderMatchCenter(){
   },6000);
  }
 }
+function localCalendarKey(date=new Date()){
+ return date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0');
+}
+function countMatchesSavedToday(source){
+ const todayKey=localCalendarKey();
+ return Object.values(source||{}).filter(x=>{
+  if(!x||x.status!=='played'||!Number.isFinite(Number(x.homeScore))||!Number.isFinite(Number(x.awayScore))||!Number.isFinite(Number(x.updatedAt)))return false;
+  return localCalendarKey(new Date(Number(x.updatedAt)))===todayKey;
+ }).length;
+}
+function scheduleDailyMatchCounterReset(){
+ clearTimeout(window.llDailyMatchCounterTimer);
+ const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,1);
+ window.llDailyMatchCounterTimer=setTimeout(()=>{
+  if(activeSeason===1){const el=$('ll-stat-today-matches');if(el)el.textContent='—';}
+  else{
+   const source=activeSeason===2?(season2Scores||{}):(season3Scores||{});
+   const el=$('ll-stat-today-matches');if(el)el.textContent=String(countMatchesSavedToday(source));
+  }
+  scheduleDailyMatchCounterReset();
+ },Math.max(1000,next-now));
+}
 function updateSeasonHome(archiveScores=null){
  const label='Season '+activeSeason;const set=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
  set('ll-season-hero-label',label.toUpperCase());set('ll-stat-season-label',label);set('ll-season-info-title','Informasi '+label);set('ll-season-info-badge',label.toUpperCase());
@@ -2395,19 +2417,12 @@ function updateSeasonHome(archiveScores=null){
   set('ll-stat-season-label',currentLeader?currentLeader.p:'—');
   set('ll-stat-season-status',currentLeader?'PEMUNCAK SEMENTARA · '+currentLeader.pts+' POIN':'BELUM ADA PEMUNCAK');
  }
- // Hitung pertandingan yang hasilnya disimpan hari ini berdasarkan waktu lokal perangkat.
- // Fixture belum memiliki tanggal kick-off; updatedAt adalah cap waktu resmi penyimpanan skor.
+ // Jumlah laga dihitung dari timestamp penyimpanan terakhir pada tanggal lokal perangkat.
  if(activeSeason===1){
   set('ll-stat-today-matches','—');
  }else{
   const sourceToday=activeSeason===2?(archiveScores||season2Scores||{}):(archiveScores||season3Scores||{});
-  const now=new Date(),todayKey=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-  const todayCount=Object.values(sourceToday).filter(x=>{
-   if(!x||x.status!=='played'||!Number.isFinite(Number(x.homeScore))||!Number.isFinite(Number(x.awayScore))||!Number.isFinite(Number(x.updatedAt)))return false;
-   const d=new Date(Number(x.updatedAt));
-   return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')===todayKey;
-  }).length;
-  set('ll-stat-today-matches',String(todayCount));
+  set('ll-stat-today-matches',String(countMatchesSavedToday(sourceToday)));
  }
  const ribbon=$('ll-season-hero-label');if(ribbon)ribbon.textContent=label.toUpperCase();
  renderMatchCenter();
@@ -2709,9 +2724,11 @@ function showSeason3ScoreToast(title,detail){
  }
  toast.querySelector('strong').textContent=title;
  toast.querySelector('small').textContent=detail;
- toast.classList.remove('show');void toast.offsetWidth;toast.classList.add('show');
  clearTimeout(window.llScoreToastTimer);
- window.llScoreToastTimer=setTimeout(()=>toast.classList.remove('show'),3600);
+ toast.classList.remove('show');
+ toast.style.cssText='position:fixed!important;display:flex!important;align-items:center!important;gap:13px!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;width:min(420px,calc(100vw - 34px))!important;min-height:84px!important;padding:17px 19px!important;border:1px solid #70e49a!important;border-radius:17px!important;color:#f5fff8!important;background:linear-gradient(145deg,#123d2c 0%,#08271e 100%)!important;box-shadow:0 22px 70px #000b,0 0 0 100vmax #02081770,0 0 28px #42db8240!important;opacity:1!important;visibility:visible!important;transform:translate(-50%,-50%) scale(1)!important;z-index:2147483000!important;pointer-events:none!important;animation:none!important;';
+ toast.classList.add('show');
+ window.llScoreToastTimer=setTimeout(()=>{toast.classList.remove('show');toast.style.opacity='0';toast.style.visibility='hidden';},4200);
 }
 $('admin-season3-panel').addEventListener('click',async e=>{
   const result=e.target.closest('[data-s3-search-id]');
@@ -4196,5 +4213,9 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){
  .ll-score-update-toast.show{animation:none!important;opacity:1!important;visibility:visible!important;transform:translate(-50%,-50%)!important}
 }
+</style>
+<style id="ll-production-toast-counter-reliability">
+#ll-score-update-toast{z-index:2147483000!important;position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important}
+#ll-score-update-toast.show{display:flex!important;visibility:visible!important;opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
 </style>
 </body></html>
