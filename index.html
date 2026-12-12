@@ -4529,4 +4529,71 @@ document.addEventListener('focusin',e=>{
  }
 },true);
 </script>
+
+<style id="ll-admin-mobile-fit-v9">
+/* Mobile Admin: prevent the score table's 570px minimum width from pushing
+   the page sideways when a score field receives focus. Keep all controls
+   at the same 16px text size as the working public Match search. */
+@media screen and (max-width:680px){
+  #admin-season3-panel,
+  #admin-season3-panel .ll-s3-search,
+  #admin-season3-panel .ll-s3-filter-row,
+  #admin-season3-panel .ll-s3-quick-fixtures{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #admin-season3-panel .ll-s3-search input,
+  #admin-season3-panel #s3-player-search,
+  #admin-season3-panel .ll-s3-quick-fixtures input.ll-s3-score-input,
+  #admin-season3-panel select{
+    font-size:16px!important;line-height:1.35!important;
+    -webkit-text-size-adjust:100%!important;text-size-adjust:100%!important;
+    -webkit-appearance:none!important;appearance:none!important;
+    transform:none!important;zoom:1!important;
+    box-sizing:border-box!important;
+  }
+  #admin-season3-panel .ll-s3-quick-fixtures{
+    overflow-x:hidden!important;overflow-y:visible!important;
+    border-radius:10px!important;
+  }
+  #admin-season3-panel .ll-s3-score-table{
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:fixed!important;
+  }
+  #admin-season3-panel .ll-s3-score-table th,
+  #admin-season3-panel .ll-s3-score-table td{
+    padding:7px 3px!important;overflow-wrap:anywhere!important;
+  }
+  #admin-season3-panel .ll-s3-score-table th:nth-child(1),
+  #admin-season3-panel .ll-s3-score-table td:nth-child(1){width:28px!important}
+  #admin-season3-panel .ll-s3-score-table th:nth-child(3),
+  #admin-season3-panel .ll-s3-score-table td:nth-child(3){width:104px!important;white-space:nowrap!important}
+  #admin-season3-panel .ll-s3-score-table th:nth-child(4),
+  #admin-season3-panel .ll-s3-score-table td:nth-child(4){width:86px!important}
+  #admin-season3-panel .ll-s3-match{
+    min-width:0!important;width:100%!important;gap:3px!important;
+    justify-content:space-between!important;
+  }
+  #admin-season3-panel .ll-s3-team{
+    min-width:0!important;flex:1 1 0!important;
+    font-size:.68rem!important;line-height:1.2!important;
+    overflow-wrap:anywhere!important;
+  }
+  #admin-season3-panel .ll-s3-vs{flex:0 0 auto!important;font-size:.58rem!important}
+  #admin-season3-panel .ll-s3-quick-fixtures input.ll-s3-score-input{
+    display:inline-block!important;width:39px!important;min-width:39px!important;
+    max-width:39px!important;min-height:40px!important;padding:5px 2px!important;
+    font-size:16px!important;touch-action:manipulation!important;
+  }
+  #admin-season3-panel .ll-s3-score-table td:nth-child(4) .ll-s3-row-status{
+    display:block!important;white-space:normal!important;
+    font-size:.52rem!important;line-height:1.15!important;margin:0 0 5px!important;
+  }
+  #admin-season3-panel .ll-s3-score-table td:nth-child(4) .ll-s3-save-one{
+    min-width:0!important;width:100%!important;max-width:100%!important;
+    min-height:28px!important;padding:5px 3px!important;font-size:.6rem!important;
+  }
+}
+</style>
+
 </body></html>
