@@ -2593,7 +2593,7 @@ function renderPlayerProfile(name){
   '<section class="ll-profile-history-panel"><div class="ll-profile-section-heading"><span>▤</span><h3>RIWAYAT PERTANDINGAN</h3></div>'+
    (history.length?'<div class="ll-profile-table-wrap"><table class="ll-profile-table"><thead><tr><th>NO</th><th>TANGGAL</th><th>PERTANDINGAN</th><th>SKOR</th><th>HASIL</th></tr></thead><tbody>'+historyRows+'</tbody></table></div>':'<div class="ll-profile-empty"><span>♧</span><p>Belum ada pertandingan yang tercatat.</p></div>')+
   '</section>'+
-  '<section class="ll-profile-pending-panel"><div class="ll-profile-section-heading"><span>◷</span><div><h3>PERTANDINGAN BELUM SELESAI</h3><small class="ll-profile-pending-subtitle">Seluruh jadwal yang masih harus dimainkan</small></div><strong class="ll-profile-pending-count">'+pendingFixtures.length+'</strong></div>'+
+  '<section class="ll-profile-pending-panel"><div class="ll-profile-section-heading"><span>◷</span><div><h3>PERTANDINGAN BELUM SELESAI</h3></div><strong class="ll-profile-pending-count">'+pendingFixtures.length+'</strong></div>'+
    (pendingFixtures.length?'<div class="ll-profile-pending-list">'+pendingRows+'</div>':'<div class="ll-profile-pending-empty"><span>✓</span><b>SEMUA PERTANDINGAN SELESAI</b><p>Tidak ada jadwal tersisa untuk pemain ini.</p></div>')+
   '</section></div>';
 }
@@ -4854,5 +4854,20 @@ document.addEventListener('focusin',e=>{
 }
 .ll-profile-main>*{position:relative;z-index:1}
 @media(max-width:760px){.ll-profile-main{border-radius:12px!important}}
+</style>
+<style id="ll-player-card-uploaded-background">
+/* Gunakan artwork bg-kartu-pemain.webp sebagai latar kartu pemain Season 3. */
+.season3-player-card .player-card-art{
+ background:#07182b url('bg-kartu-pemain.webp') center center/cover no-repeat!important;
+}
+.season3-player-card .player-photo{
+ background:transparent!important;
+ object-fit:contain!important;
+ object-position:center center!important;
+}
+.season3-player-card .player-shield{
+ background:linear-gradient(135deg,rgba(5,18,34,.88),rgba(11,38,62,.78))!important;
+ backdrop-filter:blur(3px);
+}
 </style>
 </body></html>
