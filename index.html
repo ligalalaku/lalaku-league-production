@@ -2734,8 +2734,22 @@ $('admin-season3-panel').addEventListener('click',async e=>{
   const homeInput=row?.querySelector('[data-s3-home="'+id+'"]'),awayInput=row?.querySelector('[data-s3-away="'+id+'"]');
   if(!f||!homeInput||!awayInput){$('s3-save-status').textContent='Pertandingan tidak ditemukan. Pilih ulang pekan pertandingan lalu coba lagi.';return;}
   const hv=homeInput.value.trim(),av=awayInput.value.trim();
+  if(hv===''&&av===''){
+    save.disabled=true;save.textContent='Menghapus...';
+    $('s3-save-status').textContent='Menghapus hasil pertandingan '+f.home+' vs '+f.away+'...';
+    try{
+      await db.ref('lalakuLeagueSeason3/matches/'+f.id).remove();
+      delete season3Scores[f.id];if(activeSeason===3)scores=season3Scores;
+      renderSeason3QuickInput();renderAll();
+      $('s3-save-status').textContent='HASIL DIHAPUS — '+f.home+' vs '+f.away+' kembali menjadi BELUM DIMAINKAN. Klasemen dan statistik telah diperbarui.';
+    }catch(err){
+      save.disabled=false;save.textContent='Perbarui Skor';
+      $('s3-save-status').textContent='GAGAL MENGHAPUS — '+(err.code||err.message)+'. Periksa Firebase Rules Production.';
+    }
+    return;
+  }
   if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){
-    $('s3-save-status').textContent='Masukkan dua skor bulat 0 atau lebih untuk '+f.home+' vs '+f.away+'.';return;
+    $('s3-save-status').textContent='Isi kedua skor dengan angka bulat 0 atau lebih, atau kosongkan KEDUANYA untuk menghapus hasil.';return;
   }
   const record={matchId:f.id,season:3,round:f.round,matchday:f.matchday,home:f.home,away:f.away,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
   save.disabled=true;const originalLabel=save.textContent;save.textContent='Menyimpan...';
@@ -2766,7 +2780,17 @@ $('admin-score-panel').addEventListener('click',async e=>{
   const sourceButton=saveButton;
   const id=saveButton.dataset.adminSave,round=Number(sourceButton.dataset.round),day=Number(sourceButton.dataset.day),homeName=sourceButton.dataset.home,awayName=sourceButton.dataset.away;
   const hv=$(`admin-home-${id}`).value,av=$(`admin-away-${id}`).value;
-  if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){$('admin-save-status').textContent=`Masukkan dua skor bulat 0 atau lebih untuk ${homeName} vs ${awayName}.`;return;}
+  if(hv===''&&av===''){
+    $('admin-save-status').textContent=`Menghapus hasil ${homeName} vs ${awayName}...`;
+    try{
+      await db.ref('lalakuLeagueSeason'+activeSeason+'/matches/'+id).remove();
+      delete scores[id];if(activeSeason===2)delete season2Scores[id];else delete season3Scores[id];
+      $('admin-save-status').textContent=`Hasil dihapus: ${homeName} vs ${awayName} kembali BELUM DIMAINKAN. Klasemen dan statistik diperbarui.`;
+      renderAll();renderAdminFixtures();updateSeasonHome(scores);
+    }catch(err){$('admin-save-status').textContent='Gagal menghapus: '+(err.code||err.message)+'. Periksa Firebase Rules Production.';}
+    return;
+  }
+  if(hv===''||av===''||!Number.isInteger(Number(hv))||!Number.isInteger(Number(av))||Number(hv)<0||Number(av)<0){$('admin-save-status').textContent='Isi kedua skor dengan angka bulat 0 atau lebih, atau kosongkan KEDUANYA untuk menghapus hasil.';return;}
   const record={matchId:id,season:activeSeason,round,matchday:day,home:homeName,away:awayName,homeScore:Number(hv),awayScore:Number(av),status:'played',updatedAt:Date.now(),updatedBy:auth.currentUser.uid};
   $('admin-save-status').textContent=`Menyimpan skor akhir ${homeName} vs ${awayName}...`;
   try{await db.ref('lalakuLeagueSeason'+activeSeason+'/matches/'+id).set(record);scores[id]=record;if(activeSeason===2)season2Scores[id]=record;else season3Scores[id]=record;$('admin-save-status').textContent=`Skor akhir tersimpan: ${homeName} ${record.homeScore}–${record.awayScore} ${awayName}. Data Season ${activeSeason} berhasil diperbarui.`;renderAll();renderAdminFixtures();updateSeasonHome(scores);}
