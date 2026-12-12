@@ -4468,4 +4468,46 @@ html,body{max-width:100%;overflow-x:hidden}
  }
 }
 </style>
+
+<style id="ll-admin-input-match-behavior-v7">
+/* Mirror the working public match search input behavior on every administrator input. */
+@media screen and (max-width: 900px) {
+  #admin-season3-panel #s3-player-search,
+  #admin-season3-panel .ll-s3-search input[type="search"],
+  #admin-season3-panel #s3-quick-fixtures input[type="number"],
+  #admin-season3-panel .ll-s3-quick-fixtures input[type="number"],
+  #admin-season3-panel .ll-s3-score-input,
+  #admin-score-panel #admin-fixtures-list input[type="number"],
+  #admin-score-panel #admin-fixtures-list select,
+  #admin-score-panel input[type="number"],
+  #admin-score-panel select,
+  #admin-score-panel textarea {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    box-sizing: border-box !important;
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    transform: none !important;
+    zoom: 1 !important;
+    touch-action: manipulation !important;
+  }
+  #admin-season3-panel #s3-player-search:focus,
+  #admin-season3-panel .ll-s3-search input[type="search"]:focus,
+  #admin-season3-panel #s3-quick-fixtures input[type="number"]:focus,
+  #admin-season3-panel .ll-s3-quick-fixtures input[type="number"]:focus,
+  #admin-season3-panel .ll-s3-score-input:focus,
+  #admin-score-panel #admin-fixtures-list input[type="number"]:focus,
+  #admin-score-panel #admin-fixtures-list select:focus,
+  #admin-score-panel input[type="number"]:focus,
+  #admin-score-panel select:focus,
+  #admin-score-panel textarea:focus {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+}
+</style>
 </body></html>
