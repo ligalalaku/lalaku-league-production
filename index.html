@@ -3991,4 +3991,125 @@ html,body{max-width:100%;overflow-x:hidden}
 @keyframes llScoreToastIn{0%{opacity:0;visibility:visible;transform:translate(-50%,18px) scale(.97)}100%{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.ll-score-update-toast.show{animation:none;opacity:1;visibility:visible;transform:translate(-50%,0)}}
 </style>
+<style id="ll-production-score-admin-final-polish">
+/* FINAL MOBILE POLISH — compact score action, clear spacing, restrained admin navigation */
+#admin-season3-panel .ll-s3-quick-fixtures .ll-s3-score-table td:last-child{
+  min-width:112px!important;
+  padding:7px 9px!important;
+  text-align:center!important;
+  vertical-align:middle!important;
+}
+#admin-season3-panel .ll-s3-quick-fixtures .ll-s3-row-status{
+  display:block!important;
+  margin:0 0 6px!important;
+  font-size:.58rem!important;
+  line-height:1.2!important;
+  letter-spacing:.025em!important;
+  white-space:nowrap!important;
+}
+#admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:auto!important;
+  min-width:60px!important;
+  max-width:88px!important;
+  min-height:29px!important;
+  padding:5px 9px!important;
+  margin:0!important;
+  border:1px solid #c7a75f!important;
+  border-radius:7px!important;
+  background:linear-gradient(135deg,#e8d39c 0%,#c5a45f 100%)!important;
+  color:#171a20!important;
+  font-size:.64rem!important;
+  line-height:1!important;
+  font-weight:800!important;
+  letter-spacing:.01em!important;
+  white-space:nowrap!important;
+  box-shadow:0 1px 4px #0004!important;
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+}
+#admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one:active{
+  transform:scale(.96)!important;
+  filter:brightness(.96)!important;
+}
+#admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one:disabled{
+  opacity:.72!important;
+  cursor:wait!important;
+}
+#admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one.is-saving{
+  filter:saturate(.72)!important;
+}
+@media(max-width:760px){
+  #admin-season3-panel .ll-s3-quick-fixtures .ll-s3-score-table td:last-child{
+    min-width:104px!important;
+    padding:6px 7px!important;
+  }
+  #admin-season3-panel .ll-s3-quick-fixtures .ll-s3-row-status{
+    font-size:.54rem!important;
+    margin-bottom:5px!important;
+  }
+  #admin-season3-panel .ll-s3-quick-fixtures .btn.ll-s3-save-one{
+    min-width:57px!important;
+    min-height:27px!important;
+    padding:5px 8px!important;
+    font-size:.61rem!important;
+    border-radius:7px!important;
+  }
+}
+/* Admin navigation matches the other tabs: clean white at rest, dark text when active. */
+#ll-primary-nav .ll-admin-link{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  color:#f3f5fa!important;
+  margin-left:5px!important;
+  padding:8px 11px!important;
+  border-radius:9px!important;
+  transition:background .18s ease,color .18s ease,transform .18s ease!important;
+}
+#ll-primary-nav .ll-admin-link .ll-admin-emblem{
+  width:22px!important;
+  height:22px!important;
+  flex:0 0 22px!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:currentColor!important;
+  box-shadow:none!important;
+}
+#ll-primary-nav .ll-admin-link .ll-admin-emblem svg{
+  width:20px!important;
+  height:20px!important;
+  stroke:currentColor!important;
+}
+#ll-primary-nav .ll-admin-link .ll-admin-login-text{color:inherit!important}
+#ll-primary-nav .ll-admin-link:hover{
+  background:#ffffff0a!important;
+  color:#ffffff!important;
+  filter:none!important;
+  transform:translateY(-1px);
+}
+#ll-primary-nav .ll-admin-link.active,
+#ll-primary-nav .ll-admin-link[aria-current="page"]{
+  background:linear-gradient(135deg,#ffe28a,#e3a928)!important;
+  color:#111827!important;
+  border:0!important;
+  box-shadow:0 2px 9px #f2c64b30!important;
+}
+@media(max-width:760px){
+  #ll-primary-nav .ll-admin-link{
+    min-height:38px!important;
+    padding:7px 9px!important;
+    gap:6px!important;
+    font-size:.62rem!important;
+  }
+  #ll-primary-nav .ll-admin-link .ll-admin-emblem{
+    width:19px!important;height:19px!important;flex-basis:19px!important;
+  }
+  #ll-primary-nav .ll-admin-link .ll-admin-emblem svg{width:18px!important;height:18px!important}
+}
+</style>
 </body></html>
