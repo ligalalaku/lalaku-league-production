@@ -5141,4 +5141,20 @@ document.addEventListener('focusin',e=>{
   }
 }
 </style>
+
+<style id="ll-android-rank-frame-position-v6">
+/* Android/mobile only: raise and slightly compact the rank frame beside the player heading. */
+@media (max-width:760px){
+ .ll-profile-title-row .ll-profile-rank{
+   top:-14px!important;
+   width:116px!important;
+   height:110px!important;
+ }
+ .ll-profile-title-row .ll-profile-rank-frame{
+   transform:translate(-50%,-60%) scale(1.08)!important;
+ }
+ .ll-profile-title-row .ll-profile-rank small{top:33%!important}
+ .ll-profile-title-row .ll-profile-rank strong{top:50%!important}
+}
+</style>
 </body></html>
