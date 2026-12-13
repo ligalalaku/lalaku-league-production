@@ -5522,4 +5522,60 @@ document.addEventListener('focusin',e=>{
   }
 }
 </style>
+
+<style id="ll-android-nav-six-cell-final">
+@media(max-width:900px){
+  #home nav#ll-primary-nav.ll-nav,
+  #home nav#ll-primary-nav.ll-nav.open{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    justify-items:stretch!important;
+    gap:7px!important;
+    padding:9px!important;
+    width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #home nav#ll-primary-nav.ll-nav>.ll-nav-link,
+  #home nav#ll-primary-nav.ll-nav>.ll-admin-link{
+    display:flex!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    align-self:stretch!important;
+    justify-self:stretch!important;
+    flex:none!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:40px!important;
+    height:auto!important;
+    margin:0!important;
+    padding:7px 3px!important;
+    box-sizing:border-box!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    border-radius:9px!important;
+    text-align:center!important;
+    white-space:normal!important;
+    line-height:1.08!important;
+  }
+  #home nav#ll-primary-nav.ll-nav>.ll-admin-link{
+    grid-column:3!important;
+    grid-row:2!important;
+    border:1px solid #d9b75e!important;
+    background:linear-gradient(135deg,#172943,#081323 58%,#33240d)!important;
+    color:#ffe7a0!important;
+    font-size:.62rem!important;
+  }
+  #home nav#ll-primary-nav.ll-nav>.ll-admin-link .ll-admin-emblem{
+    width:16px!important;height:16px!important;flex:0 0 16px!important;
+  }
+  #home nav#ll-primary-nav.ll-nav>.ll-admin-link .ll-admin-label,
+  #home nav#ll-primary-nav.ll-nav>.ll-admin-link .ll-admin-login-text{
+    font-size:.58rem!important;line-height:1!important;white-space:nowrap!important;
+  }
+  #home nav#ll-primary-nav.ll-nav>.ll-nav-link span{white-space:nowrap!important}
+}
+</style>
 </body></html>
