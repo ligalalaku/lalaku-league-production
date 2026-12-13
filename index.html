@@ -5847,6 +5847,7 @@ document.addEventListener('focusin',e=>{
     try{sessionStorage.removeItem('ll_admin_redirect_pending');}catch(_){}
     const status=document.getElementById('admin-auth-status');
     if(user&&user.uid==='z5ZL8K5Fb4bEfwzzHDMcHU7fkYF3'){
+      currentPage='admin';
       const home=document.getElementById('home'),detail=document.getElementById('detail'),area=document.getElementById('admin-area');
       if(home)home.classList.add('hidden');
       if(detail)detail.classList.add('hidden');
