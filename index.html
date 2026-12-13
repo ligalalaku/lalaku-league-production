@@ -5785,12 +5785,12 @@ document.addEventListener('focusin',e=>{
   const isSmallScreen=()=>window.matchMedia&&window.matchMedia('(max-width: 760px)').matches;
   function openAdminPanel(){
     const home=document.getElementById('home'),detail=document.getElementById('detail'),area=document.getElementById('admin-area'),panel=document.getElementById('admin-login-panel');
-    if(window.llNav)window.llNav.classList.remove('open');
+    const nav=document.getElementById('ll-primary-nav');if(nav)nav.classList.remove('open');
     if(home)home.classList.add('hidden');
     if(detail)detail.classList.add('hidden');
     if(area)area.classList.remove('hidden');
     if(panel)panel.classList.remove('hidden');
-    window.currentPage='admin';
+    currentPage='admin';
     const status=document.getElementById('admin-auth-status');
     if(status)status.textContent='Menghubungkan ke Google untuk memverifikasi administrator...';
     window.scrollTo({top:0,behavior:'instant'});
