@@ -5157,4 +5157,68 @@ document.addEventListener('focusin',e=>{
  .ll-profile-title-row .ll-profile-rank strong{top:50%!important}
 }
 </style>
+
+<style id="ll-android-nav-spacing-portal-rounding-v1">
+/* Android only: improve navigation breathing room and soften the portal banner corners. */
+@media (max-width:760px){
+  #ll-primary-nav,
+  nav#ll-primary-nav,
+  .ll-nav#ll-primary-nav{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    gap:8px!important;
+    padding:10px!important;
+    margin:0 0 14px!important;
+    min-height:0!important;
+    height:auto!important;
+    border-radius:17px!important;
+    box-sizing:border-box!important;
+  }
+  #ll-primary-nav .ll-nav-link{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:0!important;
+    min-height:42px!important;
+    margin:0!important;
+    padding:9px 5px!important;
+    border:1px solid rgba(205,171,94,.24)!important;
+    border-radius:9px!important;
+    font-size:clamp(.68rem,2.25vw,.8rem)!important;
+    line-height:1.15!important;
+    letter-spacing:0!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+  #ll-primary-nav .ll-nav-link + .ll-nav-link::before{display:none!important}
+  #ll-primary-nav .ll-nav-link[data-page="info"]{grid-column:2!important}
+  #ll-primary-nav .ll-admin-link{
+    grid-column:1/-1!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:0!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:9px 10px!important;
+    border:1px solid rgba(205,171,94,.48)!important;
+    border-radius:9px!important;
+    font-size:.78rem!important;
+    white-space:nowrap!important;
+  }
+  .ll-reference-home #ll-primary-nav{margin-bottom:14px!important}
+  .ll-reference-home .ll-reference-hero{
+    border-radius:24px!important;
+    overflow:hidden!important;
+    clip-path:inset(0 round 24px)!important;
+  }
+  .ll-reference-home .ll-champion-square,
+  .ll-reference-home .ll-champion-slide{
+    border-radius:inherit!important;
+  }
+}
+</style>
 </body></html>
