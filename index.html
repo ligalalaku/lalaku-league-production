@@ -2107,7 +2107,22 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
 @media(max-width:760px){.ll-admin-emblem{width:22px;height:22px;flex-basis:22px}.ll-admin-emblem svg{width:16px;height:16px}}
 </style>
 
-</head>
+<style id="ll-pending-count-premium">
+.ll-profile-pending-panel .ll-profile-section-heading{align-items:center;gap:12px}
+.ll-profile-pending-panel .ll-profile-heading-icon{width:46px!important;height:46px!important;object-fit:contain;filter:drop-shadow(0 0 7px #39bfff55)}
+.ll-profile-pending-panel .ll-profile-section-heading>div{min-width:0}
+.ll-profile-pending-subtitle{display:block;margin-top:5px;color:#91aac4;font-size:.59rem;font-weight:700;letter-spacing:.075em}
+.ll-profile-pending-count{flex:0 0 auto;min-width:76px!important;height:62px!important;padding:6px 10px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #f0ca69!important;border-radius:12px!important;background:linear-gradient(145deg,#3b321d 0%,#182b40 58%,#0c1b2d 100%)!important;color:#ffe7a6!important;box-shadow:inset 0 1px 0 #fff4bd55,0 0 15px #d7a94322,0 5px 12px #0005}
+.ll-profile-pending-count span{font-size:.48rem;line-height:1.2;font-weight:900;letter-spacing:.13em;color:#d9bd79}
+.ll-profile-pending-count b{font-size:1.55rem;line-height:1.05;font-weight:1000;letter-spacing:-.035em;color:#fff0bc;text-shadow:0 0 10px #ffc84d55;font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+ .ll-profile-pending-panel .ll-profile-section-heading{gap:9px}
+ .ll-profile-pending-panel .ll-profile-heading-icon{width:42px!important;height:42px!important}
+ .ll-profile-pending-count{min-width:68px!important;height:56px!important;padding:5px 8px!important}
+ .ll-profile-pending-count b{font-size:1.4rem}
+ .ll-profile-pending-subtitle{font-size:.52rem;letter-spacing:.045em}
+}
+</style></head>
 <body>
 
 <div id="ll-maintenance-gate" hidden role="dialog" aria-modal="true" aria-labelledby="ll-maintenance-title"><div class="ll-maintenance-card"><img class="ll-maintenance-logo" src="lalaku-logo.png" alt="Lalaku League"><div class="ll-maintenance-kicker">OFFICIAL eFOOTBALL COMPETITION PORTAL</div><h1 id="ll-maintenance-title">LALAKU LEAGUE</h1><div class="ll-maintenance-kicker">SEASON 3 · MAINTENANCE MODE</div><p>Website sedang dalam pemeliharaan dan pembaruan. Silakan kembali beberapa saat lagi.</p><div class="ll-maintenance-divider"></div><button id="ll-maintenance-admin-login" type="button">Masuk dengan Akun Google</button><p id="ll-maintenance-login-status" role="status" aria-live="polite" style="min-height:18px;margin:10px 0 0;color:#e7c66f;font-size:.8rem"></p><small class="ll-maintenance-foot">AKSES TERBATAS · KHUSUS ADMINISTRATOR</small></div></div>
@@ -2593,7 +2608,7 @@ function renderPlayerProfile(name){
   '<section class="ll-profile-history-panel"><div class="ll-profile-section-heading"><span>▤</span><h3>RIWAYAT PERTANDINGAN</h3></div>'+
    (history.length?'<div class="ll-profile-table-wrap"><table class="ll-profile-table"><thead><tr><th>NO</th><th>TANGGAL</th><th>PERTANDINGAN</th><th>SKOR</th><th>HASIL</th></tr></thead><tbody>'+historyRows+'</tbody></table></div>':'<div class="ll-profile-empty"><span>♧</span><p>Belum ada pertandingan yang tercatat.</p></div>')+
   '</section>'+
-  '<section class="ll-profile-pending-panel"><div class="ll-profile-section-heading"><img class="ll-profile-heading-icon" src="icons/ikon-pertandingan-belum.webp" alt="" loading="lazy"><div><h3>PERTANDINGAN BELUM SELESAI</h3></div><strong class="ll-profile-pending-count">'+pendingFixtures.length+'</strong></div>'+
+  '<section class="ll-profile-pending-panel"><div class="ll-profile-section-heading"><img class="ll-profile-heading-icon" src="icons/ikon-pertandingan-belum.webp" alt="" loading="lazy"><div><h3>PERTANDINGAN BELUM SELESAI</h3><small class="ll-profile-pending-subtitle">DAFTAR LAGA YANG MENUNGGU HASIL</small></div><strong class="ll-profile-pending-count"><span>SISA LAGA</span><b>'+pendingFixtures.length+'</b></strong></div>'+
    (pendingFixtures.length?'<div class="ll-profile-pending-list">'+pendingRows+'</div>':'<div class="ll-profile-pending-empty"><span>✓</span><b>SEMUA PERTANDINGAN SELESAI</b><p>Tidak ada jadwal tersisa untuk pemain ini.</p></div>')+
   '</section></div>';
 }
