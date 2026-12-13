@@ -5334,4 +5334,95 @@ document.addEventListener('focusin',e=>{
   }
 }
 </style>
+
+<style id="ll-android-dashboard-compact-admin-inline-v3">
+@media(max-width:760px){
+  /* Actual home shell scope: place Admin Login beside Informasi in row two. */
+  .ll-reference-home #ll-primary-nav{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    gap:7px!important;
+    padding:9px!important;
+  }
+  .ll-reference-home #ll-primary-nav .ll-nav-link,
+  .ll-reference-home #ll-primary-nav .ll-admin-link{
+    grid-column:auto!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:42px!important;
+    height:auto!important;
+    margin:0!important;
+    padding:7px 4px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    border-radius:9px!important;
+    gap:4px!important;
+    font-size:clamp(.62rem,2.15vw,.74rem)!important;
+    line-height:1.12!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+  .ll-reference-home #ll-primary-nav .ll-admin-link{
+    grid-column:3!important;
+    align-self:stretch!important;
+    border:1px solid #d9b75e!important;
+    background:linear-gradient(135deg,#172943,#081323 58%,#33240d)!important;
+    color:#ffe7a0!important;
+  }
+  .ll-reference-home #ll-primary-nav .ll-admin-link .ll-admin-label,
+  .ll-reference-home #ll-primary-nav .ll-admin-link .ll-admin-login-text{
+    font-size:clamp(.55rem,1.85vw,.67rem)!important;
+    line-height:1.05!important;
+    white-space:normal!important;
+    text-align:center!important;
+  }
+  .ll-reference-home #ll-primary-nav .ll-admin-link .ll-admin-emblem{
+    width:16px!important;height:16px!important;flex:0 0 16px!important;
+  }
+
+  /* Reduce the height of each of the four dashboard panels. */
+  .ll-reference-home .ll-reference-stats{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    align-items:stretch!important;
+  }
+  .ll-reference-home .ll-reference-stats>div{
+    height:62px!important;
+    min-height:62px!important;
+    max-height:62px!important;
+    padding:6px 8px!important;
+    gap:7px!important;
+    box-sizing:border-box!important;
+    align-items:center!important;
+    border:1.7px solid #e0bd65!important;
+    border-radius:12px!important;
+    box-shadow:inset 0 0 0 1px #ffebad55,0 3px 10px #0008!important;
+  }
+  .ll-reference-home .ll-reference-stats .ll-stat-icon{
+    width:32px!important;height:32px!important;
+    min-width:32px!important;min-height:32px!important;
+    flex:0 0 32px!important;
+    font-size:1rem!important;
+    border:1.3px solid #f0cf78!important;
+    border-radius:8px!important;
+  }
+  .ll-reference-home .ll-reference-stats b{
+    font-size:1.05rem!important;
+    line-height:1.02!important;
+    margin:0 0 2px!important;
+  }
+  .ll-reference-home .ll-reference-stats small{
+    font-size:clamp(.53rem,1.75vw,.64rem)!important;
+    line-height:1.08!important;
+  }
+  .ll-reference-home .ll-reference-stats>div:last-child small#ll-stat-season-status{
+    font-size:clamp(.46rem,1.5vw,.55rem)!important;
+  }
+}
+</style>
 </body></html>
