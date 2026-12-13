@@ -2490,18 +2490,22 @@ function switchSeason(season){
 
 
 if(llToggle)llToggle.addEventListener('click',()=>{const open=llNav.classList.toggle('open');llToggle.setAttribute('aria-expanded',String(open));});
-$('ll-admin-jump').addEventListener('click',async()=>{
-  if(llNav)llNav.classList.remove('open');if(llToggle)llToggle.setAttribute('aria-expanded','false');
-  if(isAdmin()){currentPage='admin';syncPrimaryNavActive('admin');home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});return;}
-  const button=$('ll-admin-jump');button.disabled=true;
-  try{
-    const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
-    const credential=await auth.signInWithPopup(provider);
-    if(!credential.user||credential.user.uid!==ADMIN_UID){await auth.signOut();window.alert('Akses ditolak. Akun Google ini tidak terdaftar sebagai administrator Lalaku League.');return;}
-    currentPage='admin';syncPrimaryNavActive('admin');home.classList.add('hidden');detail.classList.add('hidden');$('admin-area').classList.remove('hidden');
-    $('admin-auth-status').textContent='Admin terverifikasi (UID sesuai). Database Production aktif.';window.scrollTo({top:0,behavior:'smooth'});
-  }catch(err){const message=err.code==='auth/popup-blocked'?'Izinkan pop-up browser, lalu coba kembali.':(err.code||err.message);window.alert('Login administrator gagal: '+message);}
-  finally{button.disabled=false;}
+$('ll-admin-jump').addEventListener('click',()=>{
+  if(llNav)llNav.classList.remove('open');
+  if(llToggle)llToggle.setAttribute('aria-expanded','false');
+  currentPage='admin';
+  currentProfile=null;
+  syncPrimaryNavActive('admin');
+  home.classList.add('hidden');
+  detail.classList.add('hidden');
+  $('admin-area').classList.remove('hidden');
+  $('admin-login-panel').classList.remove('hidden');
+  if(isAdmin()){
+    $('admin-auth-status').textContent='Admin terverifikasi. Database Production aktif.';
+  }else{
+    $('admin-auth-status').textContent='Silakan masuk menggunakan akun Google administrator yang telah terdaftar.';
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
 });
 $('ll-admin-back').addEventListener('click',()=>{$('admin-area').classList.add('hidden');detail.classList.add('hidden');home.classList.remove('hidden');currentPage='home';switchSeason(activeSeason);renderMaintenanceGate();window.scrollTo({top:0,behavior:'smooth'});});
 
@@ -5576,6 +5580,77 @@ document.addEventListener('focusin',e=>{
     font-size:.58rem!important;line-height:1!important;white-space:nowrap!important;
   }
   #home nav#ll-primary-nav.ll-nav>.ll-nav-link span{white-space:nowrap!important}
+}
+</style>
+
+<style id="ll-android-nav-and-admin-entry-fix-v5">
+@media(max-width:900px){
+  /* Nav is moved to be a sibling immediately before #home by updateSeasonTabs(). */
+  #page-content>nav#ll-primary-nav,
+  main#page-content>nav#ll-primary-nav,
+  nav#ll-primary-nav.ll-nav{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:stretch!important;
+    justify-items:stretch!important;
+    gap:7px!important;
+    width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0 0 10px!important;
+    padding:9px!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+  }
+  #page-content>nav#ll-primary-nav>.ll-nav-link,
+  #page-content>nav#ll-primary-nav>.ll-admin-link,
+  nav#ll-primary-nav.ll-nav>.ll-nav-link,
+  nav#ll-primary-nav.ll-nav>.ll-admin-link{
+    display:flex!important;
+    flex:none!important;
+    grid-column:auto!important;
+    grid-row:auto!important;
+    align-self:stretch!important;
+    justify-self:stretch!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:40px!important;
+    height:auto!important;
+    margin:0!important;
+    padding:7px 3px!important;
+    box-sizing:border-box!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    border-radius:9px!important;
+    text-align:center!important;
+    white-space:normal!important;
+    line-height:1.08!important;
+    font-size:clamp(.60rem,2.1vw,.72rem)!important;
+  }
+  #page-content>nav#ll-primary-nav>.ll-admin-link,
+  nav#ll-primary-nav.ll-nav>.ll-admin-link{
+    grid-column:3!important;
+    grid-row:2!important;
+    border:1px solid #d9b75e!important;
+    background:linear-gradient(135deg,#172943,#081323 58%,#33240d)!important;
+    color:#ffe7a0!important;
+    white-space:nowrap!important;
+  }
+  #page-content>nav#ll-primary-nav>.ll-admin-link .ll-admin-emblem,
+  nav#ll-primary-nav.ll-nav>.ll-admin-link .ll-admin-emblem{
+    width:16px!important;height:16px!important;flex:0 0 16px!important;
+  }
+  #page-content>nav#ll-primary-nav>.ll-admin-link .ll-admin-label,
+  #page-content>nav#ll-primary-nav>.ll-admin-link .ll-admin-login-text,
+  nav#ll-primary-nav.ll-nav>.ll-admin-link .ll-admin-label,
+  nav#ll-primary-nav.ll-nav>.ll-admin-link .ll-admin-login-text{
+    font-size:.58rem!important;line-height:1!important;white-space:nowrap!important;
+  }
+  #page-content>nav#ll-primary-nav>.ll-nav-link span,
+  nav#ll-primary-nav.ll-nav>.ll-nav-link span{white-space:nowrap!important}
 }
 </style>
 </body></html>
