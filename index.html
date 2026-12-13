@@ -5862,4 +5862,54 @@ document.addEventListener('focusin',e=>{
 })();
 </script>
 
+
+<style id="ll-android-home-spacing-heading-divider-fix">
+/* Android Beranda: rapatkan jarak tanpa mengubah struktur atau komponen. */
+@media(max-width:760px){
+  #home.ll-reference-home,
+  .ll-reference-home{
+    row-gap:10px!important;
+    gap:10px!important;
+  }
+  #home .ll-reference-hero,
+  .ll-reference-home .ll-reference-hero{
+    margin-bottom:0!important;
+  }
+  #home .ll-reference-stats,
+  .ll-reference-home .ll-reference-stats{
+    margin-top:0!important;
+    margin-bottom:0!important;
+  }
+  #home .ll-feature-grid,
+  .ll-reference-home .ll-feature-grid{
+    margin-top:0!important;
+    padding-top:0!important;
+  }
+
+  /* Hilangkan kedua baris judul Match Center, tetapi pertahankan galeri laga. */
+  #home .ll-match-center>.ll-section-heading,
+  #home .ll-match-center .ll-mc-gallery-head,
+  .ll-reference-home .ll-match-center>.ll-section-heading,
+  .ll-reference-home .ll-match-center .ll-mc-gallery-head{
+    display:none!important;
+  }
+
+  /* Hilangkan garis pemisah di antara Informasi dan Admin Login. */
+  #ll-primary-nav>.ll-nav-link[data-page="info"]{
+    border-right:0!important;
+    box-shadow:none!important;
+  }
+  #ll-primary-nav>.ll-admin-link{
+    border-left:0!important;
+  }
+  #ll-primary-nav>.ll-nav-link[data-page="info"]::before,
+  #ll-primary-nav>.ll-nav-link[data-page="info"]::after,
+  #ll-primary-nav>.ll-admin-link::before,
+  #ll-primary-nav>.ll-admin-link::after{
+    content:none!important;
+    display:none!important;
+  }
+}
+</style>
+
 </body></html>
