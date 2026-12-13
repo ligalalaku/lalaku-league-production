@@ -2988,7 +2988,7 @@ window.addEventListener('resize',()=>{const r=notificationWrap.getBoundingClient
  document.addEventListener('click',e=>{if(!e.target.closest('.notification-wrap')){$('notificationPanel').classList.add('hidden');$('notificationButton').setAttribute('aria-expanded','false');}});
 renderAdminFixtures();
 if(scheduleIssues.length)console.error('Validasi jadwal Season 3:',scheduleIssues);else console.info('Validasi jadwal Season 3: 210 fixture kandang/tandang valid.');
-auth.onAuthStateChanged(user=>{const admin=isAdmin(user);renderMaintenanceGate();if(!admin){$('admin-area').classList.add('hidden');if(maintenanceEnabled)$('home').classList.add('hidden');else $('home').classList.remove('hidden');}else{$('home').classList.toggle('hidden',currentPage==='admin');$('admin-area').classList.toggle('hidden',currentPage!=='admin');}updateAdminSeasonPanels();if(admin){renderAdminFixtures();if(activeSeason===3){$('admin-save-status').textContent='Memuat data Season 3...';db.ref('lalakuLeagueSeason3/matches').once('value').then(snap=>{season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;if(isAdmin()&&activeSeason===3)renderSeason3QuickInput();$('s3-save-status').textContent='Data Season 3 siap. Pilih pertandingan, isi skor, lalu simpan pada barisnya.';}).catch(err=>{$('admin-save-status').textContent='Data Season 3 belum dapat dibaca: '+(err.code||err.message)+'. Periksa Database Rules.';});}}$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Database Production aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
+auth.onAuthStateChanged(user=>{const admin=isAdmin(user);renderMaintenanceGate();if(!admin){if(currentPage!=='admin')$('admin-area').classList.add('hidden');if(maintenanceEnabled&&currentPage!=='admin')$('home').classList.add('hidden');else if(!maintenanceEnabled&&currentPage!=='admin')$('home').classList.remove('hidden');}else{$('home').classList.toggle('hidden',currentPage==='admin');$('admin-area').classList.toggle('hidden',currentPage!=='admin');}updateAdminSeasonPanels();if(admin){renderAdminFixtures();if(activeSeason===3){$('admin-save-status').textContent='Memuat data Season 3...';db.ref('lalakuLeagueSeason3/matches').once('value').then(snap=>{season3Scores=snap.val()||{};if(activeSeason===3)scores=season3Scores;if(isAdmin()&&activeSeason===3)renderSeason3QuickInput();$('s3-save-status').textContent='Data Season 3 siap. Pilih pertandingan, isi skor, lalu simpan pada barisnya.';}).catch(err=>{$('admin-save-status').textContent='Data Season 3 belum dapat dibaca: '+(err.code||err.message)+'. Periksa Database Rules.';});}}$('admin-auth-status').textContent=admin?`Admin terverifikasi (UID sesuai). Database Production aktif.`:user?`Login sebagai ${user.email}, tetapi bukan UID admin. Hak input skor dinonaktifkan.`:'Mode pengunjung. Jadwal, hasil, dan klasemen dapat dilihat.';});
 // Public read listener: visitor and admin see the same saved match records.
 db.ref('lalakuLeagueSeason2/matches').on('value',snap=>{season2Scores=snap.val()||{};if(activeSeason===2){scores=season2Scores;updateSeasonHome(season2Scores);}renderAll();try{renderNotifications();}catch(notificationError){console.error('Gagal memperbarui notifikasi:',notificationError);}if(isAdmin()&&activeSeason===2)renderAdminFixtures();},err=>{console.error(err);$('admin-auth-status').textContent='Gagal membaca Database Production: '+(err.code||err.message);const dashboard=$('dashboard-live');if(dashboard&&activeSeason===2)dashboard.innerHTML='<div class="empty-state">Tidak dapat memuat Database Production. Periksa koneksi atau izin baca Database.</div>';});
 db.ref('lalakuLeagueSeason3/matches').on('value',snap=>{season3Scores=snap.val()||{};if(activeSeason===3){scores=season3Scores;renderAll();updateSeasonHome(season3Scores);if(isAdmin())renderSeason3QuickInput();}},err=>{console.error('Gagal membaca data Season 3:',err);});
@@ -5651,6 +5651,47 @@ document.addEventListener('focusin',e=>{
   }
   #page-content>nav#ll-primary-nav>.ll-nav-link span,
   nav#ll-primary-nav.ll-nav>.ll-nav-link span{white-space:nowrap!important}
+}
+</style>
+
+<style id="ll-home-portal-corner-and-admin-visibility-v6">
+/* Match the cleaner, less-rounded portal treatment used on inner pages. */
+#home .ll-reference-hero,
+#home .ll-reference-hero .ll-champion-square,
+#home .ll-reference-hero .ll-champion-slide{
+  border-radius:12px!important;
+}
+/* Keep the six navigation tiles aligned on Android. */
+@media(max-width:760px){
+  #ll-primary-nav{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    gap:6px!important;
+    padding:8px!important;
+  }
+  #ll-primary-nav .ll-nav-link,
+  #ll-primary-nav .ll-admin-link{
+    grid-column:auto!important;
+    grid-row:auto!important;
+    min-width:0!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:8px 3px!important;
+    border-radius:9px!important;
+    box-sizing:border-box!important;
+    justify-content:center!important;
+    white-space:nowrap!important;
+  }
+  #ll-primary-nav .ll-admin-link{
+    grid-column:3!important;
+    grid-row:2!important;
+    display:flex!important;
+    border:1px solid #d9b75e!important;
+    background:linear-gradient(135deg,#172943,#081323 58%,#33240d)!important;
+    color:#ffe7a0!important;
+    font-size:.62rem!important;
+  }
 }
 </style>
 </body></html>
