@@ -2774,7 +2774,8 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
     box-shadow:0 0 2px rgba(255,42,67,.18),0 0 7px rgba(255,42,67,.14)}
 }
 .ll-info-page .ll-info-alert-mark{
-  animation:llInfoAlertBlink .9s ease-in-out infinite!important;
+  /* Match Testing: fast, crisp blink at 0.42 seconds. */
+  animation:llInfoAlertBlink .42s steps(2,start) infinite!important;
   will-change:opacity,filter,transform,box-shadow;
 }
 @media(prefers-reduced-motion:reduce){
@@ -2933,8 +2934,15 @@ const llNav=$('ll-primary-nav'),llToggle=$('ll-menu-toggle');
 
 function syncPrimaryNavActive(page='home'){
  const target=page==='schedule'?'matches':page==='profile'?'players':page;
- document.querySelectorAll('.ll-nav-link').forEach(link=>link.classList.toggle('active',link.dataset.page===target));
- const adminLink=$('ll-admin-jump');if(adminLink)adminLink.classList.toggle('active',page==='admin');
+ // Reset every navigation state, including stale aria-current left by the admin login handler.
+ document.querySelectorAll('#ll-primary-nav .ll-nav-link, #ll-primary-nav .ll-admin-link').forEach(link=>{
+  link.classList.remove('active');
+  link.removeAttribute('aria-current');
+ });
+ const activeLink=document.querySelector('#ll-primary-nav .ll-nav-link[data-page="'+target+'"]');
+ if(activeLink){activeLink.classList.add('active');activeLink.setAttribute('aria-current','page');}
+ const adminLink=$('ll-admin-jump');
+ if(adminLink&&page==='admin'){adminLink.classList.add('active');adminLink.setAttribute('aria-current','page');}
 }
 
 function updateSeasonTabs(){
