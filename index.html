@@ -2764,6 +2764,35 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
   .ll-info-page .ll-info-alert-mark{animation:none!important}
 }
 </style>
+
+<style id="ll-info-alert-blink-and-admin-active-fix">
+/* Season 3: red warning icon blink/pulse, not just a static glow. */
+@keyframes llInfoAlertBlink{
+  0%,100%{opacity:1;filter:brightness(1);transform:scale(1);
+    box-shadow:0 0 8px rgba(255,42,67,.58),0 0 17px rgba(255,42,67,.32)}
+  50%{opacity:.42;filter:brightness(1.55);transform:scale(.94);
+    box-shadow:0 0 2px rgba(255,42,67,.18),0 0 7px rgba(255,42,67,.14)}
+}
+.ll-info-page .ll-info-alert-mark{
+  animation:llInfoAlertBlink .9s ease-in-out infinite!important;
+  will-change:opacity,filter,transform,box-shadow;
+}
+@media(prefers-reduced-motion:reduce){
+  .ll-info-page .ll-info-alert-mark{animation:none!important;opacity:1!important}
+}
+/* Admin Login must remain visibly selected while the admin panel is open. */
+#ll-primary-nav .ll-admin-link.active,
+#ll-primary-nav .ll-admin-link[aria-current="page"]{
+  background:linear-gradient(135deg,#ffe28a 0%,#e3a928 100%)!important;
+  color:#111827!important;border:1px solid #f7d46e!important;
+  box-shadow:0 2px 12px rgba(242,198,75,.48),inset 0 1px rgba(255,255,255,.48)!important;
+}
+#ll-primary-nav .ll-admin-link.active .ll-admin-label,
+#ll-primary-nav .ll-admin-link.active .ll-admin-login-text,
+#ll-primary-nav .ll-admin-link[aria-current="page"] .ll-admin-label,
+#ll-primary-nav .ll-admin-link[aria-current="page"] .ll-admin-login-text{color:#111827!important}
+#ll-primary-nav .ll-nav-link.active{background:linear-gradient(120deg,#e5d09b,#c4a665)!important;color:#171a20!important}
+</style>
 </head>
 <body>
 
@@ -6395,6 +6424,9 @@ document.addEventListener('focusin',e=>{
   function openAdminPanel(){
     const home=document.getElementById('home'),detail=document.getElementById('detail'),area=document.getElementById('admin-area'),panel=document.getElementById('admin-login-panel');
     const nav=document.getElementById('ll-primary-nav');if(nav)nav.classList.remove('open');
+    document.querySelectorAll('#ll-primary-nav .ll-nav-link').forEach(link=>{link.classList.remove('active');link.removeAttribute('aria-current');});
+    const adminNav=document.getElementById('ll-admin-jump');
+    if(adminNav){adminNav.classList.add('active');adminNav.setAttribute('aria-current','page');}
     if(home)home.classList.add('hidden');
     if(detail)detail.classList.add('hidden');
     if(area)area.classList.remove('hidden');
@@ -6457,6 +6489,9 @@ document.addEventListener('focusin',e=>{
     const status=document.getElementById('admin-auth-status');
     if(user&&user.uid==='z5ZL8K5Fb4bEfwzzHDMcHU7fkYF3'){
       currentPage='admin';
+      document.querySelectorAll('#ll-primary-nav .ll-nav-link').forEach(link=>{link.classList.remove('active');link.removeAttribute('aria-current');});
+      const adminNav=document.getElementById('ll-admin-jump');
+      if(adminNav){adminNav.classList.add('active');adminNav.setAttribute('aria-current','page');}
       const home=document.getElementById('home'),detail=document.getElementById('detail'),area=document.getElementById('admin-area');
       if(home)home.classList.add('hidden');
       if(detail)detail.classList.add('hidden');
