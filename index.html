@@ -6067,6 +6067,96 @@ document.addEventListener('focusin',e=>{
     font-size:clamp(7px,1.55vw,10px)!important;
   }
 }
+
+/* NAV ARTWORK FRAME — place every menu control inside the gold center panel */
+#ll-primary-nav.ll-nav{
+  display:flex!important;
+  flex-flow:row nowrap!important;
+  align-items:center!important;
+  justify-content:space-evenly!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:3 / 1!important;
+  margin:0 0 10px!important;
+  padding:0 4.5%!important;
+  gap:clamp(2px,.7vw,10px)!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-radius:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:url("/lalaku-league-production/bg-menu-s3.webp?v=202612140617") center center / 100% 100% no-repeat!important;
+}
+#ll-primary-nav .ll-nav-link,
+#ll-primary-nav .ll-admin-link{
+  display:flex!important;
+  flex:1 1 0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  min-width:0!important;
+  min-height:42px!important;
+  height:42px!important;
+  margin:0!important;
+  padding:0 3px!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  color:#f4f7ff!important;
+  white-space:nowrap!important;
+  text-align:center!important;
+  font-size:clamp(7px,1.15vw,12px)!important;
+  line-height:1!important;
+}
+#ll-primary-nav .ll-nav-link.active{
+  background:linear-gradient(135deg,#ffe69a,#e3a928)!important;
+  color:#101b2d!important;
+  border-radius:8px!important;
+}
+#ll-primary-nav .ll-admin-link{
+  flex:0 1 12%!important;
+  color:#ffe7a0!important;
+}
+#ll-primary-nav .ll-nav-link::before,
+#ll-primary-nav .ll-nav-link::after,
+#ll-primary-nav .ll-nav-link + .ll-nav-link::before{
+  display:none!important;
+  content:none!important;
+}
+@media(max-width:760px){
+  #ll-primary-nav.ll-nav{
+    width:100%!important;
+    aspect-ratio:3 / 1!important;
+    height:auto!important;
+    min-height:0!important;
+    padding:0 4.5%!important;
+    margin-bottom:8px!important;
+    gap:1px!important;
+    display:flex!important;
+    flex-flow:row nowrap!important;
+    align-items:center!important;
+    justify-content:space-evenly!important;
+    background-size:100% 100%!important;
+  }
+  #ll-primary-nav .ll-nav-link,
+  #ll-primary-nav .ll-admin-link{
+    flex:1 1 0!important;
+    min-width:0!important;
+    min-height:34px!important;
+    height:34px!important;
+    padding:0 1px!important;
+    font-size:clamp(6px,1.55vw,10px)!important;
+    letter-spacing:-.02em!important;
+  }
+  #ll-primary-nav .ll-admin-link{
+    flex:0 1 13%!important;
+  }
+}
 </style>
 
 </body></html>
