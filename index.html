@@ -5968,6 +5968,53 @@ document.addEventListener('focusin',e=>{
     background-size:cover!important;
   }
 }
+
+/* FINAL NAV POLISH — let the Season 3 artwork replace the old frame */
+.ll-reference-home #ll-primary-nav,
+#ll-primary-nav.ll-nav{
+  border:0!important;
+  outline:0!important;
+  border-radius:8px!important;
+  box-shadow:none!important;
+  background-color:transparent!important;
+  background-image:url("/lalaku-league-production/bg-menu-s3.webp?v=202612140612")!important;
+  background-position:center!important;
+  background-size:100% 100%!important;
+  background-repeat:no-repeat!important;
+  padding:7px 10px!important;
+}
+#ll-primary-nav .ll-nav-link + .ll-nav-link::before{
+  display:none!important;
+  content:none!important;
+}
+#ll-primary-nav .ll-nav-link::after{
+  display:none!important;
+  content:none!important;
+}
+#ll-primary-nav .ll-nav-link,
+#ll-primary-nav .ll-admin-link{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+#ll-primary-nav .ll-admin-link{
+  background:transparent!important;
+  color:#ffe7a0!important;
+}
+#ll-primary-nav .ll-nav-link.active{
+  background:linear-gradient(135deg,#ffe28a,#e3a928)!important;
+  color:#111a28!important;
+  border-radius:8px!important;
+}
+@media(max-width:760px){
+  .ll-reference-home #ll-primary-nav,
+  #ll-primary-nav.ll-nav{
+    background-size:100% 100%!important;
+    border:0!important;
+    box-shadow:none!important;
+    border-radius:8px!important;
+  }
+}
 </style>
 
 </body></html>
