@@ -5943,22 +5943,40 @@ document.addEventListener('focusin',e=>{
   }
 }
 
-/* SEASON 3 MENU BACKGROUND — shared across Beranda and inner menu pages */
+
+/* FORCE VISIBLE SHARED MENU BACKGROUND — cache-busted asset URL */
+#page-content{
+  position:relative!important;
+  isolation:isolate!important;
+  background-color:#061426!important;
+  background-image:linear-gradient(145deg,rgba(4,13,25,.52),rgba(5,17,32,.62) 52%,rgba(4,13,25,.68)),url("/lalaku-league-production/bg-menu-s3.webp?v=202612140607")!important;
+  background-position:center top!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-attachment:scroll!important;
+}
+#home,
+#detail,
+#dashboard-live,
+#detail.page-panel,
 .page-panel,
 .dashboard-live,
-#detail.page-panel,
 .ll-info-page,
 .ll-profile-page{
-  background-image:linear-gradient(145deg,rgba(5,15,29,.88),rgba(5,17,32,.82) 52%,rgba(4,13,25,.91)),url("bg-menu-s3.webp")!important;
-  background-position:center center!important;
+  background-image:linear-gradient(145deg,rgba(4,13,25,.42),rgba(5,17,32,.52) 52%,rgba(4,13,25,.58)),url("/lalaku-league-production/bg-menu-s3.webp?v=202612140607")!important;
+  background-position:center top!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
   background-attachment:scroll!important;
 }
 @media(max-width:760px){
+  #page-content,
+  #home,
+  #detail,
+  #dashboard-live,
+  #detail.page-panel,
   .page-panel,
   .dashboard-live,
-  #detail.page-panel,
   .ll-info-page,
   .ll-profile-page{
     background-position:center top!important;
