@@ -2664,6 +2664,44 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
 /* Production: sembunyikan hanya CTA bawah; maskot dan bubble sambutan tetap terlihat. */
 #llBangYarAssistant #llAssistantOpen{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
+<style id="ll-info-alert-testing-match">
+/* Samakan komponen peringatan Season 3 dengan tampilan Testing. */
+.ll-info-page .ll-info-penalty-alert{
+  display:flex!important;align-items:center!important;gap:14px!important;
+  margin:0 0 14px!important;padding:14px 18px!important;
+  border:2px solid #ff5265!important;border-radius:18px!important;
+  background:linear-gradient(110deg,#40101f 0%,#251020 58%,#351321 100%)!important;
+  box-shadow:0 0 9px #ff263f99,0 0 22px #ff263f55,inset 0 0 18px #ff39442b!important;
+}
+.ll-info-page .ll-info-alert-mark{
+  display:grid!important;place-items:center!important;flex:0 0 52px!important;
+  width:52px!important;height:52px!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 30%,#ff9b9b 0%,#ff354b 56%,#b90e2c 100%)!important;
+  border:2px solid #ffc0c5!important;color:#fff!important;
+  font-size:2.35rem!important;font-weight:1000!important;line-height:1!important;
+  text-shadow:0 1px 3px #7b0018!important;box-shadow:0 0 15px #ff314b!important;
+  animation:none!important;visibility:visible!important;
+}
+.ll-info-page .ll-info-alert-copy{min-width:0!important}
+.ll-info-page .ll-info-alert-copy .ll-eyebrow{
+  display:block!important;color:#fff!important;
+  font-size:clamp(.92rem,2vw,1.18rem)!important;
+  font-weight:900!important;letter-spacing:.07em!important;line-height:1.25!important;
+}
+.ll-info-page .ll-info-alert-copy p{
+  margin:5px 0 0!important;color:#fff!important;
+  font-size:clamp(.82rem,1.65vw,1rem)!important;
+  line-height:1.45!important;
+}
+.ll-info-page .ll-info-alert-copy p strong{color:#ffe15b!important}
+@media(max-width:560px){
+  .ll-info-page .ll-info-penalty-alert{gap:10px!important;padding:12px!important;border-radius:15px!important}
+  .ll-info-page .ll-info-alert-mark{flex-basis:42px!important;width:42px!important;height:42px!important;font-size:2rem!important}
+  .ll-info-page .ll-info-alert-copy .ll-eyebrow{font-size:.88rem!important}
+  .ll-info-page .ll-info-alert-copy p{font-size:.78rem!important;line-height:1.4!important}
+}
+@media(prefers-reduced-motion:reduce){.ll-info-page .ll-info-alert-mark{animation:none!important}}
+</style>
 </head>
 <body>
 
