@@ -2153,7 +2153,518 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
  .ll-profile-pending-count b{font-size:1.4rem}
  .ll-profile-pending-subtitle{font-size:.52rem;letter-spacing:.045em}
 }
-</style></head>
+</style><style id="ll-info-round-assistant-pulse">
+.ll-info-round-label{margin:4px 0 8px;text-align:center;color:#fff;font-size:clamp(1.05rem,4.5vw,1.45rem);font-weight:950;letter-spacing:.13em;text-shadow:0 2px 12px rgba(255,255,255,.22)}
+.ll-info-date-plain{margin:0 0 15px;padding:7px 4px 12px;text-align:center;color:#fff;font-size:clamp(.95rem,3.8vw,1.18rem);font-weight:850;letter-spacing:.035em;border:0!important;border-bottom:1px solid rgba(255,255,255,.22)!important;background:transparent!important;box-shadow:none!important}
+.ll-info-date-plain span{color:#fff!important}
+.ll-info-rules.ll-info-glass{animation:llRulesRedBlinkFast .72s steps(2,end) infinite!important;border:2px solid #ff304e!important;will-change:border-color,box-shadow}
+@keyframes llRulesRedBlinkFast{0%,49%{border-color:#ff304e;box-shadow:inset 0 0 0 1px rgba(255,220,225,.18),0 0 7px rgba(255,38,68,.35),0 0 17px rgba(255,38,68,.24),0 16px 42px rgba(0,0,0,.36)}50%,100%{border-color:#741226;box-shadow:inset 0 0 0 1px rgba(255,220,225,.08),0 0 2px rgba(255,38,68,.1),0 16px 42px rgba(0,0,0,.36)}}
+.ll-league-assistant{position:fixed;z-index:9998;right:13px;bottom:86px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;max-width:min(290px,78vw)}
+.ll-assistant-avatar{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff2bd,#d9a83d 35%,#6c4510 78%);border:2px solid #ffe6a0;box-shadow:0 0 0 4px rgba(218,174,78,.14),0 7px 22px #0009;animation:llAssistantFloat 2.8s ease-in-out infinite}
+.ll-assistant-avatar span{font-weight:1000;font-size:16px;color:#10233b;text-shadow:0 1px #fff8}
+.ll-assistant-avatar i{position:absolute;right:1px;top:2px;width:10px;height:10px;border-radius:50%;background:#32df9b;border:2px solid #071a2c}
+.ll-assistant-bubble{position:relative;padding:10px 12px;border:1px solid rgba(231,192,103,.8);border-radius:13px 13px 3px 13px;background:linear-gradient(135deg,rgba(9,29,50,.94),rgba(17,43,68,.9));backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);box-shadow:0 8px 22px #0008;color:#f5f7fb;font-size:12px;line-height:1.45;min-height:61px}
+.ll-assistant-tag{display:block;margin-bottom:5px;color:#f1ce7c;font-size:8px;font-weight:950;letter-spacing:.15em}
+.ll-assistant-message{display:none;animation:llAssistantMessageIn .5s ease both}
+.ll-assistant-message-one{display:block;animation:llAssistantMessageCycle 12s infinite}
+.ll-assistant-message-two{animation:llAssistantMessageCycle 12s 4s infinite}
+.ll-assistant-message-three{animation:llAssistantMessageCycle 12s 8s infinite}
+@keyframes llAssistantMessageCycle{0%,2%{display:block;opacity:0;transform:translateY(7px)}6%,27%{display:block;opacity:1;transform:translateY(0)}33%,100%{display:none;opacity:0;transform:translateY(-5px)}}
+@keyframes llAssistantFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes llAssistantMessageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.ll-info-rules.ll-info-glass,.ll-assistant-avatar,.ll-assistant-message{animation:none!important}.ll-assistant-message-one{display:block;opacity:1}}
+</style>
+<style id="ll-info-reference-layout-production">
+/* Tata letak Informasi mengikuti gambar referensi; hanya aktif pada halaman Informasi. */
+.ll-info-page{gap:14px!important;max-width:1120px!important;margin:4px auto 26px!important}
+.ll-info-page .ll-info-penalty-alert{margin:0!important;padding:13px 18px!important;border:2px solid #ff4855!important;border-radius:17px!important;background:linear-gradient(105deg,#4b101d,#260d1b 60%,#48101b)!important;box-shadow:0 0 9px #ff263f99,inset 0 0 18px #ff39442b!important}
+.ll-info-page .ll-info-alert-mark{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;background:radial-gradient(circle at 35% 30%,#ff8989,#e71930 68%)!important;border:2px solid #ffb2b2!important;box-shadow:0 0 15px #ff314b!important}
+.ll-info-page .ll-info-alert-copy .ll-eyebrow{color:#fff!important;font-size:clamp(.82rem,1.9vw,1.12rem)!important}
+.ll-info-page .ll-info-alert-copy p{color:#fff!important;font-size:clamp(.74rem,1.5vw,.9rem)!important;line-height:1.4!important}
+.ll-info-page .ll-info-alert-copy strong{color:#ffdf53!important}
+.ll-info-page .ll-info-development{margin:0!important;padding:17px 20px!important;border:1px solid #6da5d0!important;border-radius:18px!important;background:linear-gradient(110deg,#061a30ed,#0b2a4bdc 65%,#07182ae8),url("matches-background.webp") center/cover!important;box-shadow:0 8px 20px #0005!important}
+.ll-info-page .ll-info-development-head h3{color:#ffd34e!important;font-size:clamp(1.1rem,2.5vw,1.55rem)!important}
+.ll-info-page .ll-info-development .ll-info-checks{gap:5px!important}
+.ll-info-page .ll-info-development .ll-info-checks li{font-size:clamp(.72rem,1.55vw,.88rem)!important;color:#f0f4fb!important}
+.ll-info-page .ll-info-development .ll-info-progress{margin-top:10px!important;padding-top:8px!important}
+.ll-info-feature-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(220px,.72fr);gap:16px;align-items:stretch}
+.ll-info-feature-layout>.ll-info-rules{min-width:0;margin:0!important;padding:17px!important;border:2px solid #ff3f4d!important;border-radius:19px!important;background:linear-gradient(155deg,#31101bfa,#0a1b31f5 48%,#071326f5)!important;box-shadow:0 0 9px #ff263a99,inset 0 0 20px #ff263a1c,0 8px 22px #0008!important}
+.ll-info-feature-layout .ll-info-rules-head{padding:0 4px 10px!important;border-bottom:2px solid transparent!important;border-image:linear-gradient(90deg,transparent,#e8b83e,#fff0a5,#e8b83e,transparent) 1!important}
+.ll-info-feature-layout .ll-info-rules-head h3{font-size:clamp(1.05rem,2.6vw,1.55rem)!important;text-align:center!important;color:#fff!important}
+.ll-info-feature-layout .ll-info-round-label{margin:11px 0 5px!important;font-size:clamp(1.1rem,2.8vw,1.85rem)!important;letter-spacing:.02em!important}
+.ll-info-feature-layout .ll-info-date-plain{margin:0 0 11px!important;padding:8px 3px 10px!important;color:#ffdc4d!important;font-size:clamp(.7rem,1.55vw,.98rem)!important;border-bottom:1px solid #d6ae54!important}
+.ll-info-feature-layout .ll-info-date-plain span{color:#ffdc4d!important}
+.ll-info-feature-layout .ll-info-rule-list{gap:6px!important}
+.ll-info-feature-layout .ll-info-rule{grid-template-columns:34px minmax(0,1fr)!important;padding:7px 8px!important;border:1px solid #7295b6!important;border-radius:10px!important;background:linear-gradient(100deg,#0b1c30,#102b47)!important;box-shadow:inset 0 1px #ffffff12,0 2px 5px #0004!important}
+.ll-info-feature-layout .ll-info-rule-no{min-height:31px!important;background:linear-gradient(145deg,#ffe66b,#d69b0a)!important;color:#101827!important}
+.ll-info-feature-layout .ll-info-rule p{font-size:clamp(.66rem,1.35vw,.82rem)!important;line-height:1.34!important}
+.ll-info-feature-layout .ll-info-rules-foot{margin-top:11px!important;padding-top:8px!important;border-top:1px solid #c6a04f!important}
+.ll-info-assistant{position:relative!important;right:auto!important;bottom:auto!important;z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:10px!important;width:100%!important;max-width:none!important;min-width:0!important;padding:12px 3px 4px!important;pointer-events:auto!important}
+.ll-info-assistant-bubble{width:100%!important;max-width:none!important;padding:14px 15px!important;border:2px solid #f4bd43!important;border-radius:22px!important;background:linear-gradient(145deg,#182e50f5,#07172cf5)!important;box-shadow:0 0 0 3px #f4bd4322,0 0 18px #ffc34b88!important;color:#f8faff!important;font-size:clamp(.74rem,1.55vw,.92rem)!important;line-height:1.42!important;cursor:pointer!important}
+.ll-info-assistant-bubble:after{content:"";position:absolute;left:25%;bottom:-13px;width:23px;height:23px;background:#0b1b33;border-right:2px solid #f4bd43;border-bottom:2px solid #f4bd43;transform:rotate(45deg)}
+.ll-info-assistant-bubble .ll-assistant-tag{font-size:.6rem!important;color:#ffdc75!important}
+.ll-info-assistant-bubble .ll-assistant-message{font-size:inherit!important}
+.ll-info-assistant-bubble .ll-assistant-message-one{display:block;animation:llAssistantMessageCycle 12s infinite}
+.ll-info-assistant-bubble .ll-assistant-message-two{animation:llAssistantMessageCycle 12s 4s infinite}
+.ll-info-assistant-bubble .ll-assistant-message-three{animation:llAssistantMessageCycle 12s 8s infinite}
+.ll-assistant-dots{display:block;margin-top:8px;text-align:right;color:#a9c9f2;font-size:.62rem;letter-spacing:.18em}
+.ll-info-mascot-wrap{display:flex;align-items:flex-end;justify-content:center;width:100%;min-height:250px;flex:1;background:radial-gradient(ellipse at 50% 88%,#0878d74a,transparent 58%)}
+.ll-info-mascot{display:block;width:min(100%,310px);height:clamp(245px,34vw,430px);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 13px #19aaff66);animation:llAssistantFloat 4s ease-in-out infinite}
+.ll-info-assistant-cta{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-width:185px!important;margin-top:3px!important;padding:8px 19px!important;border:2px solid #e8b842!important;border-radius:999px!important;background:linear-gradient(110deg,#071525,#1a2c42)!important;box-shadow:0 0 12px #f4bd4380!important;color:#fff!important;font-size:.95rem!important;line-height:1.1!important;cursor:pointer!important;pointer-events:auto!important}
+.ll-info-chat-icon{display:grid;place-items:center;width:38px;height:38px;border:2px solid #d5e4f5;border-radius:50%;font-size:1rem;font-weight:1000;letter-spacing:1px}
+.ll-info-assistant .ll-assistant-chat{position:absolute;right:0;bottom:65px;z-index:5}
+@media(max-width:760px){
+ .ll-info-page{gap:11px!important}
+ .ll-info-page .ll-info-penalty-alert{gap:10px!important;padding:10px 11px!important}
+ .ll-info-page .ll-info-alert-mark{width:38px!important;height:38px!important;flex-basis:38px!important}
+ .ll-info-page .ll-info-development{padding:13px!important}
+ .ll-info-feature-layout{grid-template-columns:minmax(0,1.42fr) minmax(125px,.72fr);gap:9px}
+ .ll-info-feature-layout>.ll-info-rules{padding:11px!important}
+ .ll-info-feature-layout .ll-info-rule{grid-template-columns:27px minmax(0,1fr)!important;gap:6px!important;padding:6px!important}
+ .ll-info-feature-layout .ll-info-rule-no{min-height:27px!important;font-size:.95rem!important}
+ .ll-info-feature-layout .ll-info-rule p{font-size:clamp(.59rem,1.8vw,.72rem)!important;line-height:1.3!important}
+ .ll-info-feature-layout .ll-info-round-label{font-size:clamp(.85rem,2.7vw,1.15rem)!important}
+ .ll-info-feature-layout .ll-info-date-plain{font-size:clamp(.58rem,1.7vw,.72rem)!important}
+ .ll-info-assistant{gap:7px!important;padding:8px 1px 2px!important}
+ .ll-info-assistant-bubble{padding:10px!important;border-radius:17px!important;font-size:clamp(.62rem,1.8vw,.72rem)!important}
+ .ll-info-assistant-bubble .ll-assistant-tag{font-size:.48rem!important;letter-spacing:.08em!important}
+ .ll-info-mascot-wrap{min-height:155px}
+ .ll-info-mascot{height:clamp(155px,42vw,235px)}
+ .ll-info-assistant-cta{min-width:0!important;width:100%!important;gap:5px!important;padding:6px 5px!important;font-size:.72rem!important}
+ .ll-info-chat-icon{width:29px;height:29px;font-size:.75rem}
+ .ll-info-assistant .ll-assistant-chat{position:fixed;right:10px;bottom:75px}
+}
+@media(max-width:390px){
+ .ll-info-feature-layout{grid-template-columns:minmax(0,1.35fr) minmax(112px,.72fr);gap:7px}
+ .ll-info-feature-layout>.ll-info-rules{padding:8px!important}
+ .ll-info-feature-layout .ll-info-rule{grid-template-columns:24px minmax(0,1fr)!important;gap:5px!important;padding:5px!important}
+ .ll-info-feature-layout .ll-info-rule-no{min-height:24px!important;font-size:.82rem!important}
+ .ll-info-feature-layout .ll-info-rule p{font-size:.56rem!important}
+ .ll-info-assistant-bubble{font-size:.59rem!important;padding:8px!important}
+ .ll-info-mascot{height:155px}
+}
+</style>
+<style id="ll-bangyar-chat-ui">
+.ll-league-assistant{pointer-events:auto;max-width:min(320px,82vw)}
+.ll-assistant-avatar{cursor:pointer;pointer-events:auto;width:66px;height:66px;font-size:30px;color:#fff;background:radial-gradient(circle at 30% 20%,#f7fbff,#b7d7eb 34%,#102c4b 72%);border:2px solid #e7c36e;box-shadow:0 0 0 4px rgba(218,174,78,.14),0 7px 22px #0009,0 0 18px rgba(31,180,255,.25)}
+.ll-assistant-avatar span{font-size:32px;line-height:1}
+.ll-assistant-bubble{cursor:pointer;max-width:270px}
+.ll-assistant-chat{width:min(340px,84vw);height:min(430px,58vh);min-height:300px;overflow:hidden;border:1.5px solid #d8b45f;border-radius:18px;background:linear-gradient(145deg,rgba(7,24,43,.97),rgba(13,42,68,.94));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 14px 42px #000a,0 0 20px rgba(218,174,78,.18);display:flex;flex-direction:column;color:#f5f7fb;animation:llAssistantChatIn .24s ease-out}
+.ll-assistant-chat[hidden]{display:none}
+.ll-assistant-chat header{padding:13px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(224,188,105,.4);background:linear-gradient(90deg,rgba(16,48,75,.96),rgba(8,25,45,.96))}
+.ll-assistant-chat header b{display:block;color:#f5d98f;font-size:14px;letter-spacing:.04em}
+.ll-assistant-chat header small{display:block;color:#b9c8d8;font-size:10px;margin-top:3px}
+.ll-assistant-chat header button{border:0;background:transparent;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.ll-assistant-chat-body{flex:1;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:9px}
+.ll-chat-line{max-width:88%;padding:9px 11px;border-radius:12px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.ll-chat-line.bot{align-self:flex-start;background:rgba(255,255,255,.09);border:1px solid rgba(220,190,120,.24);color:#f3f6fb;border-bottom-left-radius:3px}
+.ll-chat-line.user{align-self:flex-end;background:linear-gradient(135deg,#d8b45f,#f2d98e);color:#14243a;border-bottom-right-radius:3px}
+#llAssistantChatForm{display:flex;gap:7px;padding:10px;border-top:1px solid rgba(224,188,105,.25)}
+#llAssistantChatInput{min-width:0;flex:1;border:1px solid rgba(221,190,119,.45);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;padding:10px 11px;font-size:13px;outline:none}
+#llAssistantChatInput::placeholder{color:#aab9ca}
+#llAssistantChatForm button{width:40px;border:0;border-radius:10px;background:linear-gradient(135deg,#f2d98e,#c69a3c);color:#10233b;font-size:19px;font-weight:900}
+.ll-assistant-note{padding:0 12px 9px;color:#91a4b8;font-size:9px;text-align:center}
+@keyframes llAssistantChatIn{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.ll-league-assistant{right:10px;bottom:76px}.ll-assistant-chat{height:min(410px,56vh)}}
+
+/* BangYAR.ai polish v2 — holographic floor light + premium chat CTA */
+.ll-info-assistant{isolation:isolate!important;overflow:visible!important}
+.ll-info-mascot-wrap{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ min-height:clamp(270px,34vw,420px)!important;
+ background:radial-gradient(ellipse at 50% 88%,rgba(0,126,255,.16),transparent 57%)!important
+}
+.ll-info-mascot-wrap:before{
+ content:"";position:absolute;z-index:-1;left:50%;bottom:5.5%;width:91%;height:20%;
+ transform:translateX(-50%) perspective(240px) rotateX(64deg);
+ border:2px solid rgba(56,190,255,.92);border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(17,147,255,.22) 0%,rgba(5,66,132,.16) 42%,transparent 72%);
+ box-shadow:0 0 8px rgba(0,177,255,.85),0 0 22px rgba(0,137,255,.52),inset 0 0 13px rgba(0,180,255,.42);
+ animation:llHoloPlatformPulse 4.8s ease-in-out infinite
+}
+.ll-info-mascot-wrap:after{
+ content:"";position:absolute;z-index:-2;left:50%;bottom:3%;width:75%;height:13%;
+ transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(ellipse,rgba(0,132,255,.35),rgba(0,79,170,.12) 48%,transparent 75%);
+ filter:blur(11px);animation:llHoloAura 4.8s ease-in-out infinite
+}
+.ll-info-mascot{
+ position:relative!important;z-index:1!important;
+ height:clamp(260px,34vw,410px)!important;max-width:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ filter:drop-shadow(0 7px 12px rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(24,161,255,.24))!important;
+ animation:llAssistantFloat 4.6s ease-in-out infinite!important
+}
+.ll-info-assistant-cta{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:12px!important;width:min(92%,255px)!important;min-width:0!important;
+ margin:12px auto 3px!important;padding:11px 21px!important;
+ border:1px solid rgba(255,220,125,.98)!important;border-radius:999px!important;
+ background:linear-gradient(112deg,#071426 0%,#102b49 48%,#08172a 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -5px 12px rgba(0,0,0,.34),0 0 0 2px rgba(218,166,52,.22),0 0 13px rgba(255,190,67,.28),0 7px 18px rgba(0,0,0,.36)!important;
+ color:#fff!important;font-size:clamp(.88rem,1.6vw,1.02rem)!important;
+ font-weight:750!important;letter-spacing:.01em!important;line-height:1.12!important;
+ text-shadow:0 1px 3px #000!important;cursor:pointer!important;
+ transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important
+}
+.ll-info-assistant-cta:before{
+ content:"";position:absolute;z-index:-1;inset:1px;border-radius:inherit;
+ background:linear-gradient(100deg,rgba(255,255,255,.08),transparent 34%,rgba(255,215,115,.08) 72%,transparent)
+}
+.ll-info-assistant-cta:after{
+ content:"";position:absolute;top:-70%;left:-45%;width:30%;height:240%;
+ transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);
+ animation:llChatButtonShimmer 6s ease-in-out infinite
+}
+.ll-info-assistant-cta:hover{
+ transform:translateY(-2px)!important;border-color:#fff0b5!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 0 0 2px rgba(255,207,92,.3),0 0 20px rgba(255,190,67,.42),0 9px 20px rgba(0,0,0,.4)!important
+}
+.ll-info-assistant-cta:active{transform:translateY(1px) scale(.985)!important}
+.ll-info-chat-icon{
+ position:relative!important;display:grid!important;place-items:center!important;
+ flex:0 0 42px!important;width:42px!important;height:42px!important;
+ border:1.5px solid rgba(226,241,255,.92)!important;border-radius:50%!important;
+ background:linear-gradient(145deg,#213d5d,#07182b)!important;
+ box-shadow:inset 0 1px 3px rgba(255,255,255,.2),0 0 9px rgba(42,174,255,.22)!important;
+ color:#fff!important;font-size:1.02rem!important;font-weight:900!important;
+ letter-spacing:1px!important;text-shadow:0 0 7px #73caff!important
+}
+.ll-info-assistant-cta b{font-size:inherit!important;font-weight:750!important;letter-spacing:.015em!important}
+@keyframes llHoloPlatformPulse{
+ 0%,100%{opacity:.76;filter:brightness(.9);box-shadow:0 0 7px rgba(0,177,255,.68),0 0 18px rgba(0,137,255,.4),inset 0 0 10px rgba(0,180,255,.32)}
+ 50%{opacity:1;filter:brightness(1.18);box-shadow:0 0 10px rgba(0,204,255,.95),0 0 27px rgba(0,137,255,.64),inset 0 0 15px rgba(0,180,255,.48)}
+}
+@keyframes llHoloAura{0%,100%{opacity:.55;transform:translateX(-50%) scale(.94)}50%{opacity:.95;transform:translateX(-50%) scale(1.05)}}
+@keyframes llChatButtonShimmer{0%,72%,100%{left:-45%}84%{left:120%}}
+@media(max-width:760px){
+ .ll-info-mascot-wrap{min-height:clamp(175px,42vw,250px)!important}
+ .ll-info-mascot-wrap:before{width:94%;height:19%;bottom:5%}
+ .ll-info-mascot-wrap:after{width:82%;height:14%;bottom:3%}
+ .ll-info-mascot{height:clamp(175px,42vw,250px)!important}
+ .ll-info-assistant-cta{width:96%!important;gap:8px!important;margin-top:9px!important;padding:8px 10px!important;font-size:clamp(.68rem,2vw,.82rem)!important}
+ .ll-info-chat-icon{flex-basis:34px!important;width:34px!important;height:34px!important;font-size:.82rem!important}
+}
+@media(max-width:390px){
+ .ll-info-mascot-wrap{min-height:165px!important}
+ .ll-info-mascot{height:165px!important}
+ .ll-info-assistant-cta{padding:7px 6px!important;font-size:.68rem!important}
+ .ll-info-chat-icon{flex-basis:30px!important;width:30px!important;height:30px!important;font-size:.72rem!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ll-info-mascot,.ll-info-mascot-wrap:before,.ll-info-mascot-wrap:after,.ll-info-assistant-cta:after{animation:none!important}
+}
+
+
+/* BangYAR.ai clean refinement — remove temporary floor rings and simplify CTA */
+.ll-info-assistant{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-start!important;gap:7px!important;padding:8px 3px 4px!important;
+}
+.ll-info-assistant-bubble{
+ position:relative!important;flex:0 0 auto!important;width:100%!important;
+ height:auto!important;min-height:0!important;margin:0!important;
+ padding:11px 12px!important;border:1.5px solid rgba(225,185,91,.88)!important;
+ border-radius:17px!important;background:linear-gradient(145deg,rgba(17,39,66,.94),rgba(6,20,38,.96))!important;
+ box-shadow:0 5px 15px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.08)!important;
+ color:#f4f7fc!important;line-height:1.34!important;
+}
+.ll-info-assistant-bubble:after{
+ content:""!important;position:absolute!important;left:24%!important;bottom:-8px!important;
+ width:14px!important;height:14px!important;background:#0a1b31!important;
+ border-right:1.5px solid rgba(225,185,91,.88)!important;
+ border-bottom:1.5px solid rgba(225,185,91,.88)!important;transform:rotate(45deg)!important;
+}
+.ll-info-assistant-bubble .ll-assistant-tag{font-size:.58rem!important;letter-spacing:.1em!important;color:#f3d47b!important}
+.ll-assistant-dots{margin-top:5px!important;font-size:.55rem!important}
+.ll-info-mascot-wrap{
+ position:relative!important;display:flex!important;flex:0 0 auto!important;
+ align-items:flex-end!important;justify-content:center!important;width:100%!important;
+ min-height:0!important;height:clamp(175px,25vw,255px)!important;margin:0!important;
+ padding:0!important;background:none!important;
+}
+.ll-info-mascot-wrap:before,.ll-info-mascot-wrap:after{content:none!important;display:none!important}
+.ll-info-mascot{
+ position:relative!important;z-index:1!important;display:block!important;
+ width:min(100%,250px)!important;height:100%!important;max-height:255px!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ filter:drop-shadow(0 5px 9px rgba(0,0,0,.42))!important;
+ animation:llAssistantFloat 4.6s ease-in-out infinite!important;
+}
+.ll-info-assistant-cta{
+ position:relative!important;display:flex!important;align-items:center!important;
+ justify-content:center!important;gap:9px!important;width:auto!important;min-width:0!important;
+ margin:1px auto 0!important;padding:5px 12px!important;
+ border:0!important;border-radius:12px!important;background:rgba(12,31,53,.36)!important;
+ box-shadow:none!important;color:#f5f8ff!important;font-size:clamp(.78rem,1.4vw,.92rem)!important;
+ font-weight:700!important;line-height:1.15!important;text-shadow:none!important;
+}
+.ll-info-assistant-cta:before,.ll-info-assistant-cta:after{content:none!important;display:none!important}
+.ll-info-assistant-cta:hover,.ll-info-assistant-cta:active{
+ transform:none!important;border:0!important;box-shadow:none!important;background:rgba(31,65,98,.48)!important;
+}
+.ll-info-chat-icon{
+ position:relative!important;display:inline-flex!important;flex:0 0 34px!important;
+ align-items:center!important;justify-content:center!important;width:34px!important;height:34px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:transparent!important;font-size:0!important;letter-spacing:0!important;text-shadow:none!important;
+}
+.ll-info-chat-icon:before{
+ content:""!important;position:absolute!important;left:5px!important;top:5px!important;
+ width:21px!important;height:17px!important;border:2px solid #e4efff!important;
+ border-radius:7px!important;background:rgba(180,215,255,.08)!important;
+}
+.ll-info-chat-icon:after{
+ content:"•••"!important;position:absolute!important;left:8px!important;top:5px!important;
+ width:17px!important;color:#e4efff!important;font-size:9px!important;font-weight:900!important;
+ letter-spacing:1px!important;line-height:17px!important;text-align:center!important;
+}
+@media(max-width:760px){
+ .ll-info-assistant{gap:5px!important;padding:5px 1px 2px!important}
+ .ll-info-assistant-bubble{padding:9px 10px!important;border-radius:14px!important;font-size:clamp(.59rem,1.7vw,.7rem)!important;line-height:1.3!important}
+ .ll-info-assistant-bubble .ll-assistant-tag{font-size:.46rem!important}
+ .ll-info-mascot-wrap{height:clamp(145px,43vw,190px)!important;min-height:0!important}
+ .ll-info-mascot{height:100%!important;max-height:190px!important}
+ .ll-info-assistant-cta{width:auto!important;gap:6px!important;margin-top:0!important;padding:4px 8px!important;font-size:clamp(.65rem,1.9vw,.76rem)!important}
+ .ll-info-chat-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
+ .ll-info-assistant .ll-assistant-chat{position:fixed!important;right:10px!important;bottom:75px!important}
+}
+@media(max-width:390px){
+ .ll-info-mascot-wrap{height:155px!important}
+ .ll-info-mascot{height:155px!important}
+ .ll-info-assistant-bubble{font-size:.59rem!important;padding:8px 9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .ll-info-mascot{animation:none!important}
+}
+
+
+/* BangYAR.ai fixed mascot layout — message bubble adapts independently */
+.ll-info-feature-layout{align-items:stretch!important}
+.ll-info-assistant{
+ position:relative!important;display:block!important;align-self:stretch!important;
+ height:100%!important;min-height:100%!important;box-sizing:border-box!important;
+ padding:0 3px!important;overflow:visible!important;
+}
+.ll-info-assistant-bubble{
+ position:absolute!important;top:8px!important;left:3px!important;right:3px!important;
+ width:auto!important;max-height:40%!important;overflow-y:auto!important;
+ box-sizing:border-box!important;z-index:4!important;margin:0!important;
+}
+.ll-info-assistant-bubble:after{z-index:-1!important}
+.ll-info-mascot-wrap{
+ position:absolute!important;left:0!important;right:0!important;
+ bottom:54px!important;height:clamp(165px,23vw,220px)!important;
+ min-height:0!important;width:100%!important;margin:0!important;padding:0!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+}
+.ll-info-mascot{
+ width:min(100%,220px)!important;height:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+}
+.ll-info-assistant-cta{
+ position:absolute!important;left:50%!important;bottom:2px!important;
+ transform:translateX(-50%)!important;margin:0!important;white-space:nowrap!important;
+ z-index:5!important;
+}
+.ll-info-assistant-cta:hover,.ll-info-assistant-cta:active{transform:translateX(-50%)!important}
+@media(max-width:760px){
+ .ll-info-assistant{padding:0 1px!important}
+ .ll-info-assistant-bubble{top:5px!important;left:1px!important;right:1px!important;max-height:39%!important}
+ .ll-info-mascot-wrap{bottom:46px!important;height:clamp(145px,42vw,180px)!important}
+ .ll-info-mascot{width:100%!important}
+ .ll-info-assistant-cta{bottom:1px!important;max-width:100%!important;padding:4px 7px!important}
+}
+@media(max-width:390px){
+ .ll-info-mascot-wrap{bottom:44px!important;height:150px!important}
+ .ll-info-assistant-cta{font-size:.62rem!important}
+}
+
+/* BangYAR.ai layout v3 — fixed mascot, bubble bottom-anchored to adapt naturally */
+.ll-info-feature-layout{
+ grid-template-columns:minmax(0,1.8fr) minmax(205px,.92fr)!important;
+ align-items:stretch!important;
+}
+.ll-info-assistant{
+ --ll-mascot-height:clamp(250px,29vw,300px);
+ --ll-mascot-bottom:58px;
+ position:relative!important;display:block!important;align-self:stretch!important;
+ height:100%!important;min-height:0!important;box-sizing:border-box!important;
+ padding:0 3px!important;overflow:visible!important;
+}
+.ll-info-assistant-bubble{
+ position:absolute!important;top:auto!important;bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 9px)!important;
+ left:3px!important;right:3px!important;width:auto!important;max-width:none!important;
+ height:auto!important;min-height:0!important;max-height:43%!important;
+ margin:0!important;overflow-y:auto!important;box-sizing:border-box!important;
+ z-index:4!important;
+}
+.ll-info-assistant-bubble:after{z-index:-1!important}
+.ll-info-mascot-wrap{
+ position:absolute!important;left:0!important;right:0!important;
+ bottom:var(--ll-mascot-bottom)!important;height:var(--ll-mascot-height)!important;
+ min-height:0!important;width:100%!important;margin:0!important;padding:0!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ overflow:visible!important;
+}
+.ll-info-mascot{
+ position:relative!important;z-index:1!important;
+ display:block!important;width:100%!important;max-width:260px!important;
+ height:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ animation:none!important;transform:none!important;
+}
+.ll-info-assistant-cta{
+ position:absolute!important;left:50%!important;bottom:2px!important;
+ transform:translateX(-50%)!important;margin:0!important;
+ width:min(96%,255px)!important;max-width:100%!important;
+ white-space:nowrap!important;z-index:5!important;
+}
+.ll-info-assistant-cta:hover,.ll-info-assistant-cta:active{transform:translateX(-50%)!important}
+@media(max-width:760px){
+ .ll-info-feature-layout{
+  grid-template-columns:minmax(0,1.8fr) minmax(185px,.92fr)!important;
+  gap:9px!important;
+ }
+ .ll-info-assistant{
+  --ll-mascot-height:clamp(220px,35vw,250px);
+  --ll-mascot-bottom:54px;
+  padding:0 1px!important;
+ }
+ .ll-info-assistant-bubble{
+  left:1px!important;right:1px!important;max-height:43%!important;
+  bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 8px)!important;
+ }
+ .ll-info-mascot{max-width:230px!important}
+ .ll-info-assistant-cta{bottom:1px!important;width:96%!important;padding:7px 8px!important}
+}
+@media(max-width:430px){
+ .ll-info-feature-layout{
+  grid-template-columns:minmax(0,1.5fr) minmax(150px,.82fr)!important;
+  gap:7px!important;
+ }
+ .ll-info-assistant{
+  --ll-mascot-height:clamp(205px,58vw,235px);
+  --ll-mascot-bottom:48px;
+ }
+ .ll-info-assistant-bubble{
+  max-height:42%!important;
+  bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 7px)!important;
+  padding:9px 9px!important;font-size:.64rem!important;
+ }
+ .ll-info-mascot{max-width:190px!important}
+ .ll-info-assistant-cta{font-size:.64rem!important;padding:5px 5px!important;gap:5px!important}
+ .ll-info-chat-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
+}
+
+/* BangYAR.ai layout v4 — larger fixed mascot, natural speech balloon and typewriter text */
+.ll-info-feature-layout{
+ grid-template-columns:minmax(0,1.5fr) minmax(205px,.9fr)!important;
+ align-items:stretch!important;
+}
+.ll-info-assistant{
+ --ll-mascot-height:clamp(285px,34vw,335px);
+ --ll-mascot-bottom:58px;
+ position:relative!important;display:block!important;align-self:stretch!important;
+ height:100%!important;min-height:0!important;box-sizing:border-box!important;
+ padding:0 3px!important;overflow:visible!important;
+}
+.ll-info-assistant-bubble{
+ position:absolute!important;top:auto!important;
+ bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 8px)!important;
+ left:2px!important;right:2px!important;width:auto!important;max-width:none!important;
+ height:auto!important;min-height:0!important;max-height:44%!important;
+ margin:0!important;padding:12px 13px 11px!important;
+ border:1.5px solid #f5c34e!important;
+ border-radius:21px 21px 21px 8px!important;
+ background:linear-gradient(145deg,rgba(19,42,70,.97),rgba(5,18,36,.97))!important;
+ box-shadow:0 5px 18px #0008,0 0 10px #f5c34e44,inset 0 1px #ffffff18!important;
+ color:#f7faff!important;font-size:clamp(.76rem,1.45vw,.9rem)!important;
+ line-height:1.4!important;overflow:visible!important;box-sizing:border-box!important;
+ z-index:4!important;isolation:isolate!important;
+}
+.ll-info-assistant-bubble:after{
+ content:""!important;position:absolute!important;left:27px!important;bottom:-9px!important;
+ width:16px!important;height:16px!important;
+ background:#091a31!important;border-right:1.5px solid #f5c34e!important;
+ border-bottom:1.5px solid #f5c34e!important;transform:rotate(45deg)!important;
+ z-index:-1!important;
+}
+.ll-info-assistant-bubble .ll-assistant-tag{
+ font-size:.62rem!important;letter-spacing:.13em!important;color:#ffdc75!important;
+ margin-bottom:6px!important;
+}
+.ll-info-assistant-bubble .ll-assistant-message{font-size:inherit!important;line-height:1.4!important}
+.ll-info-mascot-wrap{
+ position:absolute!important;left:0!important;right:0!important;
+ bottom:var(--ll-mascot-bottom)!important;height:var(--ll-mascot-height)!important;
+ min-height:0!important;width:100%!important;margin:0!important;padding:0!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ overflow:visible!important;background:none!important;
+}
+.ll-info-mascot{
+ position:relative!important;z-index:1!important;display:block!important;
+ width:132%!important;max-width:285px!important;height:100%!important;max-height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;
+ animation:none!important;transform:none!important;
+ filter:drop-shadow(0 7px 12px #0009) drop-shadow(0 0 9px #19aaff44)!important;
+}
+.ll-info-assistant-cta{
+ position:absolute!important;left:50%!important;bottom:2px!important;
+ transform:translateX(-50%)!important;margin:0!important;
+ width:min(96%,255px)!important;max-width:100%!important;white-space:nowrap!important;z-index:5!important;
+}
+.ll-info-assistant-cta:hover,.ll-info-assistant-cta:active{transform:translateX(-50%)!important}
+@media(max-width:760px){
+ .ll-info-feature-layout{
+  grid-template-columns:minmax(0,1.48fr) minmax(190px,.9fr)!important;
+  gap:9px!important;
+ }
+ .ll-info-assistant{
+  --ll-mascot-height:clamp(270px,42vw,305px);
+  --ll-mascot-bottom:54px;padding:0 1px!important;
+ }
+ .ll-info-assistant-bubble{
+  left:1px!important;right:1px!important;max-height:44%!important;
+  bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 8px)!important;
+  padding:10px 11px!important;font-size:clamp(.7rem,1.65vw,.82rem)!important;
+ }
+ .ll-info-mascot{width:138%!important;max-width:265px!important}
+ .ll-info-assistant-cta{bottom:1px!important;width:96%!important;padding:7px 8px!important}
+}
+@media(max-width:430px){
+ .ll-info-feature-layout{
+  grid-template-columns:minmax(0,1.38fr) minmax(165px,.88fr)!important;gap:7px!important;
+ }
+ .ll-info-assistant{
+  --ll-mascot-height:clamp(245px,67vw,275px);--ll-mascot-bottom:49px;
+ }
+ .ll-info-assistant-bubble{
+  max-height:43%!important;bottom:calc(var(--ll-mascot-bottom) + var(--ll-mascot-height) + 7px)!important;
+  padding:9px 9px!important;font-size:.68rem!important;line-height:1.36!important;
+ }
+ .ll-info-mascot{width:145%!important;max-width:235px!important}
+ .ll-info-assistant-cta{font-size:.65rem!important;padding:5px 5px!important;gap:5px!important}
+ .ll-info-chat-icon{flex-basis:29px!important;width:29px!important;height:29px!important}
+}
+@media(max-width:365px){
+ .ll-info-feature-layout{grid-template-columns:minmax(0,1.28fr) minmax(150px,.85fr)!important}
+ .ll-info-assistant{--ll-mascot-height:235px}
+ .ll-info-mascot{width:150%!important;max-width:220px!important}
+ .ll-info-assistant-bubble{font-size:.63rem!important;padding:8px!important}
+}
+/* Typewriter: JavaScript progressively reveals the currently active greeting. */
+.ll-info-assistant-bubble .ll-assistant-message{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){
+ .ll-info-assistant-bubble .ll-assistant-message{animation:none!important}
+}
+</style>
+<style id="ll-bangyar-ai-cta-hidden-production">
+/* Production: sembunyikan hanya CTA bawah; maskot dan bubble sambutan tetap terlihat. */
+#llBangYarAssistant #llAssistantOpen{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
+</head>
 <body>
 
 <div id="ll-maintenance-gate" hidden role="dialog" aria-modal="true" aria-labelledby="ll-maintenance-title"><div class="ll-maintenance-card"><img class="ll-maintenance-logo" src="lalaku-logo.png" alt="Lalaku League"><div class="ll-maintenance-kicker">OFFICIAL eFOOTBALL COMPETITION PORTAL</div><h1 id="ll-maintenance-title">LALAKU LEAGUE</h1><div class="ll-maintenance-kicker">SEASON 3 · MAINTENANCE MODE</div><p>Website sedang dalam pemeliharaan dan pembaruan. Silakan kembali beberapa saat lagi.</p><div class="ll-maintenance-divider"></div><button id="ll-maintenance-admin-login" type="button">Masuk dengan Akun Google</button><p id="ll-maintenance-login-status" role="status" aria-live="polite" style="min-height:18px;margin:10px 0 0;color:#e7c66f;font-size:.8rem"></p><small class="ll-maintenance-foot">AKSES TERBATAS · KHUSUS ADMINISTRATOR</small></div></div>
@@ -2654,17 +3165,12 @@ function renderPlayers(){const visiblePlayers=playerListExpanded?players:players
 function setActiveCard(page){document.querySelectorAll('.menu-card').forEach(card=>{const active=card.dataset.page===page||page==='schedule'&&card.dataset.page==='matches';card.classList.toggle('active',active);if(active)card.setAttribute('aria-current','page');else card.removeAttribute('aria-current');});}
 function removeInnerPortal(){document.querySelectorAll('[data-ll-inner-portal="1"],.ll-inner-portal-hero').forEach(portal=>portal.remove());}function showDashboard(){removeInnerPortal();document.body.classList.remove('ll-inner-page');const adminArea=$('admin-area');if(adminArea)adminArea.classList.add('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);currentPage='home';currentProfile=null;setActiveCard('home');syncPrimaryNavActive('home');home.classList.remove('hidden');detail.classList.add('hidden');renderDashboard();}
 function renderInfoPage(){
- const total=players.length*(players.length-1);
- const played=playedRecords().length;
- const seasonLabel='SEASON '+activeSeason;
- const seasonDetails=activeSeason===3
-  ? ['15 pemain resmi terdaftar dalam kompetisi','Format dua putaran · 210 pertandingan','15 pekan per putaran · 7 laga setiap pekan · 1 pemain istirahat','Skor dan status pertandingan diperbarui dari Database Production']
-  : activeSeason===2
-  ? ['12 pemain terdaftar dalam kompetisi','Format dua putaran · 132 pertandingan','Arsip hasil pertandingan dibaca dari Database Production']
-  : ['Arsip Season 1 belum tersedia','Informasi historis menunggu proses pemulihan data'];
- const percent=total?Math.max(0,Math.min(100,played/total*100)):0;
- const rulesMarkup=activeSeason===3?'<section class="ll-info-panel ll-info-rules" aria-label="Peraturan Pertandingan Season 3"><header class="ll-info-rules-head"><h3>Peraturan Pertandingan</h3></header><div class="ll-info-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>14 DESEMBER 2026 – 28 DESEMBER 2026</span></div><div class="ll-info-rule-list"><div class="ll-info-rule"><span class="ll-info-rule-no">1</span><p>Waktu pertandingan <strong>7 MENIT</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">2</span><p>Kondisi kandang/tandang <strong>BAIK SEKALI</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">3</span><p>Tidak diperbolehkan <strong>MAIN SANGKAR</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">4</span><p>Tidak bisa diwakilkan oleh orang lain</p></div><div class="ll-info-rule"><span class="ll-info-rule-no">5</span><p>Wajib menyelesaikan <strong>SELURUH</strong> pertandingan pada waktu yang sudah ditentukan</p></div><div class="ll-info-rule"><span class="ll-info-rule-no">6</span><p>Hasil pertandingan harap dikirimkan ke dalam <strong>WAG</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">7</span><p>Seluruh pertandingan pada putaran pertama dapat diselesaikan secara fleksibel. Namun, peserta sangat dianjurkan untuk mengikuti urutan laga sesuai jadwal.</p></div><div class="ll-info-rule ll-info-rule-warning" style="border:1px solid #ff4b55;background:linear-gradient(110deg,#3b1018,#24101a);box-shadow:0 0 12px #ff263a55;animation:llRuleWarning 1.15s ease-in-out infinite"><span class="ll-info-rule-no" style="background:#e32636;color:#fff">8</span><p style="color:#fff0f0">Seluruh peserta dianggap telah menyetujui semua peraturan yang telah ditetapkan. Peserta yang melanggar peraturan akan dikenakan sanksi <strong style="color:#ff5964">WO (Walkover)</strong> dan tidak memperoleh poin.</p></div><div class="ll-info-rule"><span class="ll-info-rule-no">9</span><p>JIKA KONEKSI TIDAK STABIL YANG MENGAKIBATKAN TERGANGGU JALANNYA PERTANDINGAN MAKA KEDUA PEMAIN MENCARI <strong>WIN WIN SOLUTION</strong>.</p></div></div><footer class="ll-info-rules-foot">SELAMAT BERTANDING</footer></section>':'';
- return '<div class="ll-info-page"><section class="ll-info-hero"><span class="ll-eyebrow">PORTAL RESMI · UPDATE KOMPETISI</span><h2>UPDATE KOMPETISI</h2><p>Informasi terbaru dan perkembangan resmi Lalaku League '+seasonLabel+'.</p></section><section class="ll-info-summary"><div><small>SEASON AKTIF</small><strong>'+seasonLabel+'</strong></div><div><small>PEMAIN TERDAFTAR</small><strong>'+players.length+'</strong></div><div><small>PERTANDINGAN SELESAI</small><strong>'+played+' / '+total+'</strong></div></section><section class="ll-info-panel ll-info-season-update"><div class="ll-section-heading"><div><span class="ll-eyebrow">INFORMASI '+seasonLabel+'</span><h3>Perkembangan Kompetisi</h3></div><span class="ll-status-pill">'+seasonLabel+'</span></div><ul class="ll-info-checks">'+seasonDetails.map(item=>'<li><i>✓</i>'+item+'</li>').join('')+'</ul><div class="ll-info-progress"><span>PROGRES PERTANDINGAN</span><strong>'+played+' / '+total+'</strong><div><i style="width:'+percent+'%"></i></div></div></section><section class="ll-info-panel"><div class="ll-section-heading"><div><span class="ll-eyebrow">FORMAT KOMPETISI</span><h3>Sistem Pertandingan</h3></div></div><p>Setiap pemain bertemu seluruh lawan sebanyak dua kali. Putaran pertama dan kedua saling membalik status kandang dan tandang. Untuk jumlah pemain ganjil, setiap pekan ada satu pemain yang mendapat giliran istirahat.</p><div class="ll-info-format-grid"><div><b>'+firstRound.length+'</b><small>PEKAN PER PUTARAN</small></div><div><b>'+Math.floor(players.length/2)+'</b><small>LAGA PER PEKAN</small></div><div><b>'+total+'</b><small>TOTAL PERTANDINGAN</small></div></div></section>'+rulesMarkup+'</div>';
+ const records=Object.values(season3Scores||{}).filter(x=>x&&x.status==='played'&&Number.isFinite(Number(x.homeScore))&&Number.isFinite(Number(x.awayScore)));
+ const total=210,done=Math.min(records.length,total),pct=Math.round(done/total*100);
+ const developmentMarkup=activeSeason===3?'<section class="ll-info-panel ll-info-development" aria-label="Informasi Season 3 Perkembangan Kompetisi"><div class="ll-info-development-head"><div><span class="ll-eyebrow">INFORMASI SEASON 3</span><h3>Perkembangan Kompetisi</h3></div><span class="ll-info-season-chip">SEASON 3</span></div><ul class="ll-info-checks"><li><i>✓</i> 15 pemain resmi terdaftar dalam kompetisi</li><li><i>✓</i> Format dua putaran · 210 pertandingan</li><li><i>✓</i> 15 pekan per putaran · 7 laga setiap pekan · 1 pemain istirahat</li><li><i>✓</i> Skor dan status pertandingan diperbarui dari Database Production</li></ul><div class="ll-info-progress"><span>PROGRES PERTANDINGAN</span><strong>'+done+' / '+total+' · '+pct+'%</strong><div><i style="width:'+pct+'%"></i></div></div></section>':'';
+ const announcementMarkup=activeSeason===3?'<section class="ll-info-panel ll-info-announcement ll-info-penalty-alert" aria-label="Peringatan penting peraturan Season 3"><div class="ll-info-alert-mark" aria-hidden="true">!</div><div class="ll-info-alert-copy"><span class="ll-eyebrow">PERINGATAN PENTING · SEASON 3</span><p>Seluruh peserta dianggap telah menyetujui semua peraturan yang telah ditetapkan. Peserta yang melanggar peraturan akan dikenakan sanksi <strong>WO (Walkover)</strong> dan tidak memperoleh poin.</p></div></section>':'';
+ const rulesMarkup=activeSeason===3?'<section class="ll-info-panel ll-info-rules ll-info-glass" aria-label="Peraturan Pertandingan Season 3"><header class="ll-info-rules-head"><h3>Peraturan Pertandingan</h3></header><div class="ll-info-round-label">- PUTARAN PERTAMA -</div><div class="ll-info-date-plain"><span>14 DESEMBER 2026 – 28 DESEMBER 2026</span></div><div class="ll-info-rule-list"><div class="ll-info-rule"><span class="ll-info-rule-no">1</span><p>Waktu pertandingan <strong>7 MENIT</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">2</span><p>Kondisi kandang/tandang <strong>BAIK SEKALI</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">3</span><p>Tidak diperbolehkan <strong>MAIN SANGKAR</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">4</span><p>Tidak bisa diwakilkan oleh orang lain</p></div><div class="ll-info-rule"><span class="ll-info-rule-no">5</span><p>Wajib menyelesaikan <strong>SELURUH</strong> pertandingan pada waktu yang sudah ditentukan</p></div><div class="ll-info-rule"><span class="ll-info-rule-no">6</span><p>Hasil pertandingan harap dikirimkan ke dalam <strong>WAG</strong></p></div><div class="ll-info-rule"><span class="ll-info-rule-no">7</span><p>JIKA KONEKSI TIDAK STABIL YANG MENGAKIBATKAN TERGANGGU JALANNYA PERTANDINGAN MAKA KEDUA PEMAIN MENCARI <strong>WIN WIN SOLUTION</strong>.</p></div></div><footer class="ll-info-rules-foot">SELAMAT BERTANDING</footer></section>':'';
+ return '<div class="ll-info-page">'+announcementMarkup+developmentMarkup+(activeSeason===3?'<div class="ll-info-feature-layout">'+rulesMarkup+'<aside class="ll-league-assistant ll-info-assistant" id="llBangYarAssistant" aria-label="BangYAR.ai"><div class="ll-assistant-bubble ll-info-assistant-bubble" id="llAssistantGreeting"><span class="ll-assistant-tag">BANGYAR.AI · ASISTEN LIGA</span><span class="ll-assistant-message ll-assistant-message-one">Halo Sobat Lalaku! 👋 Selamat datang di menu Informasi. Di sini kamu bisa melihat peraturan, perkembangan kompetisi, dan informasi resmi Season 3.</span><span class="ll-assistant-message ll-assistant-message-two">Butuh bantuan? Tanya BangYAR.ai tentang jadwal, klasemen, atau peraturan liga.</span><span class="ll-assistant-message ll-assistant-message-three">Jangan lupa laporkan hasil pertandingan ke WAG. Selamat bertanding!</span><span class="ll-assistant-dots">● ● ●</span></div><div class="ll-info-mascot-wrap"><img class="ll-info-mascot" src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-production/main/assets/bangyar-ai-mascot.webp" alt="Maskot BangYAR.ai" loading="lazy"></div><button type="button" class="ll-info-assistant-cta" id="llAssistantOpen"><span class="ll-info-chat-icon">•••</span><b>Tanya<br>BangYAR.ai</b></button><section class="ll-assistant-chat" id="llAssistantChat" aria-label="Percakapan BangYAR.ai" hidden><header><div><b>BangYAR.ai</b><small>Asisten Lalaku League · Online</small></div><button type="button" id="llAssistantClose" aria-label="Tutup chat">×</button></header><div class="ll-assistant-chat-body" id="llAssistantChatBody"><div class="ll-chat-line bot">Halo! 👋 Saya BangYAR.ai. Ada yang ingin kamu ketahui tentang Lalaku League?</div></div><form id="llAssistantChatForm"><input id="llAssistantChatInput" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" aria-label="Tulis pertanyaan"><button type="submit" aria-label="Kirim pesan">➤</button></form><small class="ll-assistant-note">Versi awal · Jawaban otomatis dasar</small></section></aside></div>':'')+'</div>';
 }
 function openPage(page){if(page==='matches')page='schedule';document.body.classList.toggle('ll-inner-page',page!=='home');const adminArea=$('admin-area');if(adminArea)adminArea.classList.add('hidden');if(llNav.parentElement!==home.parentElement||llNav.nextElementSibling!==home)home.insertAdjacentElement('beforebegin',llNav);if(page==='home'){showDashboard();return;}currentPage=page;currentProfile=null;setActiveCard(page);syncPrimaryNavActive(page);home.classList.add('hidden');detail.classList.remove('hidden');detail.classList.toggle('standings-page',page==='standings');const titles={dashboard:'Dashboard',schedule:'Jadwal Pertandingan',standings:'Klasemen',players:'Daftar Pemain',results:'Hasil Pertandingan',info:'Informasi Liga'};let body='';if(page==='dashboard')body='<section id="dashboard-live" class="dashboard-live page-panel" style="margin-top:18px"><h2>Ringkasan Liga</h2><p class="muted">Memuat data pertandingan dari Database Production...</p></section>';else if(page==='standings')body=renderStandings();else if(page==='players')body=renderPlayers();else if(page==='schedule')body=renderSchedule();else if(page==='results')body=renderResults();else if(page==='info')body=renderInfoPage();else body='<div class="empty-state">Halaman tidak ditemukan.</div>';;const portalMarkup='<section class="ll-hero ll-reference-hero ll-inner-portal-hero" aria-label="Portal animasi Lalaku League"><div class="ll-champion-square" aria-label="Galeri juara berganti otomatis"><img class="ll-champion-slide ll-champion-one" src="juara-musim1.webp" alt="Juara Season 1"><img class="ll-champion-slide ll-champion-two" src="juara-musim2.webp" alt="Juara Season 2"><img class="ll-champion-slide ll-champion-three" src="foto-utama-portal.webp" alt="Portal Utama Lalaku League"></div></section>';
 removeInnerPortal();detail.innerHTML=`${body}`;
@@ -5950,4 +6456,98 @@ document.addEventListener('focusin',e=>{
 
 </style>
 
+<script id="ll-bangyar-chat-runtime">
+(function(){
+ if(window.__llBangYarAssistantBoundV2)return;window.__llBangYarAssistantBoundV2=true;
+ document.addEventListener('click',function(e){
+  const open=e.target.closest('#llAssistantOpen,#llAssistantGreeting');
+  if(open){const panel=document.getElementById('llAssistantChat');if(panel){panel.hidden=false;const input=document.getElementById('llAssistantChatInput');if(input)setTimeout(()=>input.focus(),80)}}
+  if(e.target.closest('#llAssistantClose')){const panel=document.getElementById('llAssistantChat');if(panel)panel.hidden=true}
+ });
+ const norm=s=>String(s||'').toLocaleLowerCase('id-ID').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ const dateText=v=>v?new Date(v).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'waktu tidak tercatat';
+ function leagueContext(){
+  const fixtures=allFixtures();
+  const played=playedRecords().sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0));
+  const standings=computeStandings();
+  return {fixtures,played,standings,total:fixtures.length,season:activeSeason};
+ }
+ function answerLeagueQuestion(message){
+  const q=norm(message),ctx=leagueContext(),playedCount=ctx.played.length;
+  const recent=ctx.played.slice(0,5);
+  if(/(berapa|jumlah|total).*(pertandingan|laga).*(selesai|dimainkan|tercatat)|(pertandingan|laga).*(selesai|sudah dimainkan|sudah selesai)/.test(q)){
+   return 'Season '+ctx.season+' sudah menyelesaikan '+playedCount+' dari '+ctx.total+' pertandingan ('+(ctx.total?((playedCount/ctx.total)*100).toFixed(1).replace('.',','):'0')+'%). Data dihitung dari skor resmi yang tersimpan di database.';
+  }
+  if(/(hasil|skor|pertandingan).*(terbaru|terakhir)|(terbaru|terakhir).*(hasil|skor|pertandingan)|siapa saja.*(menyelesaikan|selesai)/.test(q)){
+   if(!recent.length)return 'Belum ada hasil pertandingan yang tercatat untuk Season '+ctx.season+'.';
+   return 'Berikut hasil pertandingan terbaru Season '+ctx.season+':\n'+recent.map((s,i)=>(i+1)+'. '+s.home+' '+s.homeScore+'–'+s.awayScore+' '+s.away+' · '+(s.round===1?'Putaran 1':'Putaran 2')+' Match '+s.matchday+' · '+dateText(s.updatedAt)).join('\n');
+  }
+  if(/(klasemen|peringkat|posisi|siapa.*(memimpin|memimpin|teratas|juara sementara)|pemimpin liga)/.test(q)){
+   return 'Klasemen sementara Season '+ctx.season+':\n'+ctx.standings.slice(0,5).map((r,i)=>(i+1)+'. '+r.p+' — '+r.pts+' poin, '+r.main+' main, SG '+(r.gm-r.gk>0?'+':'')+(r.gm-r.gk)).join('\n')+'\nUntuk tabel lengkap, buka menu KLASEMEN.';
+  }
+  if(/(jadwal|laga berikut|pertandingan berikut|belum dimainkan|belum bertanding)/.test(q)){
+   const done=new Set(ctx.played.map(s=>s.id));
+   const upcoming=ctx.fixtures.filter(f=>!done.has(f.id)).slice(0,5);
+   if(!upcoming.length)return 'Semua pertandingan pada jadwal Season '+ctx.season+' sudah memiliki hasil tersimpan.';
+   return 'Beberapa pertandingan yang belum memiliki hasil tersimpan:\n'+upcoming.map((f,i)=>(i+1)+'. '+f.home+' vs '+f.away+' · '+(f.round===1?'Putaran 1':'Putaran 2')+' Match '+f.matchday).join('\n')+'\nJadwal lengkap tersedia di menu PERTANDINGAN.';
+  }
+  const player=players.find(p=>q.includes(norm(p))||norm(p).includes(q));
+  if(player){
+   const row=ctx.standings.find(r=>r.p===player);
+   const matches=ctx.played.filter(s=>s.home===player||s.away===player).slice(0,5);
+   if(!row)return 'Data statistik '+player+' belum tersedia.';
+   let out='Statistik '+player+' di Season '+ctx.season+': '+row.main+' dimainkan, '+row.w+' menang, '+row.d+' seri, '+row.l+' kalah, '+row.gm+' gol memasukkan, '+row.gk+' gol kemasukan, dan '+row.pts+' poin.';
+   if(matches.length)out+='\nLima hasil terbarunya:\n'+matches.map(s=>s.home+' '+s.homeScore+'–'+s.awayScore+' '+s.away).join('\n');
+   return out;
+  }
+  if(/(aturan|peraturan|walkover|wo|ketentuan)/.test(q))return 'Peraturan resmi kompetisi Season '+ctx.season+' tersedia di menu INFORMASI. Silakan buka bagian PERATURAN PERTANDINGAN untuk membaca ketentuan lengkap.';
+  if(/(halo|hai|assalamualaikum|selamat pagi|selamat siang|selamat malam)/.test(q))return 'Halo, Sobat Lalaku! Saya BangYAR.ai. Saya bisa membantu mencari hasil terbaru, skor, progres pertandingan, klasemen, jadwal, dan statistik pemain Season '+ctx.season+'.';
+  return 'Saya bisa membantu informasi resmi Lalaku League. Coba tanyakan, misalnya: “Berapa pertandingan yang sudah selesai?”, “Apa hasil pertandingan terbaru?”, “Siapa pemimpin klasemen?”, atau “Bagaimana statistik BangYAR?”. Untuk pertanyaan di luar data liga, kemampuan AI percakapan lanjutan akan kita hubungkan melalui backend aman pada tahap berikutnya.';
+ }
+ document.addEventListener('submit',function(e){
+  if(e.target.id!=='llAssistantChatForm')return;e.preventDefault();
+  const input=document.getElementById('llAssistantChatInput'),body=document.getElementById('llAssistantChatBody');if(!input||!body)return;
+  const message=input.value.trim();if(!message)return;
+  const user=document.createElement('div');user.className='ll-chat-line user';user.textContent=message;body.appendChild(user);input.value='';
+  const reply=document.createElement('div');reply.className='ll-chat-line bot';reply.setAttribute('aria-live','polite');
+  try{reply.textContent=answerLeagueQuestion(message);}catch(err){console.error('BangYAR.ai gagal membaca data liga:',err);reply.textContent='Maaf, data liga belum dapat dibaca saat ini. Silakan coba kembali beberapa saat lagi.';}
+  body.appendChild(reply);body.scrollTop=body.scrollHeight;
+ });
+})();
+</script>
+<script id="ll-bangyar-typewriter-v2">
+(function(){
+ if(window.__llBangYarTypewriterV2)return;
+ window.__llBangYarTypewriterV2=true;
+ const selectors=['.ll-info-assistant-bubble'];
+ function setup(){
+  const bubble=document.querySelector(selectors[0]);
+  if(!bubble||bubble.dataset.typewriterV2==='1')return;
+  const messages=[...bubble.querySelectorAll('.ll-assistant-message')];
+  if(!messages.length)return;
+  bubble.dataset.typewriterV2='1';
+  const full=messages.map(el=>el.textContent.trim());
+  let index=0, timer=null, cycleTimer=null;
+  function typeMessage(){
+   if(timer)clearInterval(timer);
+   messages.forEach((el,i)=>{el.style.display=i===index?'block':'none';el.style.opacity='1';el.textContent='';});
+   const target=messages[index], value=full[index];
+   let pos=0;
+   timer=setInterval(()=>{
+    if(!target.isConnected){clearInterval(timer);return;}
+    target.textContent=value.slice(0,++pos);
+    if(pos>=value.length){
+     clearInterval(timer);
+     cycleTimer=setTimeout(()=>{index=(index+1)%messages.length;typeMessage();},3600);
+    }
+   },34);
+  }
+  typeMessage();
+ }
+ function scan(){setup();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan,{once:true});else scan();
+ const observer=new MutationObserver(scan);
+ observer.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
