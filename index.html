@@ -2702,6 +2702,68 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
 }
 @media(prefers-reduced-motion:reduce){.ll-info-page .ll-info-alert-mark{animation:none!important}}
 </style>
+
+<style id="ll-info-mascot-testing-final-match">
+/* Samakan tampilan maskot dan bubble dengan referensi glass pada Testing.
+   Diletakkan paling akhir agar tidak tertimpa CSS lama. */
+.ll-info-page .ll-info-assistant-bubble{
+  border:1px solid rgba(190,220,247,.72)!important;
+  border-radius:21px!important;
+  background:linear-gradient(145deg,rgba(35,66,96,.60),rgba(8,25,45,.70))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(140%)!important;
+  backdrop-filter:blur(14px) saturate(140%)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18),0 0 12px rgba(125,190,235,.14)!important;
+  color:#f4f8ff!important;
+}
+.ll-info-page .ll-info-assistant-bubble:after{
+  content:""!important;left:50%!important;right:auto!important;
+  bottom:-9px!important;width:16px!important;height:16px!important;
+  transform:translateX(-50%) rotate(45deg)!important;
+  background:rgba(14,34,56,.88)!important;
+  border-right:1px solid rgba(190,220,247,.72)!important;
+  border-bottom:1px solid rgba(190,220,247,.72)!important;
+  border-left:0!important;border-top:0!important;
+  box-shadow:3px 3px 5px rgba(0,0,0,.08)!important;
+}
+.ll-info-page .ll-info-assistant-bubble .ll-assistant-tag{color:#d9eaff!important}
+.ll-info-page .ll-info-assistant-cta,
+.ll-info-page .ll-info-assistant-cta:hover,
+.ll-info-page .ll-info-assistant-cta:active{
+  border:0!important;background:transparent!important;
+  box-shadow:none!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;
+}
+.ll-info-page .ll-info-assistant-cta:before,
+.ll-info-page .ll-info-assistant-cta:after{content:none!important;display:none!important}
+.ll-info-page .ll-info-mascot{
+  width:132%!important;max-width:285px!important;
+  object-fit:contain!important;object-position:center bottom!important;
+}
+.ll-info-page .ll-info-chat-icon{
+  background:rgba(174,211,245,.08)!important;
+  border:1px solid rgba(213,235,255,.72)!important;
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.14),0 0 8px rgba(92,177,237,.12)!important;
+}
+@media(max-width:760px){
+  .ll-info-page .ll-info-mascot{width:138%!important;max-width:265px!important}
+}
+@media(max-width:430px){
+  .ll-info-page .ll-info-assistant-bubble{border-radius:17px!important}
+  .ll-info-page .ll-info-assistant-bubble:after{left:50%!important}
+  .ll-info-page .ll-info-mascot{width:145%!important;max-width:235px!important}
+  .ll-info-page .ll-info-assistant-cta{background:transparent!important;padding:4px 5px!important}
+}
+@media(max-width:365px){
+  .ll-info-page .ll-info-mascot{width:150%!important;max-width:220px!important}
+}
+/* Ikon tanda seru kembali berkedip seperti di Testing. */
+.ll-info-page .ll-info-alert-mark{
+  animation:llInfoAlertBlink .42s steps(2,start) infinite!important;
+  visibility:visible;
+}
+@media(prefers-reduced-motion:reduce){
+  .ll-info-page .ll-info-alert-mark{animation:none!important}
+}
+</style>
 </head>
 <body>
 
