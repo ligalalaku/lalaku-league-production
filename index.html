@@ -6015,6 +6015,58 @@ document.addEventListener('focusin',e=>{
     border-radius:8px!important;
   }
 }
+
+/* NAV BACKGROUND PROPORTION — taller artwork area and balanced menu buttons */
+#ll-primary-nav.ll-nav{
+  box-sizing:border-box!important;
+  width:calc(100% - 16px)!important;
+  min-height:66px!important;
+  height:66px!important;
+  padding:9px 12px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:5px!important;
+  background-size:cover!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+  overflow:hidden!important;
+}
+#ll-primary-nav .ll-nav-link,
+#ll-primary-nav .ll-admin-link{
+  box-sizing:border-box!important;
+  flex:1 1 0!important;
+  min-width:0!important;
+  min-height:44px!important;
+  height:44px!important;
+  padding:0 5px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+  font-size:clamp(8px,1.75vw,11px)!important;
+}
+#ll-primary-nav .ll-nav-link span{
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+@media(max-width:760px){
+  #ll-primary-nav.ll-nav{
+    min-height:64px!important;
+    height:64px!important;
+    padding:8px 8px!important;
+    gap:2px!important;
+    background-size:cover!important;
+    background-position:center center!important;
+  }
+  #ll-primary-nav .ll-nav-link,
+  #ll-primary-nav .ll-admin-link{
+    min-height:43px!important;
+    height:43px!important;
+    padding:0 3px!important;
+    font-size:clamp(7px,1.55vw,10px)!important;
+  }
+}
 </style>
 
 </body></html>
