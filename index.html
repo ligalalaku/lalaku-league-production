@@ -6726,25 +6726,38 @@ document.addEventListener('focusin',e=>{
 })();
 </script>
 
-<style id="ll-footer-bottom-layout-v1">
-/* Footer selalu berada di dasar viewport pada halaman pendek,
-   namun tetap mengikuti alur normal setelah konten pada halaman panjang. */
-html,body{min-height:100%!important}
-body{min-height:100vh!important;min-height:100svh!important}
-.wrap{
-  display:flex!important;
-  flex-direction:column!important;
-  min-height:100vh!important;
-  min-height:100svh!important;
-}
-#page-content{flex:1 0 auto!important}
-#admin-area:not(.hidden){flex:1 0 auto!important}
+
+<style id="ll-footer-fixed-viewport-v2">
+/* Footer terkunci di bawah layar pada semua menu dan panjang konten. */
+body{padding-bottom:94px!important}
 .wrap>footer{
-  flex:0 0 auto!important;
-  margin-top:auto!important;
-  padding-top:20px!important;
+  position:fixed!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  z-index:120!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:15px 12px calc(15px + env(safe-area-inset-bottom,0px))!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  background:linear-gradient(180deg,rgba(5,17,34,.94),rgba(2,10,23,.99))!important;
+  border-top:1px solid rgba(184,153,91,.42)!important;
+  box-shadow:0 -8px 24px rgba(0,0,0,.22)!important;
+  backdrop-filter:blur(12px)!important;
+  -webkit-backdrop-filter:blur(12px)!important;
+}
+@media(max-width:760px){
+  body{padding-bottom:106px!important}
+  .wrap>footer{
+    padding:12px 9px calc(12px + env(safe-area-inset-bottom,0px))!important;
+    font-size:.72rem!important;
+    line-height:1.5!important;
+  }
 }
 </style>
+
 
 </body></html>
 
