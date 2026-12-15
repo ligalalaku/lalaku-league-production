@@ -6725,6 +6725,27 @@ document.addEventListener('focusin',e=>{
  observer.observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="ll-footer-bottom-layout-v1">
+/* Footer selalu berada di dasar viewport pada halaman pendek,
+   namun tetap mengikuti alur normal setelah konten pada halaman panjang. */
+html,body{min-height:100%!important}
+body{min-height:100vh!important;min-height:100svh!important}
+.wrap{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:100vh!important;
+  min-height:100svh!important;
+}
+#page-content{flex:1 0 auto!important}
+#admin-area:not(.hidden){flex:1 0 auto!important}
+.wrap>footer{
+  flex:0 0 auto!important;
+  margin-top:auto!important;
+  padding-top:20px!important;
+}
+</style>
+
 </body></html>
 
 <style id="ll-home-bangyar-assistant">
