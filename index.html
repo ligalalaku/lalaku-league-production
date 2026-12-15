@@ -2830,6 +2830,17 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
         <button class="ll-nav-link" data-page="info"><span>Informasi</span></button>
         <button class="ll-admin-link" id="ll-admin-jump" type="button" aria-label="Masuk ke panel administrator"><span class="ll-admin-emblem" aria-hidden="true"><svg viewBox="0 0 32 32" role="img" aria-hidden="true"><path d="M16 2.8 27 7v8.1c0 7.1-4.6 11.8-11 14.1C9.6 26.9 5 22.2 5 15.1V7l11-4.2Z"/><circle cx="16" cy="12" r="3.1"/><path d="M10.5 21c.8-3 2.7-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/></svg></span><span class="ll-admin-label">ADMIN</span><span class="ll-admin-login-text">LOGIN</span></button>
       </nav>
+      <aside class="ll-league-assistant ll-home-assistant" id="llBangYarAssistant" aria-label="BangYAR.ai · Update skor pertandingan">
+        <div class="ll-assistant-bubble ll-home-assistant-bubble" aria-live="polite">
+          <span class="ll-assistant-tag"><i class="ll-score-update-indicator" aria-hidden="true"></i>BANGYAR.AI · UPDATE SKOR</span>
+          <span class="ll-home-assistant-score" id="llAssistantScoreMessage">Memuat informasi skor terbaru...</span>
+          <span class="ll-home-assistant-hint">PEMBARUAN PERTANDINGAN</span>
+        </div>
+        <div class="ll-home-assistant-mascot" aria-hidden="true">
+          <img src="https://raw.githubusercontent.com/ligalalaku/lalaku-league-production/main/assets/bangyar-ai-mascot.webp" alt="" loading="lazy">
+        </div>
+      </aside>
+
       <section class="ll-hero ll-reference-hero" aria-label="Galeri Juara Lalaku League Season 1 sampai Season 3">
   <div class="ll-champion-square" aria-label="Foto juara berganti setiap tujuh detik">
     <img class="ll-champion-slide ll-champion-one" src="juara-musim1.webp" alt="Juara Musim 1">
@@ -3582,8 +3593,17 @@ document.addEventListener('change',e=>{
 });
 const notificationSeenKey='lalakuLeagueSeason2_notificationsSeenAt';
  function notificationRecords(){return Object.values(scores||{}).filter(s=>validScore(s)&&s.status==='played').sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,8);}
+ function renderHomeAssistantScore(records){
+   const target=$('llAssistantScoreMessage');
+   if(!target)return;
+   if(!records||!records.length){
+     target.textContent='Belum ada pembaruan skor pertandingan. Informasi akan muncul setelah skor resmi tersimpan.';
+     return;
+   }
+   target.textContent='Hasil pertandingan terbaru:\n'+records.slice(0,2).map(s=>s.home+' '+s.homeScore+'–'+s.awayScore+' '+s.away+'\nPutaran '+s.round+' · Match '+s.matchday).join('\n');
+ }
  function renderNotifications(){
-   const records=notificationRecords(),seenAt=Number(localStorage.getItem(notificationSeenKey)||0),unread=records.filter(s=>(s.updatedAt||0)>seenAt).length;
+   const records=notificationRecords();renderHomeAssistantScore(records);const seenAt=Number(localStorage.getItem(notificationSeenKey)||0),unread=records.filter(s=>(s.updatedAt||0)>seenAt).length;
    $('notificationList').innerHTML=records.length?records.map(s=>{const date=s.updatedAt?new Date(s.updatedAt).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'Waktu tidak tersedia';return '<article class="notification-item"><b>'+s.home+' '+s.homeScore+' – '+s.awayScore+' '+s.away+'</b><small>Putaran '+s.round+' · Match '+s.matchday+' · '+date+'</small></article>';}).join(''):'<div class="notification-empty">Belum ada pembaruan pertandingan. Notifikasi akan muncul setelah admin menyimpan skor resmi.</div>';
    $('bellDot').classList.toggle('hidden',unread===0);$('notificationButton').setAttribute('aria-label',unread?'Notifikasi, '+unread+' pembaruan belum dibaca':'Notifikasi');$('notificationButton').title=unread?unread+' pembaruan belum dibaca':'Notifikasi';
  }
@@ -6694,3 +6714,466 @@ document.addEventListener('focusin',e=>{
 })();
 </script>
 </body></html>
+
+<style id="ll-home-bangyar-assistant">
+/* Home: BangYAR.ai tampil di bagian depan sebagai pengganti ringkasan notifikasi lonceng. */
+#llBangYarAssistant.ll-home-assistant{
+  position:relative!important;inset:auto!important;z-index:12!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+  gap:0!important;width:min(205px,48vw)!important;max-width:none!important;
+  margin:8px 10px 4px auto!important;padding:0!important;
+  pointer-events:none!important;isolation:isolate!important;overflow:visible!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+  position:relative!important;display:block!important;flex:0 0 auto!important;min-width:0!important;
+  width:100%!important;max-width:none!important;margin:0 0 3px!important;padding:8px 9px!important;
+  text-align:left!important;border:1px solid rgba(190,220,247,.72)!important;border-radius:15px!important;
+  color:#f4f8ff!important;background:linear-gradient(145deg,rgba(35,66,96,.76),rgba(8,25,45,.82))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(145%)!important;backdrop-filter:blur(14px) saturate(145%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 7px 20px rgba(0,0,0,.3),0 0 12px rgba(125,190,235,.13)!important;
+  cursor:pointer!important;pointer-events:auto!important;line-height:1.35!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
+  content:""!important;position:absolute!important;left:50%!important;right:auto!important;
+  bottom:-7px!important;width:12px!important;height:12px!important;
+  transform:translateX(-50%) rotate(45deg)!important;
+  background:rgba(12,31,52,.88)!important;border-right:1px solid rgba(190,220,247,.72)!important;
+  border-bottom:1px solid rgba(190,220,247,.72)!important;border-left:0!important;border-top:0!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-assistant-tag{
+  display:block!important;margin-bottom:4px!important;color:#d9eaff!important;
+  font-size:7px!important;font-weight:900!important;letter-spacing:.09em!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{
+  display:block!important;color:#f4f7fc!important;font-size:9px!important;
+  line-height:1.4!important;white-space:pre-line!important;overflow-wrap:anywhere!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{
+  display:block!important;margin-top:3px!important;color:#a9c9e8!important;
+  font-size:7px!important;text-align:right!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+  display:grid!important;place-items:center!important;flex:0 0 62px!important;
+  width:62px!important;height:72px!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;outline:0!important;background:transparent!important;
+  background-image:none!important;box-shadow:none!important;cursor:pointer!important;pointer-events:auto!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+  display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(24,161,255,.2))!important;
+  animation:llAssistantFloat 4.6s ease-in-out infinite!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-assistant-chat{
+  position:fixed!important;right:10px!important;top:190px!important;bottom:auto!important;
+  z-index:1300!important;pointer-events:auto!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-assistant-chat[hidden]{display:none!important}
+/* The home mascot bubble now carries the same recent-score update; hide the duplicate bell control. */
+.ll-header-notification{display:none!important}
+@media(max-width:560px){
+  #llBangYarAssistant.ll-home-assistant{width:min(205px,52vw)!important;margin:7px 7px 3px auto!important;gap:0!important}
+  #llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{flex-basis:68px!important;width:68px!important;height:74px!important}
+  #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{padding:7px 8px!important;border-radius:13px!important}
+  #llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{font-size:8px!important}
+  #llBangYarAssistant.ll-home-assistant .ll-assistant-chat{position:fixed!important;right:9px!important;top:170px!important;bottom:auto!important;width:min(340px,calc(100vw - 18px))!important;height:min(410px,55vh)!important}
+}
+@media(prefers-reduced-motion:reduce){#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{animation:none!important}}
+</style>
+
+<style id="ll-home-bangyar-overlay-fix">
+/* BangYAR.ai adalah overlay dekoratif di atas area hero; tidak mengambil ruang layout. */
+#home{position:relative!important}
+#home>#llBangYarAssistant.ll-home-assistant{
+  position:absolute!important;top:8px!important;right:10px!important;left:auto!important;bottom:auto!important;
+  z-index:35!important;width:min(190px,43vw)!important;max-width:190px!important;
+  margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-end!important;gap:2px!important;pointer-events:none!important;
+  background:transparent!important;isolation:isolate!important;overflow:visible!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-bubble{
+  display:block!important;position:relative!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:8px 9px!important;box-sizing:border-box!important;
+  border:1px solid rgba(190,220,247,.72)!important;border-radius:14px!important;
+  color:#f4f8ff!important;background:linear-gradient(145deg,rgba(35,66,96,.76),rgba(8,25,45,.82))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(145%)!important;backdrop-filter:blur(14px) saturate(145%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 7px 20px rgba(0,0,0,.3),0 0 12px rgba(125,190,235,.13)!important;
+  line-height:1.35!important;cursor:default!important;pointer-events:none!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-bubble:after{
+  content:""!important;position:absolute!important;left:50%!important;right:auto!important;
+  bottom:-7px!important;width:12px!important;height:12px!important;
+  transform:translateX(-50%) rotate(45deg)!important;background:rgba(12,31,52,.88)!important;
+  border-right:1px solid rgba(190,220,247,.72)!important;border-bottom:1px solid rgba(190,220,247,.72)!important;
+  border-left:0!important;border-top:0!important;
+}
+#home>#llBangYarAssistant .ll-assistant-tag{display:block!important;margin-bottom:4px!important;color:#d9eaff!important;font-size:7px!important;font-weight:900!important;letter-spacing:.09em!important}
+#home>#llBangYarAssistant .ll-home-assistant-score{display:block!important;color:#f4f7fc!important;font-size:9px!important;line-height:1.4!important;white-space:pre-line!important;overflow-wrap:anywhere!important}
+#home>#llBangYarAssistant .ll-home-assistant-hint{display:block!important;margin-top:3px!important;color:#a9c9e8!important;font-size:7px!important;text-align:right!important}
+#home>#llBangYarAssistant .ll-home-assistant-mascot{
+  display:grid!important;place-items:center!important;width:64px!important;height:70px!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;pointer-events:none!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-mascot img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+  filter:drop-shadow(0 4px 7px rgba(0,0,0,.55)) drop-shadow(0 0 6px rgba(24,161,255,.2))!important;
+  animation:llAssistantFloat 4.6s ease-in-out infinite!important;
+}
+@media(max-width:560px){
+  #home>#llBangYarAssistant.ll-home-assistant{top:7px!important;right:7px!important;width:min(174px,44vw)!important}
+  #home>#llBangYarAssistant .ll-home-assistant-bubble{padding:7px 8px!important;border-radius:13px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-score{font-size:8px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-mascot{width:58px!important;height:62px!important}
+}
+@media(prefers-reduced-motion:reduce){#home>#llBangYarAssistant .ll-home-assistant-mascot img{animation:none!important}}
+</style>
+
+<style id="ll-assistant-score-bubble-final-text-color">
+/* All score bubble text matches the saved-score notification tone. */
+#home > #llBangYarAssistant.ll-home-assistant .ll-assistant-bubble .ll-assistant-tag,
+#home > #llBangYarAssistant.ll-home-assistant .ll-assistant-bubble .ll-home-assistant-score,
+#home > #llBangYarAssistant.ll-home-assistant .ll-assistant-bubble .ll-home-assistant-hint{
+ color:#d5e9dc!important;
+ -webkit-text-fill-color:#d5e9dc!important;
+}
+</style>
+
+<style id="ll-home-assistant-group-drag-v1">
+/* ASISTEN LIGA: robot + balon skor adalah satu overlay, tidak mengambil ruang layout. */
+#home>#llBangYarAssistant.ll-home-assistant{
+  position:absolute!important;top:8px!important;right:10px!important;left:auto!important;bottom:auto!important;
+  width:min(210px,46vw)!important;max-width:210px!important;margin:0!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-end!important;gap:2px!important;
+  pointer-events:none!important;overflow:visible!important;touch-action:none!important;
+  cursor:grab!important;user-select:none!important;-webkit-user-select:none!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant.ll-assistant-drag-ready{cursor:grab!important}
+#home>#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{cursor:grabbing!important;z-index:1400!important}
+#home>#llBangYarAssistant .ll-home-assistant-bubble,
+#home>#llBangYarAssistant .ll-home-assistant-mascot{pointer-events:auto!important;touch-action:none!important;cursor:grab!important}
+#home>#llBangYarAssistant .ll-home-assistant-bubble{
+  width:100%!important;box-sizing:border-box!important;padding:9px 10px!important;
+  border-radius:15px!important;cursor:grab!important;pointer-events:auto!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-bubble:after{
+  left:66%!important;right:auto!important;bottom:-7px!important;
+  width:12px!important;height:12px!important;
+  transform:translateX(-50%) rotate(45deg)!important;
+  border-right:1px solid rgba(190,220,247,.72)!important;
+  border-bottom:1px solid rgba(190,220,247,.72)!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-mascot{
+  display:grid!important;place-items:center!important;align-self:flex-end!important;
+  width:84px!important;height:94px!important;flex:0 0 94px!important;
+  margin:0 8px 0 0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;pointer-events:auto!important;cursor:grab!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-mascot img{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+  object-position:center bottom!important;pointer-events:none!important;
+}
+#home>#llBangYarAssistant .ll-home-assistant-tag{letter-spacing:.1em!important}
+#home>#llBangYarAssistant.ll-assistant-dragging .ll-home-assistant-bubble{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 9px 24px rgba(0,0,0,.38),0 0 16px rgba(125,190,235,.2)!important;
+}
+@media(max-width:560px){
+  #home>#llBangYarAssistant.ll-home-assistant{width:min(190px,49vw)!important;max-width:190px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-bubble{padding:8px 9px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-score{font-size:8.5px!important}
+  #home>#llBangYarAssistant .ll-home-assistant-mascot{
+    width:76px!important;height:84px!important;flex-basis:84px!important;margin-right:6px!important
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #home>#llBangYarAssistant .ll-home-assistant-mascot img{animation:none!important}
+}
+</style>
+
+<style id="ll-home-assistant-touch-fix-v2">
+/* Fix touch handling: overlay remains out of document flow, but accepts pointer input.
+   Tapping does nothing; long-press + drag only repositions the score-update widget. */
+#home{position:relative!important}
+#home>#llBangYarAssistant.ll-home-assistant{
+  pointer-events:auto!important;
+  touch-action:none!important;
+  cursor:grab!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble,
+#home>#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+  pointer-events:auto!important;
+  touch-action:none!important;
+  cursor:grab!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant.ll-assistant-drag-ready{
+  cursor:grabbing!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{
+  cursor:grabbing!important;
+  z-index:60!important;
+}
+#home>#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+  pointer-events:none!important;
+  -webkit-user-drag:none!important;
+  user-select:none!important;
+}
+</style>
+
+<style id="ll-home-assistant-viewport-drag-v3">
+#llBangYarAssistant.ll-home-assistant{
+  position:fixed!important;left:auto;right:auto;top:auto;bottom:auto;
+  z-index:2147483000!important;pointer-events:auto!important;
+  touch-action:none!important;overflow:visible!important;
+  user-select:none!important;-webkit-user-select:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+  pointer-events:auto!important;touch-action:none!important;cursor:grab!important;
+}
+#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{cursor:grabbing!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+  pointer-events:none!important;-webkit-user-drag:none!important;user-select:none!important;
+}
+</style>
+
+<style id="ll-home-assistant-viewport-drag-v4">
+#llBangYarAssistant.ll-home-assistant{
+ -webkit-touch-callout:none!important;\n position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ width:min(320px,82vw)!important;max-width:320px!important;
+ z-index:2147483647!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;
+ pointer-events:auto!important;touch-action:none!important;overflow:visible!important;
+ user-select:none!important;-webkit-user-select:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+ width:100%!important;max-width:none!important;padding:13px 15px!important;
+ font-size:13px!important;line-height:1.5!important;border-radius:16px!important;
+ pointer-events:auto!important;touch-action:none!important;cursor:grab!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-tag{font-size:10px!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{font-size:12px!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{font-size:9px!important}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+ width:138px!important;height:152px!important;flex:0 0 152px!important;
+ margin:0!important;pointer-events:auto!important;touch-action:none!important;cursor:grab!important;
+}
+#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging{cursor:grabbing!important;filter:drop-shadow(0 0 10px rgba(236,194,93,.6))}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+ width:100%!important;height:100%!important;pointer-events:none!important;
+ -webkit-user-drag:none!important;user-select:none!important;
+}
+
+#llBangYarAssistant.ll-home-assistant,
+#llBangYarAssistant.ll-home-assistant *{
+ -webkit-touch-callout:none!important;
+ -webkit-user-select:none!important;
+ user-select:none!important;
+}</style>
+
+<style id="ll-home-assistant-bubble-left-v1">
+/* Speech bubble beside the mascot's pointing hand; mascot stays centered. */
+#llBangYarAssistant.ll-home-assistant{
+  position:fixed!important;
+  left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  width:320px!important;max-width:calc(100vw - 24px)!important;
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-start!important;
+  overflow:visible!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+  position:relative!important;z-index:2!important;
+  align-self:center!important;margin:0!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+  position:absolute!important;
+  z-index:3!important;
+  top:-9px!important;
+  left:auto!important;
+  right:calc(50% + 75px)!important;
+  width:min(255px,calc(100vw - 120px))!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  padding:12px 13px!important;
+  border-radius:15px!important;
+  text-align:left!important;
+  overflow:visible!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
+  content:""!important;
+  position:absolute!important;
+  left:auto!important;right:-8px!important;
+  top:58%!important;bottom:auto!important;
+  width:15px!important;height:15px!important;
+  transform:translateY(-50%) rotate(45deg)!important;
+  background:rgba(12,31,52,.94)!important;
+  border-right:1px solid rgba(190,220,247,.78)!important;
+  border-top:1px solid rgba(190,220,247,.78)!important;
+  border-bottom:0!important;border-left:0!important;
+}
+@media(max-width:390px){
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+   right:calc(50% + 68px)!important;
+   width:min(230px,calc(100vw - 108px))!important;
+   top:-5px!important;
+ }
+}
+</style>
+
+<style id="ll-home-assistant-success-message-color-v1">
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble *,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-tag,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{color:#d5e9dc!important}
+</style>
+
+<style id="ll-home-assistant-approved-anchor-final-v1">
+/* Approved composition: keep the mascot at the viewport center; bubble grows downward only. */
+#llBangYarAssistant.ll-home-assistant{
+ position:fixed!important;left:50%!important;top:50%!important;
+ right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+ width:320px!important;max-width:calc(100vw - 24px)!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:flex-start!important;
+ overflow:visible!important;pointer-events:auto!important;touch-action:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+ position:relative!important;z-index:2!important;align-self:center!important;
+ margin:0!important;flex:0 0 auto!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+ position:absolute!important;z-index:3!important;top:-9px!important;
+ left:auto!important;right:calc(50% + 75px)!important;
+ width:min(255px,calc(100vw - 120px))!important;max-width:none!important;
+ min-height:0!important;height:auto!important;max-height:none!important;
+ box-sizing:border-box!important;overflow:visible!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{
+ display:block!important;height:auto!important;min-height:0!important;
+ white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble *,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-tag,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-score,
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-hint{
+ color:#d5e9dc!important;
+}
+@media(max-width:390px){
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+  right:calc(50% + 68px)!important;width:min(230px,calc(100vw - 108px))!important;
+  top:-5px!important;
+ }
+}
+</style>
+
+<style id="ll-home-assistant-text-color-hard-fix-v2">
+/* Explicitly target the actual markup classes used by the score bubble. */
+html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble,
+html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-assistant-tag,
+html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-home-assistant-score,
+html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-home-assistant-hint,
+html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
+ color:#d5e9dc!important;
+ -webkit-text-fill-color:#d5e9dc!important;
+}
+</style>
+
+<style id="ll-home-assistant-glass-text-v1">
+/* Crisp glass lettering for BangYAR.ai score bubble. */
+html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-assistant-tag{
+ color:#DDF4FF!important;-webkit-text-fill-color:#DDF4FF!important;
+ font-weight:900!important;letter-spacing:.11em!important;
+ text-shadow:0 0 1px rgba(255,255,255,.95),0 0 7px rgba(117,207,255,.42)!important;
+}
+html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-home-assistant-score{
+ color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+ font-weight:850!important;text-shadow:0 0 1px rgba(255,255,255,.95),0 0 8px rgba(117,207,255,.38)!important;
+}
+html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-home-assistant-hint{
+ color:#BFD9E8!important;-webkit-text-fill-color:#BFD9E8!important;
+ font-weight:800!important;letter-spacing:.09em!important;
+ text-shadow:0 0 5px rgba(117,207,255,.3)!important;
+}
+</style>
+
+<style id="ll-score-update-indicator-v1">
+/* Subtle live-like pulse beside the score update label. Visual indicator only. */
+#llBangYarAssistant .ll-assistant-tag .ll-score-update-indicator{
+ display:inline-block!important;width:7px!important;height:7px!important;flex:0 0 7px!important;
+ margin:0 6px 1px 0!important;border-radius:50%!important;vertical-align:middle!important;
+ background:#75F0C1!important;border:1px solid rgba(224,255,245,.95)!important;
+ box-shadow:0 0 4px rgba(117,240,193,.9),0 0 9px rgba(117,240,193,.65)!important;
+ animation:llScoreUpdatePulse 1.05s ease-in-out infinite!important;
+}
+@keyframes llScoreUpdatePulse{
+ 0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 4px rgba(117,240,193,.9),0 0 9px rgba(117,240,193,.65)}
+ 50%{opacity:.22;transform:scale(.72);box-shadow:0 0 1px rgba(117,240,193,.35)}
+}
+@media(prefers-reduced-motion:reduce){#llBangYarAssistant .ll-assistant-tag .ll-score-update-indicator{animation:none!important}}
+</style>
+
+<script id="ll-home-assistant-group-drag-v1-script">
+(function(){
+ function init(){
+  const g=document.getElementById('llBangYarAssistant');
+  if(!g||g.dataset.groupDragReady==='v5')return;
+  g.dataset.groupDragReady='v5';
+  document.body.appendChild(g);
+  g.setAttribute('title','Tekan dan tahan robot atau balon skor, lalu geser');
+  /* Prevent Android Chrome's native long-press context menu on this widget. */
+  ['contextmenu','selectstart','dragstart'].forEach(type=>{
+   g.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();return false;});
+  });
+
+  const key='lalakuAssistantViewportPositionV5';
+  let pid=null,timer=null,x0=0,y0=0,l0=0,t0=0,drag=false,moved=false;
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  function setPos(l,t,save){
+   l=clamp(l,8,Math.max(8,innerWidth-g.offsetWidth-8));
+   t=clamp(t,8,Math.max(8,innerHeight-g.offsetHeight-8));
+   g.style.setProperty('left',l+'px','important');
+   g.style.setProperty('top',t+'px','important');
+   g.style.setProperty('right','auto','important');
+   g.style.setProperty('bottom','auto','important');
+   g.style.setProperty('transform','none','important');
+   if(save)try{localStorage.setItem(key,JSON.stringify({l,t}));}catch(e){}
+  }
+  let p=null;try{p=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(p&&Number.isFinite(p.l)&&Number.isFinite(p.t))setPos(p.l,p.t,false);
+   else setPos((innerWidth-g.offsetWidth)/2,(innerHeight-g.offsetHeight)/2,false);
+  }));
+  g.addEventListener('pointerdown',e=>{
+   if(e.button!==undefined&&e.button!==0)return;
+   if(!e.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
+   pid=e.pointerId;x0=e.clientX;y0=e.clientY;
+   const r=g.getBoundingClientRect();l0=r.left;t0=r.top;drag=false;moved=false;
+   try{g.setPointerCapture(pid)}catch(err){}
+   timer=setTimeout(()=>{if(pid===e.pointerId){drag=true;g.classList.add('ll-assistant-dragging')}},300);
+   e.preventDefault();
+  },{passive:false});
+  g.addEventListener('pointermove',e=>{
+   if(pid!==e.pointerId)return;
+   const dx=e.clientX-x0,dy=e.clientY-y0;
+   if(Math.hypot(dx,dy)>8)moved=true;
+   if(!drag&&moved){clearTimeout(timer);return}
+   if(drag){e.preventDefault();setPos(l0+dx,t0+dy,false)}
+  },{passive:false});
+  function finish(e){
+   if(pid!==e.pointerId)return;
+   clearTimeout(timer);
+   if(drag){const r=g.getBoundingClientRect();setPos(r.left,r.top,true)}
+   pid=null;drag=false;g.classList.remove('ll-assistant-dragging');
+  }
+  g.addEventListener('pointerup',finish);g.addEventListener('pointercancel',finish);
+  addEventListener('resize',()=>{const r=g.getBoundingClientRect();setPos(r.left,r.top,true)});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
