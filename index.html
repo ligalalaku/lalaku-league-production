@@ -3592,7 +3592,7 @@ document.addEventListener('change',e=>{
  if(e.target.id==='s3-public-week-select'){s3PublicWeek=Number(e.target.value);s3PublicTargetId='';refreshCurrentPage();}
 });
 const notificationSeenKey='lalakuLeagueSeason2_notificationsSeenAt';
- function notificationRecords(){return Object.values(scores||{}).filter(s=>validScore(s)&&s.status==='played').sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,8);}
+ function notificationRecords(){return Object.values(scores||{}).filter(s=>validScore(s)&&s.status==='played').sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,5);}
  function renderHomeAssistantScore(records){
    const target=$('llAssistantScoreMessage');
    if(!target)return;
@@ -3601,7 +3601,7 @@ const notificationSeenKey='lalakuLeagueSeason2_notificationsSeenAt';
      target.textContent='Belum ada hasil skor.';
      return;
    }
-   records.slice(0,3).forEach((match,index)=>{
+   records.slice(0,5).forEach((match,index)=>{
      if(index>0){
        const divider=document.createElement('span');
        divider.className='ll-assistant-score-divider';
