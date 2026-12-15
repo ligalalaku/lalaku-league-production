@@ -2812,12 +2812,7 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
         <button type="button" class="ll-season-tab ll-season-locked" data-season="2" role="tab" aria-selected="false" aria-disabled="true" disabled title="Season 2 terkunci"><span class="ll-season-lock-icon" aria-hidden="true">🔒</span><span>SEASON 2</span><small>TERKUNCI</small></button>
         <button type="button" class="ll-season-tab active" data-season="3" role="tab" aria-selected="true"><span>SEASON 3</span><small>AKTIF</small></button>
       </div>
-      <div class="notification-wrap ll-header-notification">
-        <button class="icon-button" id="notificationButton" aria-label="Notifikasi" title="Notifikasi" aria-expanded="false" aria-controls="notificationPanel">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><span class="bell-dot" id="bellDot"></span>
-        </button>
-        <section id="notificationPanel" class="notification-panel hidden" aria-label="Pemberitahuan pertandingan" aria-live="polite"><div class="notification-head"><strong>Notifikasi Liga</strong><button type="button" id="markNotificationsRead">Tandai dibaca</button></div><div id="notificationList"><div class="notification-empty">Memuat notifikasi...</div></div><p class="notification-foot">Pembaruan skor dari Database Production.</p></section>
-      </div>
+      
     </div>
   </header>
 <main id="page-content">
@@ -3596,11 +3591,23 @@ const notificationSeenKey='lalakuLeagueSeason2_notificationsSeenAt';
  function renderHomeAssistantScore(records){
    const target=$('llAssistantScoreMessage');
    if(!target)return;
+   target.replaceChildren();
    if(!records||!records.length){
-     target.textContent='Belum ada pembaruan skor pertandingan. Informasi akan muncul setelah skor resmi tersimpan.';
+     target.textContent='Belum ada hasil skor.';
      return;
    }
-   target.textContent='Hasil pertandingan terbaru:\n'+records.slice(0,2).map(s=>s.home+' '+s.homeScore+'–'+s.awayScore+' '+s.away+'\nPutaran '+s.round+' · Match '+s.matchday).join('\n');
+   records.slice(0,3).forEach((match,index)=>{
+     if(index>0){
+       const divider=document.createElement('span');
+       divider.className='ll-assistant-score-divider';
+       divider.setAttribute('aria-hidden','true');
+       target.appendChild(divider);
+     }
+     const row=document.createElement('span');
+     row.className='ll-assistant-score-row';
+     row.textContent=match.home+' '+match.homeScore+' vs '+match.awayScore+' '+match.away;
+     target.appendChild(row);
+   });
  }
  function renderNotifications(){
    const records=notificationRecords();renderHomeAssistantScore(records);const seenAt=Number(localStorage.getItem(notificationSeenKey)||0),unread=records.filter(s=>(s.updatedAt||0)>seenAt).length;
@@ -7177,3 +7184,12 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-ho
  new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+
+
+<style id="ll-assistant-score-only-v1">
+/* BangYAR.ai is the single visible score-notification surface. */
+.ll-header-notification,.notification-wrap{display:none!important}
+#llAssistantScoreMessage{display:flex!important;flex-direction:column!important;gap:0!important;white-space:normal!important}
+#llAssistantScoreMessage .ll-assistant-score-row{display:block!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:850!important;line-height:1.35!important;text-shadow:0 0 1px rgba(255,255,255,.75)!important}
+#llAssistantScoreMessage .ll-assistant-score-divider{display:block!important;width:100%!important;height:1px!important;min-height:1px!important;margin:5px 0!important;background:linear-gradient(90deg,transparent,rgba(210,235,255,.7),transparent)!important;box-shadow:0 0 3px rgba(160,215,255,.25)!important}
+</style>
