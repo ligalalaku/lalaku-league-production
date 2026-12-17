@@ -2794,6 +2794,26 @@ body.ll-inner-page .ll-inner-portal-hero{display:block!important}
 #ll-primary-nav .ll-admin-link[aria-current="page"] .ll-admin-login-text{color:#111827!important}
 #ll-primary-nav .ll-nav-link.active{background:linear-gradient(120deg,#e5d09b,#c4a665)!important;color:#171a20!important}
 </style>
+
+<style id="ll-score-result-colors-shared-v3">
+/* Satu sistem warna untuk skor Asisten Liga dan riwayat profil pemain. */
+#llAssistantScoreMessage .ll-assistant-score-value.ll-score-win,
+.ll-profile-table .ll-profile-score .ll-assistant-score-value.ll-score-win{
+ color:#55e58a!important;-webkit-text-fill-color:#55e58a!important;
+ font-weight:950!important;text-shadow:0 0 7px rgba(85,229,138,.38)!important;
+}
+#llAssistantScoreMessage .ll-assistant-score-value.ll-score-loss,
+.ll-profile-table .ll-profile-score .ll-assistant-score-value.ll-score-loss{
+ color:#ff626f!important;-webkit-text-fill-color:#ff626f!important;
+ font-weight:950!important;text-shadow:0 0 7px rgba(255,98,111,.34)!important;
+}
+#llAssistantScoreMessage .ll-assistant-score-value.ll-score-draw,
+.ll-profile-table .ll-profile-score .ll-assistant-score-value.ll-score-draw{
+ color:#f2d88c!important;-webkit-text-fill-color:#f2d88c!important;
+ font-weight:950!important;text-shadow:0 0 7px rgba(242,216,140,.3)!important;
+}
+</style>
+
 </head>
 <body>
 
@@ -3280,7 +3300,7 @@ function renderPlayerProfile(name){
  const historyRows=history.length?history.map((m,i)=>{
   const home=m.home===name,op=home?m.away:m.home,own=home?m.homeScore:m.awayScore,opp=home?m.awayScore:m.homeScore;
   const result=own>opp?'M':own<opp?'K':'S',label=result==='M'?'MENANG':result==='K'?'KALAH':'SERI',date=m.date||m.playedAt||(m.updatedAt?new Date(m.updatedAt).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}):'—');
-  return '<tr><td>'+(i+1)+'</td><td>'+date+'</td><td><b>'+name+'</b><span class="ll-profile-vs"> vs </span>'+op+'</td><td class="ll-profile-score">'+own+' – '+opp+'</td><td><span class="ll-profile-result ll-profile-result-'+result.toLowerCase()+'">'+label+'</span></td></tr>';
+  return '<tr><td>'+(i+1)+'</td><td>'+date+'</td><td><b>'+name+'</b><span class="ll-profile-vs"> vs </span>'+op+'</td><td class="ll-profile-score"><strong class="ll-assistant-score-value '+(own>opp?'ll-score-win':own<opp?'ll-score-loss':'ll-score-draw')+'">'+own+'</strong><span aria-hidden="true"> – </span><strong class="ll-assistant-score-value '+(opp>own?'ll-score-win':opp<own?'ll-score-loss':'ll-score-draw')+'">'+opp+'</strong></td><td><span class="ll-profile-result ll-profile-result-'+result.toLowerCase()+'">'+label+'</span></td></tr>';
  }).join(''):'';
  return '<div class="ll-profile-page">'+
   '<section class="ll-profile-overview '+(activeSeason===3?'ll-profile-season3':'')+'">'+
@@ -6771,18 +6791,6 @@ body{padding-bottom:94px!important}
 
 
 
-<style id="ll-assistant-score-result-colors-v1">
-/* Warna hasil skor khusus pada feed BangYAR.ai di halaman utama. */
-#llAssistantScoreMessage .ll-assistant-score-value{
-  display:inline!important;
-  font-weight:900!important;
-  font-variant-numeric:tabular-nums;
-  text-shadow:0 0 8px currentColor;
-}
-#llAssistantScoreMessage .ll-assistant-score-value.ll-score-win{color:#55e58a!important}
-#llAssistantScoreMessage .ll-assistant-score-value.ll-score-loss{color:#ff626f!important}
-#llAssistantScoreMessage .ll-assistant-score-value.ll-score-draw{color:#f2d88c!important}
-</style>
 
 </body></html>
 
@@ -7238,16 +7246,4 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 </style>
 
 
-<style id="ll-assistant-score-result-colors-final-v2">
-/* Warna skor menang/kalah/seri di feed BangYAR.ai. Prioritas di atas aturan warna teks lama. */
-html body #home #llAssistantScoreMessage .ll-assistant-score-row strong.ll-assistant-score-value.ll-score-win{
- color:#55e58a!important;-webkit-text-fill-color:#55e58a!important;
-}
-html body #home #llAssistantScoreMessage .ll-assistant-score-row strong.ll-assistant-score-value.ll-score-loss{
- color:#ff626f!important;-webkit-text-fill-color:#ff626f!important;
-}
-html body #home #llAssistantScoreMessage .ll-assistant-score-row strong.ll-assistant-score-value.ll-score-draw{
- color:#f2d88c!important;-webkit-text-fill-color:#f2d88c!important;
-}
-</style>
 
