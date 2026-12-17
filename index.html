@@ -3612,7 +3612,7 @@ document.addEventListener('change',e=>{
  if(e.target.id==='s3-public-week-select'){s3PublicWeek=Number(e.target.value);s3PublicTargetId='';refreshCurrentPage();}
 });
 const notificationSeenKey='lalakuLeagueSeason2_notificationsSeenAt';
- function notificationRecords(){return Object.values(scores||{}).filter(s=>validScore(s)&&s.status==='played').sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,5);}
+ function notificationRecords(){return Object.values(scores||{}).filter(s=>validScore(s)&&s.status==='played').sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0)).slice(0,10);}
  function renderHomeAssistantScore(records){
    const target=$('llAssistantScoreMessage');
    if(!target)return;
@@ -3621,7 +3621,7 @@ const notificationSeenKey='lalakuLeagueSeason2_notificationsSeenAt';
      target.textContent='Belum ada hasil skor.';
      return;
    }
-   records.slice(0,5).forEach((match,index)=>{
+   records.slice(0,10).forEach((match,index)=>{
      if(index>0){
        const divider=document.createElement('span');
        divider.className='ll-assistant-score-divider';
@@ -7366,6 +7366,19 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 .ll-header-actions #notificationButton{display:none!important;visibility:hidden!important;pointer-events:none!important;width:0!important;height:0!important;min-width:0!important;max-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important;overflow:hidden!important}
 .ll-header-actions{grid-template-columns:minmax(0,1fr)!important}
 .ll-header-actions .ll-season-switcher{width:100%!important;max-width:100%!important}
+</style>
+
+
+<style id="ll-header-season-align-right-and-assistant-ten-scores-v1">
+.ll-header-actions{width:100%!important;justify-content:flex-end!important;align-items:center!important}
+.ll-header-actions .ll-season-switcher{width:auto!important;max-width:100%!important;flex:0 1 auto!important;margin-left:auto!important;justify-content:flex-end!important}
+.ll-header-actions .ll-season-tab{flex:1 1 0!important}
+@media(max-width:760px){
+ .ll-header-actions{width:100%!important;justify-content:flex-end!important}
+ .ll-header-actions .ll-season-switcher{width:min(100%,270px)!important;max-width:270px!important;flex:0 1 270px!important;margin-left:auto!important}
+ .ll-header-actions .ll-season-tab{min-width:0!important;flex:1 1 0!important}
+}
+#llBangYarAssistant .ll-home-assistant-score{max-height:min(62vh,420px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;-webkit-overflow-scrolling:touch!important}
 </style>
 
 </body>
