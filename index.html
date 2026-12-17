@@ -7425,5 +7425,35 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 }
 </style>
 
+
+<style id="ll-season-microshift-and-mascot-no-tap-flash-v3">
+/* Geser hanya posisi kelompok Season sedikit ke kanan; ukuran dan jarak antar tombol tidak diubah. */
+.ll-reference-header .ll-header-actions .ll-season-switcher{
+ position:relative!important;left:24px!important;right:auto!important;
+ width:auto!important;max-width:none!important;min-width:0!important;
+ flex:0 1 auto!important;margin:0!important;transform:none!important;
+}
+/* Hilangkan kotak/highlight sentuhan Android saat robot diketuk atau mendapat fokus. */
+#llBangYarAssistant,
+#llBangYarAssistant *,
+#llBangYarAssistant .ll-home-assistant-mascot,
+#llBangYarAssistant .ll-home-assistant-mascot img{
+ -webkit-tap-highlight-color:transparent!important;
+ -webkit-touch-callout:none!important;
+}
+#llBangYarAssistant .ll-home-assistant-mascot,
+#llBangYarAssistant .ll-home-assistant-mascot:focus,
+#llBangYarAssistant .ll-home-assistant-mascot:active,
+#llBangYarAssistant .ll-home-assistant-mascot:focus-visible{
+ background:transparent!important;background-image:none!important;
+ outline:0!important;box-shadow:none!important;border:0!important;
+}
+#llBangYarAssistant .ll-home-assistant-mascot img{
+ background:transparent!important;outline:0!important;box-shadow:none!important;
+ user-select:none!important;-webkit-user-select:none!important;
+ -webkit-user-drag:none!important;pointer-events:none!important;
+}
+</style>
+
 </body>
 </html>
