@@ -7455,5 +7455,32 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 }
 </style>
 
+
+<style id="ll-season-align-nav-edge-and-assistant-tail-center-v4">
+/* Android: align season selector's right edge with the exact outer edge of primary nav.
+   Keep the existing button dimensions, padding, typography and gaps unchanged. */
+@media(max-width:760px){
+ .ll-reference-header .ll-header-actions{
+  display:flex!important;width:calc(100% + 20px)!important;
+  max-width:none!important;margin-left:0!important;margin-right:-10px!important;
+  padding:0!important;box-sizing:border-box!important;
+  justify-content:flex-end!important;align-items:center!important;
+  gap:0!important;column-gap:0!important;
+ }
+ .ll-reference-header .ll-header-actions .ll-season-switcher{
+  position:static!important;left:auto!important;right:auto!important;
+  width:auto!important;max-width:none!important;min-width:0!important;
+  flex:0 0 auto!important;margin:0!important;padding:0!important;
+  transform:none!important;justify-self:auto!important;
+ }
+}
+/* Center the speech-bubble tail vertically so it meets the robot's pointing finger. */
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
+ top:50%!important;bottom:auto!important;
+ right:-8px!important;left:auto!important;
+ transform:translateY(-50%) rotate(45deg)!important;
+}
+</style>
+
 </body>
 </html>
