@@ -6792,8 +6792,6 @@ body{padding-bottom:94px!important}
 
 
 
-</body></html>
-
 <style id="ll-home-bangyar-assistant">
 /* Home: BangYAR.ai tampil di bagian depan sebagai pengganti ringkasan notifikasi lonceng. */
 #llBangYarAssistant.ll-home-assistant{
@@ -7174,21 +7172,21 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 (function(){
  function init(){
   const g=document.getElementById('llBangYarAssistant');
-  if(!g||g.dataset.groupDragReady==='v5')return;
-  g.dataset.groupDragReady='v5';
+  if(!g||g.dataset.groupDragReady==='v6')return;
+  g.dataset.groupDragReady='v6';
   document.body.appendChild(g);
-  g.setAttribute('title','Tekan dan tahan robot atau balon skor, lalu geser');
-  /* Prevent Android Chrome's native long-press context menu on this widget. */
+  g.setAttribute('title','Tekan dan tahan asisten, lalu geser ke atas, bawah, kiri, atau kanan');
+  g.style.setProperty('touch-action','none','important');
   ['contextmenu','selectstart','dragstart'].forEach(type=>{
    g.addEventListener(type,e=>{e.preventDefault();e.stopPropagation();return false;});
   });
-
   const key='lalakuAssistantViewportPositionV5';
-  let pid=null,timer=null,x0=0,y0=0,l0=0,t0=0,drag=false,moved=false;
+  let pid=null,timer=null,x0=0,y0=0,lastX=0,lastY=0,l0=0,t0=0,drag=false;
   const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
   function setPos(l,t,save){
-   l=clamp(l,8,Math.max(8,innerWidth-g.offsetWidth-8));
-   t=clamp(t,8,Math.max(8,innerHeight-g.offsetHeight-8));
+   const maxL=Math.max(8,innerWidth-g.offsetWidth-8);
+   const maxT=Math.max(8,innerHeight-g.offsetHeight-8);
+   l=clamp(l,8,maxL);t=clamp(t,8,maxT);
    g.style.setProperty('left',l+'px','important');
    g.style.setProperty('top',t+'px','important');
    g.style.setProperty('right','auto','important');
@@ -7203,28 +7201,34 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
   }));
   g.addEventListener('pointerdown',e=>{
    if(e.button!==undefined&&e.button!==0)return;
-   if(!e.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
-   pid=e.pointerId;x0=e.clientX;y0=e.clientY;
-   const r=g.getBoundingClientRect();l0=r.left;t0=r.top;drag=false;moved=false;
+   if(pid!==null||!e.target.closest('.ll-home-assistant-bubble,.ll-home-assistant-mascot'))return;
+   pid=e.pointerId;x0=lastX=e.clientX;y0=lastY=e.clientY;
+   const r=g.getBoundingClientRect();l0=r.left;t0=r.top;drag=false;
    try{g.setPointerCapture(pid)}catch(err){}
-   timer=setTimeout(()=>{if(pid===e.pointerId){drag=true;g.classList.add('ll-assistant-dragging')}},300);
+   timer=setTimeout(()=>{
+    if(pid===e.pointerId){
+     drag=true;g.classList.add('ll-assistant-dragging');
+     setPos(l0+(lastX-x0),t0+(lastY-y0),false);
+    }
+   },300);
    e.preventDefault();
   },{passive:false});
   g.addEventListener('pointermove',e=>{
    if(pid!==e.pointerId)return;
-   const dx=e.clientX-x0,dy=e.clientY-y0;
-   if(Math.hypot(dx,dy)>8)moved=true;
-   if(!drag&&moved){clearTimeout(timer);return}
-   if(drag){e.preventDefault();setPos(l0+dx,t0+dy,false)}
+   lastX=e.clientX;lastY=e.clientY;
+   if(drag){e.preventDefault();setPos(l0+(lastX-x0),t0+(lastY-y0),false);}
   },{passive:false});
   function finish(e){
    if(pid!==e.pointerId)return;
    clearTimeout(timer);
-   if(drag){const r=g.getBoundingClientRect();setPos(r.left,r.top,true)}
+   if(drag){const r=g.getBoundingClientRect();setPos(r.left,r.top,true);}
    pid=null;drag=false;g.classList.remove('ll-assistant-dragging');
   }
-  g.addEventListener('pointerup',finish);g.addEventListener('pointercancel',finish);
-  addEventListener('resize',()=>{const r=g.getBoundingClientRect();setPos(r.left,r.top,true)});
+  g.addEventListener('pointerup',finish);
+  g.addEventListener('pointercancel',finish);
+  addEventListener('resize',()=>{
+   const r=g.getBoundingClientRect();setPos(r.left,r.top,true);
+  });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  new MutationObserver(init).observe(document.documentElement,{childList:true,subtree:true});
@@ -7247,3 +7251,46 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 
 
 
+
+<style id="ll-home-assistant-four-way-drag-v1">
+/* Android + desktop: bubble dan maskot menjadi satu grup ringkas yang bisa digeser empat arah. */
+#llBangYarAssistant.ll-home-assistant{
+ position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;width:min(318px,calc(100vw - 16px))!important;
+ max-width:calc(100vw - 16px)!important;display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:center!important;gap:0!important;
+ overflow:visible!important;touch-action:none!important;z-index:2147483647!important;
+ cursor:grab!important;user-select:none!important;-webkit-user-select:none!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{
+ position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ flex:1 1 196px!important;width:auto!important;min-width:0!important;max-width:196px!important;
+ margin:0!important;box-sizing:border-box!important;touch-action:none!important;cursor:grab!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
+ left:auto!important;right:-7px!important;top:58%!important;bottom:auto!important;
+ transform:translateY(-50%) rotate(45deg)!important;
+ border-right:1px solid rgba(190,220,247,.78)!important;
+ border-top:1px solid rgba(190,220,247,.78)!important;
+ border-bottom:0!important;border-left:0!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{
+ position:relative!important;inset:auto!important;align-self:center!important;
+ flex:0 0 122px!important;width:122px!important;height:134px!important;
+ margin:0!important;padding:0!important;touch-action:none!important;cursor:grab!important;
+}
+#llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+ pointer-events:none!important;-webkit-user-drag:none!important;
+}
+#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging,
+#llBangYarAssistant.ll-home-assistant.ll-assistant-dragging *{cursor:grabbing!important}
+@media(max-width:390px){
+ #llBangYarAssistant.ll-home-assistant{width:min(318px,calc(100vw - 16px))!important}
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble{flex-basis:190px!important;max-width:190px!important;padding:8px 9px!important}
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-score{font-size:8.5px!important}
+ #llBangYarAssistant.ll-home-assistant .ll-home-assistant-mascot{flex-basis:118px!important;width:118px!important;height:130px!important}
+}
+</style>
+</body>
+</html>
