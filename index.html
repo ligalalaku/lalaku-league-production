@@ -6900,15 +6900,6 @@ body{padding-bottom:94px!important}
 @media(prefers-reduced-motion:reduce){#home>#llBangYarAssistant .ll-home-assistant-mascot img{animation:none!important}}
 </style>
 
-<style id="ll-assistant-score-bubble-final-text-color">
-/* All score bubble text matches the saved-score notification tone. */
-#home > #llBangYarAssistant.ll-home-assistant .ll-assistant-bubble .ll-assistant-tag,
-#home > #llBangYarAssistant.ll-home-assistant .ll-assistant-bubble .ll-home-assistant-score,
-#home > #llBangYarAssistant.ll-home-assistant .ll-assistant-bubble .ll-home-assistant-hint{
- color:#d5e9dc!important;
- -webkit-text-fill-color:#d5e9dc!important;
-}
-</style>
 
 <style id="ll-home-assistant-group-drag-v1">
 /* ASISTEN LIGA: robot + balon skor adalah satu overlay, tidak mengambil ruang layout. */
@@ -7154,23 +7145,6 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 }
 </style>
 
-<style id="ll-home-assistant-glass-text-v1">
-/* Crisp glass lettering for BangYAR.ai score bubble. */
-html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-assistant-tag{
- color:#DDF4FF!important;-webkit-text-fill-color:#DDF4FF!important;
- font-weight:900!important;letter-spacing:.11em!important;
- text-shadow:0 0 1px rgba(255,255,255,.95),0 0 7px rgba(117,207,255,.42)!important;
-}
-html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-home-assistant-score{
- color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
- font-weight:850!important;text-shadow:0 0 1px rgba(255,255,255,.95),0 0 8px rgba(117,207,255,.38)!important;
-}
-html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-home-assistant-hint{
- color:#BFD9E8!important;-webkit-text-fill-color:#BFD9E8!important;
- font-weight:800!important;letter-spacing:.09em!important;
- text-shadow:0 0 5px rgba(117,207,255,.3)!important;
-}
-</style>
 
 <style id="ll-score-update-indicator-v1">
 /* Subtle live-like pulse beside the score update label. Visual indicator only. */
@@ -7262,3 +7236,18 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble .ll-ho
 <style id="ll-score-notification-hidden-header-v2">
 .ll-header-notification{display:none!important}
 </style>
+
+
+<style id="ll-assistant-score-result-colors-final-v2">
+/* Warna skor menang/kalah/seri di feed BangYAR.ai. Prioritas di atas aturan warna teks lama. */
+html body #home #llAssistantScoreMessage .ll-assistant-score-row strong.ll-assistant-score-value.ll-score-win{
+ color:#55e58a!important;-webkit-text-fill-color:#55e58a!important;
+}
+html body #home #llAssistantScoreMessage .ll-assistant-score-row strong.ll-assistant-score-value.ll-score-loss{
+ color:#ff626f!important;-webkit-text-fill-color:#ff626f!important;
+}
+html body #home #llAssistantScoreMessage .ll-assistant-score-row strong.ll-assistant-score-value.ll-score-draw{
+ color:#f2d88c!important;-webkit-text-fill-color:#f2d88c!important;
+}
+</style>
+
