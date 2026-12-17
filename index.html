@@ -3610,7 +3610,18 @@ const notificationSeenKey='lalakuLeagueSeason2_notificationsSeenAt';
      }
      const row=document.createElement('span');
      row.className='ll-assistant-score-row';
-     row.textContent=match.home+' '+match.homeScore+' vs '+match.awayScore+' '+match.away;
+     const homeScore=Number(match.homeScore),awayScore=Number(match.awayScore);
+     const homeClass=homeScore>awayScore?'ll-score-win':homeScore<awayScore?'ll-score-loss':'ll-score-draw';
+     const awayClass=awayScore>homeScore?'ll-score-win':awayScore<homeScore?'ll-score-loss':'ll-score-draw';
+     row.append(document.createTextNode(match.home+' '));
+     const homeValue=document.createElement('strong');
+     homeValue.className='ll-assistant-score-value '+homeClass;
+     homeValue.textContent=match.homeScore;
+     row.append(homeValue,document.createTextNode(' vs '));
+     const awayValue=document.createElement('strong');
+     awayValue.className='ll-assistant-score-value '+awayClass;
+     awayValue.textContent=match.awayScore;
+     row.append(awayValue,document.createTextNode(' '+match.away));
      target.appendChild(row);
    });
  }
@@ -6758,6 +6769,20 @@ body{padding-bottom:94px!important}
 }
 </style>
 
+
+
+<style id="ll-assistant-score-result-colors-v1">
+/* Warna hasil skor khusus pada feed BangYAR.ai di halaman utama. */
+#llAssistantScoreMessage .ll-assistant-score-value{
+  display:inline!important;
+  font-weight:900!important;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 8px currentColor;
+}
+#llAssistantScoreMessage .ll-assistant-score-value.ll-score-win{color:#55e58a!important}
+#llAssistantScoreMessage .ll-assistant-score-value.ll-score-loss{color:#ff626f!important}
+#llAssistantScoreMessage .ll-assistant-score-value.ll-score-draw{color:#f2d88c!important}
+</style>
 
 </body></html>
 
