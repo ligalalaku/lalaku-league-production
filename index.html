@@ -7405,6 +7405,27 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 .ll-reference-header .ll-header-actions .ll-season-switcher>.ll-season-tab{min-width:0!important;width:100%!important;max-width:none!important;flex:none!important;margin:0!important}
 }
 </style>
+<style id="ll-season-tabs-align-exact-nav-right-v11">
+/* Samakan tepi kanan grup Season dengan tepi kanan bingkai navigasi; ukuran tombol tidak diubah. */
+@media(max-width:760px){
+  .ll-reference-header .ll-header-actions{
+    width:calc(100% + 18px)!important;
+    max-width:calc(100% + 18px)!important;
+    margin-right:-18px!important;
+    box-sizing:border-box!important;
+    justify-content:flex-end!important;
+  }
+  .ll-reference-header .ll-header-actions .ll-season-switcher{
+    width:202px!important;
+    min-width:202px!important;
+    max-width:202px!important;
+    flex:0 0 202px!important;
+    margin-left:auto!important;
+    margin-right:0!important;
+    transform:none!important;
+  }
+}
+</style>
 <style id="ll-season-align-nav-edge-final-nudge-v10">
 @media(max-width:760px){
 .ll-reference-header .ll-header-actions .ll-season-switcher{transform:none!important}
