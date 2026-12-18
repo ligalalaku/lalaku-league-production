@@ -7382,128 +7382,26 @@ html body #llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble span{
 </style>
 
 
-<style id="ll-season-right-edge-and-finger-tail-correction-v2">
-.ll-reference-header .ll-header-actions{
- display:flex!important;grid-template-columns:none!important;
- width:calc(100% + 24px)!important;max-width:none!important;
- margin-right:-24px!important;margin-left:0!important;
- padding-right:0!important;box-sizing:border-box!important;
- justify-content:flex-end!important;align-items:center!important;
- gap:0!important;column-gap:0!important;
-}
-.ll-reference-header .ll-header-actions .ll-season-switcher{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- width:min(270px,100%)!important;max-width:270px!important;
- min-width:0!important;flex:0 1 270px!important;
- margin:0!important;padding:0!important;transform:none!important;
- justify-self:end!important;justify-content:stretch!important;gap:6px!important;
-}
-.ll-reference-header .ll-header-actions .ll-season-tab{
- width:100%!important;min-width:0!important;max-width:none!important;
- margin:0!important;transform:none!important;flex:1 1 0!important;
-}
-.ll-reference-header .ll-header-actions .notification-wrap,
-.ll-reference-header .ll-header-actions .ll-header-notification{display:none!important}
-@media(max-width:760px){
- .ll-reference-header .ll-header-actions{
-  width:calc(100% + 24px)!important;margin-right:-24px!important;
-  display:flex!important;justify-content:flex-end!important;
- }
- .ll-reference-header .ll-header-actions .ll-season-switcher{
-  width:min(270px,100%)!important;max-width:270px!important;
-  flex:0 1 270px!important;margin:0!important;transform:none!important;
- }
-}
-#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
- left:auto!important;right:-8px!important;
- top:43%!important;bottom:auto!important;
- width:12px!important;height:12px!important;
- transform:translateY(-50%) rotate(45deg)!important;
- border:0!important;border-top:1px solid rgba(190,220,247,.82)!important;
- border-right:1px solid rgba(190,220,247,.82)!important;
- border-radius:0 3px 0 0!important;
-}
+
+
+
+<style id="ll-mascot-no-tap-flash-preserved">
+#llBangYarAssistant,#llBangYarAssistant *,#llBangYarAssistant .ll-home-assistant-mascot,#llBangYarAssistant .ll-home-assistant-mascot img{-webkit-tap-highlight-color:transparent!important;-webkit-touch-callout:none!important}
+#llBangYarAssistant .ll-home-assistant-mascot,#llBangYarAssistant .ll-home-assistant-mascot:focus,#llBangYarAssistant .ll-home-assistant-mascot:active,#llBangYarAssistant .ll-home-assistant-mascot:focus-visible{background:transparent!important;background-image:none!important;outline:0!important;box-shadow:none!important;border:0!important}
+#llBangYarAssistant .ll-home-assistant-mascot img{background:transparent!important;outline:0!important;box-shadow:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;pointer-events:none!important}
 </style>
 
 
-<style id="ll-season-microshift-and-mascot-no-tap-flash-v3">
-/* Geser hanya posisi kelompok Season sedikit ke kanan; ukuran dan jarak antar tombol tidak diubah. */
-.ll-reference-header .ll-header-actions .ll-season-switcher{
- position:relative!important;left:24px!important;right:auto!important;
- width:auto!important;max-width:none!important;min-width:0!important;
- flex:0 1 auto!important;margin:0!important;transform:none!important;
-}
-/* Hilangkan kotak/highlight sentuhan Android saat robot diketuk atau mendapat fokus. */
-#llBangYarAssistant,
-#llBangYarAssistant *,
-#llBangYarAssistant .ll-home-assistant-mascot,
-#llBangYarAssistant .ll-home-assistant-mascot img{
- -webkit-tap-highlight-color:transparent!important;
- -webkit-touch-callout:none!important;
-}
-#llBangYarAssistant .ll-home-assistant-mascot,
-#llBangYarAssistant .ll-home-assistant-mascot:focus,
-#llBangYarAssistant .ll-home-assistant-mascot:active,
-#llBangYarAssistant .ll-home-assistant-mascot:focus-visible{
- background:transparent!important;background-image:none!important;
- outline:0!important;box-shadow:none!important;border:0!important;
-}
-#llBangYarAssistant .ll-home-assistant-mascot img{
- background:transparent!important;outline:0!important;box-shadow:none!important;
- user-select:none!important;-webkit-user-select:none!important;
- -webkit-user-drag:none!important;pointer-events:none!important;
-}
-</style>
 
 
-<style id="ll-season-align-nav-edge-and-assistant-tail-center-v4">
-/* Android: align season selector's right edge with the exact outer edge of primary nav.
-   Keep the existing button dimensions, padding, typography and gaps unchanged. */
-@media(max-width:760px){
- .ll-reference-header .ll-header-actions{
-  display:flex!important;width:calc(100% + 20px)!important;
-  max-width:none!important;margin-left:0!important;margin-right:-10px!important;
-  padding:0!important;box-sizing:border-box!important;
-  justify-content:flex-end!important;align-items:center!important;
-  gap:0!important;column-gap:0!important;
- }
- .ll-reference-header .ll-header-actions .ll-season-switcher{
-  position:static!important;left:auto!important;right:auto!important;
-  width:auto!important;max-width:none!important;min-width:0!important;
-  flex:0 0 auto!important;margin:0!important;padding:0!important;
-  transform:none!important;justify-self:auto!important;
- }
-}
-/* Center the speech-bubble tail vertically so it meets the robot's pointing finger. */
-#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{
- top:50%!important;bottom:auto!important;
- right:-8px!important;left:auto!important;
- transform:translateY(-50%) rotate(45deg)!important;
-}
-</style>
 
-<style id="ll-season-nav-exact-edge-and-finger-tail-v5">
+
+
+<style id="ll-season-align-nav-edge-clean-v8">
 @media(max-width:760px){
-.ll-reference-header .ll-header-actions{display:flex!important;width:calc(100% - 5px)!important;max-width:calc(100% - 5px)!important;margin:0 5px 0 0!important;padding:0!important;box-sizing:border-box!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important}
-.ll-reference-header .ll-header-actions .ll-season-switcher{display:flex!important;flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;gap:5px!important;position:static!important;left:auto!important;right:auto!important;transform:none!important}
-.ll-reference-header .ll-header-actions .ll-season-tab{min-width:0!important;flex:1 1 0!important}
-}
-#llBangYarAssistant.ll-home-assistant .ll-home-assistant-bubble:after{left:auto!important;right:-8px!important;top:27%!important;bottom:auto!important;transform:translateY(-50%) rotate(45deg)!important}
-</style>
-<style id="ll-production-real-selector-fix-v6">
-@media(max-width:760px){
-.ll-reference-header .ll-header-actions{display:flex!important;grid-template-columns:none!important;grid-template-rows:none!important;align-items:center!important;justify-content:flex-end!important;gap:0!important;width:calc(100% + 10px)!important;max-width:none!important;margin:0 -10px 0 0!important;padding:0!important;box-sizing:border-box!important}
-.ll-reference-header .ll-header-actions .ll-header-notification,.ll-reference-header .ll-header-actions .notification-wrap{display:none!important;width:0!important;min-width:0!important;flex:0 0 0!important;margin:0!important;padding:0!important}
-.ll-reference-header .ll-header-actions .ll-season-switcher{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:5px!important;width:min(202px,100%)!important;max-width:202px!important;min-width:0!important;flex:0 1 202px!important;margin:0 0 0 auto!important;padding:0!important;position:static!important;left:auto!important;right:auto!important;transform:none!important}
-.ll-reference-header .ll-header-actions .ll-season-switcher>.ll-season-tab{width:100%!important;min-width:0!important;max-width:none!important;flex:none!important}
-}
-#home>#llBangYarAssistant .ll-home-assistant-bubble:after{content:""!important;position:absolute!important;left:auto!important;right:-8px!important;top:16%!important;bottom:auto!important;width:12px!important;height:12px!important;transform:translateY(-50%) rotate(45deg)!important;background:rgba(12,31,52,.88)!important;border-top:1px solid rgba(190,220,247,.72)!important;border-right:1px solid rgba(190,220,247,.72)!important;border-bottom:0!important;border-left:0!important}
-</style>
-<style id="ll-season-row-pull-left-to-nav-edge-v7">
-@media(max-width:760px){
-.ll-reference-header .ll-header-actions{width:calc(100% - 10px)!important;max-width:calc(100% - 10px)!important;margin:0 10px 0 0!important;padding:0!important;box-sizing:border-box!important;justify-content:flex-end!important}
-.ll-reference-header .ll-header-actions .ll-season-switcher{width:202px!important;max-width:202px!important;flex:0 0 202px!important;margin:0!important;gap:5px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
-.ll-reference-header .ll-header-actions .ll-season-switcher>.ll-season-tab{min-width:0!important;width:100%!important;flex:none!important}
+.ll-reference-header .ll-header-actions{display:flex!important;grid-template-columns:none!important;grid-template-rows:none!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important;justify-content:flex-end!important;align-items:center!important;gap:0!important;position:static!important;left:auto!important;right:auto!important;transform:none!important}
+.ll-reference-header .ll-header-actions .ll-season-switcher{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:202px!important;max-width:202px!important;min-width:202px!important;flex:0 0 202px!important;margin:0!important;padding:0!important;gap:5px!important;position:static!important;left:auto!important;right:auto!important;transform:none!important;justify-self:end!important}
+.ll-reference-header .ll-header-actions .ll-season-switcher>.ll-season-tab{min-width:0!important;width:100%!important;max-width:none!important;flex:none!important;margin:0!important}
 }
 </style>
 </body>
